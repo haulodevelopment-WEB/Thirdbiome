@@ -176,7 +176,7 @@ export default function CaseStudies() {
         description="Seven documented Biome Balance cases across bloating, brain fog, energy, skin, and constipation, tracked week by week with no dietary changes."
       />
       {/* Hero */}
-      <section className="sheet sheet--pad v5-page">
+      <section className="sheet sheet--pad v5-page" id="case-studies" style={{ scrollMarginTop: "90px" }}>
         <div className="wrap">
           <span className="eyebrow">Real people · Real results</span>
           <h1>How we helped <em>patients.</em></h1>
@@ -187,9 +187,7 @@ export default function CaseStudies() {
       {/* Stats strip */}
       <section className="sheet sheet--pad" style={{ paddingTop: 0, paddingBottom: 0 }}>
         <div className="wrap" style={{ paddingBlock: 0 }}>
-          <div className="v5-rwe-strip" style={{ borderRadius: "var(--r)" }}>
-            <div className="v5-rwe-cell"><span className="n">7</span><span className="l">participants · ages 20-46</span></div>
-            <div className="v5-rwe-cell"><span className="n">3-30</span><span className="l">days per study</span></div>
+          <div className="v5-rwe-strip v5-rwe-strip--3" style={{ borderRadius: "var(--r)" }}>
             <div className="v5-rwe-cell"><span className="n">500mg</span><span className="l">GTB™ daily · no lifestyle changes</span></div>
             <div className="v5-rwe-cell"><span className="n">6</span><span className="l">symptom domains tracked</span></div>
             <div className="v5-rwe-cell"><span className="n">100%</span><span className="l">satisfaction across all cases</span></div>
@@ -414,18 +412,6 @@ export default function CaseStudies() {
 
           </div>
 
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="sheet sheet--pad" style={{ textAlign: "center" }}>
-        <div className="wrap">
-          <span className="eyebrow" style={{ justifyContent: "center" }}>Start your own story</span>
-          <h2 style={{ margin: "14px 0 18px", maxWidth: "18ch", marginInline: "auto" }}>One capsule.<br />Your case study starts <em>now.</em></h2>
-          <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap", marginTop: "20px" }}>
-            <Link className="btn btn--dark" to="/products/biome-balance">Shop Biome Balance →</Link>
-            <Link className="btn" to="/evidence">See the evidence</Link>
-          </div>
         </div>
       </section>
     </>

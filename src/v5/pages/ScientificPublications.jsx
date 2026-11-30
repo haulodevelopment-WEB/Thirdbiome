@@ -274,7 +274,7 @@ export default function ScientificPublications() {
 
                 {/* Journal & Citation Grid */}
                 <div className="sci-pub-citation-grid">
-                  <div className="sci-pub-cite-item">
+                  <div className="sci-pub-cite-item sci-pub-cite-item--journal">
                     <span className="sci-pub-cite-lbl">Journal</span>
                     <b>{paper.journal}</b>
                   </div>

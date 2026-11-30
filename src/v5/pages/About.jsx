@@ -56,13 +56,6 @@ const VALUES = [
   },
 ];
 
-const STATS = [
-  { n: "16", l: "SKUs in pipeline" },
-  { n: "1st", l: "postbiotic brand in India" },
-  { n: "6", l: "symptom domains" },
-  { n: "∞", l: "questions answered honestly" },
-];
-
 const receiptLi = {
   display: "flex",
   gap: "12px",
@@ -144,20 +137,6 @@ export default function About() {
               <p>{v.p}</p>
             </div>
           ))}
-        </div>
-
-        {/* Pipeline */}
-        <div style={{ background: "var(--forest)", borderRadius: "var(--r-lg)", padding: "clamp(24px,4vw,48px)", margin: "clamp(28px,4vw,48px) 0", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "clamp(20px,3vw,36px)", alignItems: "center" }}>
-          <div>
-            <span className="eyebrow" style={{ color: "rgba(255,255,255,.5)" }}>What's coming</span>
-            <h2 style={{ fontSize: "clamp(1.8rem,3.6vw,2.6rem)", color: "#fff", margin: "12px 0 14px" }}>16 SKUs in the <span style={{ color: "var(--leaf)" }}>pipeline.</span></h2>
-            <p style={{ color: "rgba(255,255,255,.65)" }}>Biome Balance is the first, not the last. The pipeline covers gut health, PCOS, sleep, skin, and liver support. Each product follows the same standard: one key active, a clear mechanism, real-world evidence.</p>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-            {STATS.map((s) => (
-              <div className="hlcstat" key={s.l}><span className="n">{s.n}</span><span className="l">{s.l}</span></div>
-            ))}
-          </div>
         </div>
 
       </div></section>

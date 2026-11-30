@@ -33,8 +33,17 @@ import patKarthikayan from "../assets/patient-karthikayan.jpg";
 import patShweta from "../assets/patient-shweta.jpg";
 import tileSigns from "../assets/tile-signs.jpg";
 import tileClinical from "../assets/tile-clinical.jpg";
+import whyThirdBiomeExists from "../assets/why-third-biome-exists.jpg";
+import understandingPostbioticsGuide from "../assets/understanding-postbiotics-guide.jpg";
+import whatIsButyrateGuide from "../assets/what-is-butyrate-guide.jpg";
+import whyProbioticsFailGuide from "../assets/why-probiotics-fail-guide.jpg";
+import gutBrainAxisGuide from "../assets/gut-brain-axis-guide.jpg";
+import whyGutFeelsOffGuide from "../assets/why-gut-feels-off-guide.jpg";
+import microencapsulatedTributyrateGuide from "../assets/microencapsulated-tributyrate-guide.jpg";
+import gutTalksToBrainGuide from "../assets/gut-talks-to-brain-guide.jpg";
+import whyDigestionIsOffGuide from "../assets/why-digestion-is-off-guide.jpg";
 
-export const IMG = { hero, float, homeHero, duo, linen, lifestyle, microbes, logo, blogCapsules, blogLeaf, blogTexture, goalDigestion, goalGutbrain, goalImmunity, goalMetabolic, systemJourney, systemRelease, systemRepair, systemDaily, rweStewardship, rweCalmer, patAravind, patSubashan, patAlex, patDeepan, patChakradhar, patKarthikayan, patShweta, tileSigns, tileClinical, skuPostbiotics, skuClinical, skuResults, skuMonth };
+export const IMG = { hero, float, homeHero, duo, linen, lifestyle, microbes, logo, blogCapsules, blogLeaf, blogTexture, goalDigestion, goalGutbrain, goalImmunity, goalMetabolic, systemJourney, systemRelease, systemRepair, systemDaily, rweStewardship, rweCalmer, patAravind, patSubashan, patAlex, patDeepan, patChakradhar, patKarthikayan, patShweta, tileSigns, tileClinical, skuPostbiotics, skuClinical, skuResults, skuMonth, whyThirdBiomeExists, understandingPostbioticsGuide, whatIsButyrateGuide, whyProbioticsFailGuide, gutBrainAxisGuide, whyGutFeelsOffGuide, microencapsulatedTributyrateGuide, gutTalksToBrainGuide, whyDigestionIsOffGuide };
 
 /* The live Laravel catalogue has one purchasable product (id 3,
    "Third Biome™ Gut") with a single variant. All buy actions resolve

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
+import CaseStudies from "./CaseStudies";
 
 export default function Evidence() {
   return (
@@ -94,14 +95,23 @@ export default function Evidence() {
           <p style={{ marginTop: "clamp(20px,3vw,36px)", fontFamily: "var(--mono)", fontSize: ".64rem", letterSpacing: ".06em", textTransform: "uppercase", color: "var(--ink-soft)", lineHeight: "1.8", maxWidth: "72ch" }}>Disclosure: All T3B Club data is self-reported via weekly check-in questionnaires, Urban India cohorts 2025-2026. The clinical RCT (CTRI/2025/09/094597) had no placebo arm, disclosed. These statements describe ingredient mechanisms and have not been evaluated by a regulatory authority to diagnose, treat, cure, or prevent any disease.</p>
         </div>
       </section>
-
+      <CaseStudies />
       <section className="sheet sheet--pad" style={{ textAlign: "center" }}>
         <div className="wrap">
           <span className="eyebrow" style={{ justifyContent: "center" }}>Start your 30 days</span>
           <h2 style={{ margin: "14px auto 18px", maxWidth: "18ch" }}>The evidence is real.<br />So is the <em>guarantee.</em></h2>
           <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap", marginTop: "20px" }}>
             <Link className="btn btn--dark" to="/products/biome-balance">Shop Biome Balance →</Link>
-            <Link className="btn" to="/case-studies">Read case studies</Link>
+            <a
+              className="btn"
+              href="#case-studies"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("case-studies")?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              Read case studies
+            </a>
           </div>
         </div>
       </section>

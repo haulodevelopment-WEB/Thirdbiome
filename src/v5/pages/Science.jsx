@@ -15,7 +15,7 @@ export default function Science() {
       <section className="sheet sheet--pad v5-page">
         <div className="wrap science-hero">
           <div className="science-hero__header">
-            <h1>Direct Tributyrate Delivery.<br /><em>Verified Clinical Endpoints.</em></h1>
+            <h1>Clinical Validation of<br /><em>Thirdbiome Postbiotic.</em></h1>
             <p className="science-hero__lead">
               Biome Balance delivers 500 mg of micro-encapsulated GTB™ directly to your colon —
               bypassing upper stomach acids to fuel the epithelial gut lining and elevate short-chain fatty acids.

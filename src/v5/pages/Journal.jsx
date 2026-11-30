@@ -147,7 +147,7 @@ export default function Journal() {
             <span className="eyebrow">Free guide + monthly letter</span>
             <h2>Get The Beginner's Guide to <em>Postbiotics</em>, free.</h2>
             <p>Plain-English gut science, the GTB™ mechanism explained, and a 30-day protocol starter.</p>
-            <div className="v5-freebie" style={{ marginTop: "18px" }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><div><b>Free: The Beginner's Guide to Postbiotics</b><span>PDF · 18 pages · plain English</span></div></div>
+            <div className="v5-freebie" style={{ marginTop: "18px" }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg><div><b>Free: The Beginner's Guide to Postbiotics</b><span>PDF · 18 pages · plain English</span></div></div>
           </div>
           <div>
             {!subSent && (
