@@ -31,6 +31,51 @@ const RESEARCH_PILLARS = [
   },
 ];
 
+const EDITORIAL_ARCHIVE_CARDS = [
+  {
+    journal: "Scholars Academic Journal of Biosciences",
+    date: "October 2026",
+    title: "Postbiotic Strategies after Antibiotic Exposure in Recurrent Urinary Tract Infection",
+    summary:
+      "Examines the Antibiotic Paradox in recurrent UTIs, detailing how repeated antimicrobial courses deplete butyrate-producing gut anaerobes and compromise colonization resistance—and how targeted tributyrate delivery may restore mucosal homeostasis.",
+    url: "https://saspublishers.com/article/24991/",
+  },
+  {
+    journal: "Scholars Academic Journal of Pharmacy",
+    date: "October 2026",
+    title: "Postbiotic Strategies for the Prevention of Polycystic Ovary Syndrome in Adolescence",
+    summary:
+      "Explores how gut dysbiosis, intestinal permeability, and diminished short-chain fatty acid production contribute to adolescent PCOS through metabolic endotoxemia and insulin resistance, highlighting colon-targeted butyrate delivery.",
+    url: "https://saspublishers.com/article/24992/",
+  },
+  {
+    journal: "Scholars Journal of Applied Medical Sciences",
+    date: "October 2026",
+    title: "Butyrate, Postbiotic Strategies and the Indian Polycystic Ovary Syndrome Phenotype",
+    summary:
+      "Introduces the Capacity-Substrate Mismatch Hypothesis to explain how refined dietary shifts and low fermentable fibre suppress endogenous butyrate synthesis in the thin-fat Indian PCOS phenotype.",
+    url: "https://saspublishers.com/article/24993/",
+  },
+  {
+    journal: "International Journal of Gastroenterology Research",
+    date: "October 2026",
+    title:
+      "Clinical outcomes following adjunctive use of a microencapsulated glycerol tributyrate-containing intervention in patients with irritable bowel syndrome: A retrospective case series",
+    summary:
+      "Evaluates five adults across IBS-D, IBS-C, and IBS-M phenotypes receiving 500 mg microencapsulated glycerol tributyrate twice daily for 12 weeks, reporting a 51.8% mean IBS-SSS reduction and decreased rescue-medication use.",
+    url: "https://www.gastroenterologyjournal.in/archives/2026/vol8issue2/PartA/8-2-5-639.pdf",
+  },
+  {
+    journal: "International Journal of Gastroenterology Research",
+    date: "October 2026",
+    title:
+      "Clinical outcomes following adjunctive use of a microencapsulated glycerol tributyrate-containing intervention in patients with irritable bowel syndrome (Indexed Record)",
+    summary:
+      "Indexed Embase journal record (Vol. 8, Issue 2, pp. 26–31; DOI: 10.33545/26646439.2026.v8.i2a.34) documenting symptom trajectories, Bristol Stool Form Scale shifts, and 94.0% mean capsule adherence.",
+    url: "https://www.gastroenterologyjournal.in/search?q=8-2-5",
+  },
+];
+
 export default function ScientificPublications() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [copiedId, setCopiedId] = useState(null);
@@ -144,7 +189,7 @@ export default function ScientificPublications() {
           <div className="sci-pub-metrics">
             <div className="sci-pub-metric">
               <span className="sci-pub-metric__val">3</span>
-              <span className="sci-pub-metric__lbl">Peer-Reviewed Reviews</span>
+              <span className="sci-pub-metric__lbl">Peer-Reviewed Papers</span>
             </div>
             <div className="sci-pub-metric">
               <span className="sci-pub-metric__val">100%</span>
@@ -215,24 +260,24 @@ export default function ScientificPublications() {
               </button>
               <button
                 type="button"
-                className={`sci-pub-filter-btn ${activeFilter === "antibiotics" ? "is-active" : ""}`}
-                onClick={() => setActiveFilter("antibiotics")}
+                className={`sci-pub-filter-btn ${activeFilter === "ibs" ? "is-active" : ""}`}
+                onClick={() => setActiveFilter("ibs")}
               >
-                Antibiotic Disruption
+                IBS Case Series
               </button>
               <button
                 type="button"
-                className={`sci-pub-filter-btn ${activeFilter === "pcos" ? "is-active" : ""}`}
-                onClick={() => setActiveFilter("pcos")}
+                className={`sci-pub-filter-btn ${activeFilter === "indian-diets" ? "is-active" : ""}`}
+                onClick={() => setActiveFilter("indian-diets")}
               >
-                Adolescent PCOS
+                Indian Diets &amp; SCFA
               </button>
               <button
                 type="button"
-                className={`sci-pub-filter-btn ${activeFilter === "indian-phenotype" ? "is-active" : ""}`}
-                onClick={() => setActiveFilter("indian-phenotype")}
+                className={`sci-pub-filter-btn ${activeFilter === "gut-bladder-axis" ? "is-active" : ""}`}
+                onClick={() => setActiveFilter("gut-bladder-axis")}
               >
-                Indian Phenotype
+                Gut-Bladder Axis
               </button>
             </div>
           </div>
@@ -364,6 +409,28 @@ export default function ScientificPublications() {
                 </div>
               </article>
             )))}
+          </div>
+
+          {/* 03B · ADDITIONAL PUBLISHED LITERATURE CARDS */}
+          <div className="sci-pub-editorial-wrap" aria-label="Additional Published Literature">
+            <div className="sci-pub-editorial-grid">
+              {EDITORIAL_ARCHIVE_CARDS.map((item, idx) => (
+                <article key={`${item.url}-${idx}`} className="sci-pub-editorial-card">
+                  <div className="sci-pub-editorial-card__masthead">{item.journal}</div>
+                  <div className="sci-pub-editorial-card__date">{item.date}</div>
+                  <h3 className="sci-pub-editorial-card__title">{item.title}</h3>
+                  <p className="sci-pub-editorial-card__summary">{item.summary}</p>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sci-pub-editorial-card__link"
+                  >
+                    Read more
+                  </a>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>

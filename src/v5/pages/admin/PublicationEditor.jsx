@@ -337,6 +337,9 @@ export default function PublicationEditor() {
                     value={formData.category}
                     onChange={handleChange}
                   >
+                    <option value="ibs">IBS Case Series</option>
+                    <option value="indian-diets">Indian Diets &amp; SCFA</option>
+                    <option value="gut-bladder-axis">Gut-Bladder Axis</option>
                     <option value="antibiotics">Antibiotic Disruption</option>
                     <option value="pcos">Adolescent PCOS</option>
                     <option value="indian-phenotype">Indian Phenotype</option>

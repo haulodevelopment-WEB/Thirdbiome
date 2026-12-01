@@ -362,18 +362,18 @@ export default function PublicationDetail() {
                     Open Official DOI Record <span aria-hidden="true">↗</span>
                   </a>
                   <a
-                    href={paper.publisherUrl}
+                    href={paper.pdfUrl || paper.publisherUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn--white pub-doi-btn"
                   >
-                    Read on SAS Publishers <span aria-hidden="true">↗</span>
+                    {paper.pdfUrl ? "Read Full PDF" : `Read on ${paper.publisher || "Publisher"}`} <span aria-hidden="true">↗</span>
                   </a>
                 </div>
 
                 <div className="pub-doi-card__notice">
                   <small>
-                    Identified as a peer-reviewed review article examining published literature. Distinct from
+                    Identified as a peer-reviewed {(paper.articleType || "publication").toLowerCase()} in {paper.journal}. Distinct from
                     Third Biome’s registered clinical trial endpoints.
                   </small>
                 </div>

@@ -359,6 +359,30 @@ export default function Home() {
         </div>
       </section>
 
+      {/* COLLECTION */}
+      <section className="sheet sheet--pad" id="shop" data-screen-label="Shop">
+        <div className="wrap">
+          <div className="shead">
+            <div>
+              <span className="eyebrow">Shop by goal</span>
+              <h2 style={{ marginTop: 14 }}>Designed around your biological systems</h2>
+            </div>
+            <p>Foundational postbiotic support, calibrated to the systems that shape long-term gut health.</p>
+            <Link className="eyebrow dot-dark" to="/products/biome-balance" style={{ alignSelf: "center" }}>Shop all →</Link>
+          </div>
+          <div className="pgrid">
+            {SHOP_CARDS.map((c) => (
+              <Link className="pcard" to="/products/biome-balance" data-reveal="" key={c.name}>
+                <div className="pcard__media"><span className="tag tag--glass pcard__tag">{c.tag}</span><Shot className="imgfill" src={c.img} alt={c.name} /></div>
+                <h3>{c.name}</h3>
+                <p>{c.sub}</p>
+                <div className="pcard__price" style={{ fontSize: ".92rem", color: "var(--green-d)" }}>Biome Balance →</div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* HOW WE HELPED */}
       <section className="sheet sheet--pad" data-screen-label="How we helped">
         <div className="wrap">
@@ -589,30 +613,6 @@ export default function Home() {
 
       {/* MEMBER & SCIENTIST STORIES / VIDEO CAROUSEL */}
       <StoriesSection />
-
-      {/* COLLECTION */}
-      <section className="sheet sheet--pad" id="shop" data-screen-label="Shop">
-        <div className="wrap">
-          <div className="shead">
-            <div>
-              <span className="eyebrow">Shop by goal</span>
-              <h2 style={{ marginTop: 14 }}>Designed around your biological systems</h2>
-            </div>
-            <p>Foundational postbiotic support, calibrated to the systems that shape long-term gut health.</p>
-            <Link className="eyebrow dot-dark" to="/products/biome-balance" style={{ alignSelf: "center" }}>Shop all →</Link>
-          </div>
-          <div className="pgrid">
-            {SHOP_CARDS.map((c) => (
-              <Link className="pcard" to="/products/biome-balance" data-reveal="" key={c.name}>
-                <div className="pcard__media"><span className="tag tag--glass pcard__tag">{c.tag}</span><Shot className="imgfill" src={c.img} alt={c.name} /></div>
-                <h3>{c.name}</h3>
-                <p>{c.sub}</p>
-                <div className="pcard__price" style={{ fontSize: ".92rem", color: "var(--green-d)" }}>Biome Balance →</div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* POSTBIOTIC EXPLAINER */}
       <section className="sheet sheet--pad postbiotic-frame" id="postbiotic" data-screen-label="What is a postbiotic">

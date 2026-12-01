@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { IMG } from "../data/content";
 import { Shot, AccItem } from "../components/ui";
 import Seo from "../components/Seo";
+import ScienceDirectory from "../components/ScienceDirectory";
 
 export default function Science() {
   return (
@@ -10,6 +11,11 @@ export default function Science() {
         title="GTB™ Science & Clinical Evidence | Third Biome"
         description="Explore how Biome Balance delivers 500 mg of micro-encapsulated GTB™ directly to the colon, bypassing upper stomach acid to elevate stool butyrate by 74%."
       />
+
+      {/* SCIENCE & RESEARCH DIRECTORY */}
+      <section className="sheet science-directory-sheet" aria-label="Science and Research Directory">
+        <ScienceDirectory variant="page" />
+      </section>
 
       {/* HERO SECTION */}
       <section className="sheet sheet--pad v5-page">
