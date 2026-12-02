@@ -53,7 +53,11 @@ export async function fetchShopifyReviews() {
     const isJson = res && res.ok && res.headers.get("content-type")?.includes("application/json");
 
     if (!isJson) {
-      res = await fetch(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`);
+      res = await fetch(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`).catch(() => null);
+      const corsOk = res && res.ok && res.headers.get("content-type")?.includes("application/json");
+      if (!corsOk) {
+        res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`);
+      }
     }
 
     if (!res.ok) {
