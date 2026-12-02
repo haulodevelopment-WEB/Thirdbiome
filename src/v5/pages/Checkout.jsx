@@ -188,16 +188,20 @@ export default function Checkout() {
     const nameParts = (user.name || user.fullName || "").trim().split(/\s+/);
     const derivedFirst = user.firstName || nameParts[0] || "";
     const derivedLast = user.lastName || nameParts.slice(1).join(" ") || "";
+    const addrObj = typeof user.address === "object" && user.address !== null ? user.address : null;
+    const addrStr = typeof user.address === "string"
+      ? user.address
+      : (addrObj?.street || addrObj?.address || addrObj?.line1 || addrObj?.addressLine1 || "");
     setDelivery((prev) => ({
       ...prev,
       firstName: prev.firstName || derivedFirst,
       lastName: prev.lastName || derivedLast,
       phone: prev.phone || user.phone || user.mobile || "",
-      address: prev.address || user.address || "",
-      apartment: prev.apartment || user.apartment || "",
-      city: prev.city || user.city || "",
-      state: prev.state || user.state || "",
-      zip: prev.zip || user.zip || user.pincode || "",
+      address: prev.address || addrStr,
+      apartment: prev.apartment || user.apartment || addrObj?.apartment || addrObj?.line2 || "",
+      city: prev.city || user.city || addrObj?.city || "",
+      state: prev.state || user.state || addrObj?.state || "",
+      zip: prev.zip || user.zip || user.pincode || addrObj?.zip || addrObj?.pincode || addrObj?.postalCode || "",
     }));
   }, [isAuthenticated, user]);
 
