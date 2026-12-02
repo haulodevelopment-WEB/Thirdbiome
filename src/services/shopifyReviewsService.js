@@ -48,10 +48,7 @@ export async function fetchShopifyReviews() {
       per_page: "100",
     });
 
-    const endpoint = import.meta.env.DEV
-      ? "/api/judgeme/reviews"
-      : "https://judge.me/api/v1/reviews";
-    const res = await fetch(`${endpoint}?${params.toString()}`);
+    const res = await fetch(`/api/judgeme/reviews?${params.toString()}`);
 
     if (!res.ok) {
       console.warn(`[ShopifyReviews] Judge.me API returned HTTP ${res.status}`);
