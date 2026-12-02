@@ -42,8 +42,8 @@ a{ color:inherit; text-decoration:none; }
 
 /* ---- shared bits ---- */
 .wrap{ width:100%; max-width:1320px; margin-inline:auto; padding-inline:clamp(20px,3.5vw,40px); }
-.eyebrow{ font-family:var(--mono); font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); font-weight:500; display:inline-flex; align-items:center; gap:9px; }
-.eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--green); }
+.eyebrow{ font-family:var(--mono); font-size:.9rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); font-weight:500; display:inline-flex; align-items:center; gap:9px; }
+.eyebrow::before{ content:""; width:9px; height:9px; border-radius:50%; background:var(--green); }
 .eyebrow.dot-dark::before{ background:var(--ink); }
 .muted{ color:var(--ink-soft); }
 
@@ -506,6 +506,7 @@ a{ color:inherit; text-decoration:none; }
 .hero{ display:grid; grid-template-columns:1.02fr 1fr; min-height:clamp(640px,88vh,880px); }
 .hero__copy{ padding:clamp(30px,4vw,70px); display:flex; flex-direction:column; justify-content:center; }
 .hero__copy .eyebrow{ font-weight:700; font-size:.9rem; color:var(--ink-mid); }
+.hero__copy .eyebrow::before{ width:9px; height:9px; }
 .hero__copy h1{ font-size:clamp(2.6rem,5vw,5rem); margin:18px 0 0; }
 .hero__copy h1 em{ font-style:normal; color:var(--green); }
 .hero__sub{ font-size:clamp(1.05rem,1.4vw,1.22rem); color:var(--ink-soft); margin:20px 0 0; max-width:42ch; }
@@ -1042,7 +1043,7 @@ a{ color:inherit; text-decoration:none; }
 /* ============ PDP ============ */
 .pdp{ display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(20px,3vw,44px); align-items:start; }
 .pdp__gallery, .pdp__info{ min-width:0; } /* let the gallery column constrain so the thumb strip scrolls instead of stretching the page */
-.pdp__return{ font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); display:inline-flex; gap:7px; align-items:center; margin-bottom:16px; }
+.pdp__return{ font-family:var(--mono); font-size:.86rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); display:inline-flex; gap:7px; align-items:center; margin-bottom:16px; }
 .pdp__main{ position:relative; aspect-ratio:4/5; border-radius:var(--r-lg); overflow:hidden; background:var(--card); }
 .pdp__track{ display:flex; width:100%; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
 .pdp__track::-webkit-scrollbar{ display:none; }

@@ -37,6 +37,10 @@ jobs:
 
       - name: Build website
         run: npm run build
+        env:
+          VITE_SHOPIFY_STORE_DOMAIN: ${{ secrets.VITE_SHOPIFY_STORE_DOMAIN }}
+          VITE_SHOPIFY_STOREFRONT_TOKEN: ${{ secrets.VITE_SHOPIFY_STOREFRONT_TOKEN }}
+          VITE_SHOPIFY_PRODUCT_ID: ${{ secrets.VITE_SHOPIFY_PRODUCT_ID }}
 
       - name: Ensure custom domain CNAME
         run: |
