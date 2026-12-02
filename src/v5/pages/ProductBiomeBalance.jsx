@@ -537,6 +537,22 @@ export default function ProductBiomeBalance() {
       </section>
 
       {/* DELIVERY SCIENCE (frosted-glass panel over nature photo) */}
+      {/* RESULTS (patient outcome cards) */}
+      <section className="sheet sheet--pad" data-screen-label="Results">
+        <div className="wrap">
+          <div className="v5-helped">
+            <span className="eyebrow">Real guts, real results</span>
+            <h2>What it did for <em>them.</em></h2>
+            <div className="v5-patgrid" style={{ gridTemplateColumns: "repeat(3,1fr)" }}>
+              <Link className="v5-pcard" to="/case-studies#v5-karthikayan"><div className="v5-pcard__av"><img src={IMG.patKarthikayan} alt="Karthikayan" /></div><div className="v5-pcard__name">Karthikayan</div><div className="v5-pcard__meta">30 · Male · 30 days</div><div className="v5-pcard__tag">Severe bloating, cravings & acne.</div><div className="v5-pcard__stat"><span className="n">90%</span><span className="l">bloating drop</span></div></Link>
+              <Link className="v5-pcard" to="/case-studies#v5-aravind"><div className="v5-pcard__av"><img src={IMG.patAravind} alt="Aravind" /></div><div className="v5-pcard__name">Aravind</div><div className="v5-pcard__meta">46 · Male · 4 weeks</div><div className="v5-pcard__tag">Chronic gas, bloating, gut-brain symptoms.</div><div className="v5-pcard__stat"><span className="n">44%</span><span className="l">gas reduction</span></div></Link>
+              <Link className="v5-pcard" to="/case-studies#v5-shweta"><div className="v5-pcard__av"><img src={IMG.patShweta} alt="Shweta" /></div><div className="v5-pcard__name">Shweta</div><div className="v5-pcard__meta">36 · Female · 30 days</div><div className="v5-pcard__tag">Constipation, fasting headaches & mood.</div><div className="v5-pcard__stat"><span className="n">80%</span><span className="l">irritability drop</span></div></Link>
+            </div>
+            <div className="v5-helped__foot"><Link className="btn btn--white" to="/case-studies">Read all case studies →</Link><p className="v5-helped__disc">All cases are single-participant, self-reported, and do not establish causality.</p></div>
+          </div>
+        </div>
+      </section>
+
       {/* WHAT'S INSIDE (supplement facts + cert pills) */}
       <section className="sheet sheet--pad" id="inside" data-screen-label="What's inside">
         <div className="wrap">
@@ -673,22 +689,6 @@ export default function ProductBiomeBalance() {
           </div>
         </div>
       </section>
-
-      {/* RESULTS (patient outcome cards) - hidden */}
-      {/* <section className="sheet sheet--pad" data-screen-label="Results">
-        <div className="wrap">
-          <div className="v5-helped">
-            <span className="eyebrow">Real guts, real results</span>
-            <h2>What it did for <em>them.</em></h2>
-            <div className="v5-patgrid" style={{ gridTemplateColumns: "repeat(3,1fr)" }}>
-              <Link className="v5-pcard" to="/case-studies#v5-karthikayan"><div className="v5-pcard__av"><img src={IMG.patKarthikayan} alt="Karthikayan" /></div><div className="v5-pcard__name">Karthikayan</div><div className="v5-pcard__meta">30 · Male · 30 days</div><div className="v5-pcard__tag">Severe bloating, cravings & acne.</div><div className="v5-pcard__stat"><span className="n">90%</span><span className="l">bloating drop</span></div></Link>
-              <Link className="v5-pcard" to="/case-studies#v5-aravind"><div className="v5-pcard__av"><img src={IMG.patAravind} alt="Aravind" /></div><div className="v5-pcard__name">Aravind</div><div className="v5-pcard__meta">46 · Male · 4 weeks</div><div className="v5-pcard__tag">Chronic gas, bloating, gut-brain symptoms.</div><div className="v5-pcard__stat"><span className="n">44%</span><span className="l">gas reduction</span></div></Link>
-              <Link className="v5-pcard" to="/case-studies#v5-shweta"><div className="v5-pcard__av"><img src={IMG.patShweta} alt="Shweta" /></div><div className="v5-pcard__name">Shweta</div><div className="v5-pcard__meta">36 · Female · 30 days</div><div className="v5-pcard__tag">Constipation, fasting headaches & mood.</div><div className="v5-pcard__stat"><span className="n">80%</span><span className="l">irritability drop</span></div></Link>
-            </div>
-            <div className="v5-helped__foot"><Link className="btn btn--white" to="/case-studies">Read all case studies →</Link><p className="v5-helped__disc">All cases are single-participant, self-reported, and do not establish causality.</p></div>
-          </div>
-        </div>
-      </section> */}
 
       {/* REVIEWS (Full CRUD with customer-posted product photos) */}
       <ProductReviews />

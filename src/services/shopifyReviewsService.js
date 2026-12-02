@@ -28,40 +28,52 @@ function normalizeShopifyReview(item, idx) {
 
 /**
  * Fetches live product reviews from Judge.me (Shopify) API.
- * Uses VITE_JUDGEME_API_TOKEN or VITE_SHOPIFY_STOREFRONT_TOKEN from .env.local.
+ * In production, calls the serverless proxy (/api/judgeme/reviews) so tokens stay server-side.
+ * In local dev, falls back to Vite's /api/judgeme proxy using .env.local VITE_* vars.
  */
 export async function fetchShopifyReviews() {
-  const domain = import.meta.env.VITE_SHOPIFY_STORE_DOMAIN;
-  const token = import.meta.env.VITE_JUDGEME_API_TOKEN || import.meta.env.VITE_SHOPIFY_STOREFRONT_TOKEN;
-  const productId = import.meta.env.VITE_SHOPIFY_PRODUCT_ID;
-
-  if (!domain || !token || token === DUMMY_TOKEN || !productId) {
-    console.warn("[ShopifyReviews] Skipping fetch: set your Judge.me API token in .env.local (VITE_SHOPIFY_STOREFRONT_TOKEN or VITE_JUDGEME_API_TOKEN) and restart npm run dev.");
-    return null;
-  }
-
   try {
-    const params = new URLSearchParams({
-      api_token: token,
-      shop_domain: domain,
-      external_id: productId,
-      per_page: "100",
-    });
-
-    const targetUrl = `https://judge.me/api/v1/reviews?${params.toString()}`;
-    let res = await fetch(`/api/judgeme/reviews?${params.toString()}`).catch(() => null);
-    const isJson = res && res.ok && res.headers.get("content-type")?.includes("application/json");
+    let res = await fetch("/api/judgeme/reviews").catch(() => null);
+    let isJson = res && res.ok && res.headers.get("content-type")?.includes("application/json");
 
     if (!isJson) {
-      res = await fetch(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`).catch(() => null);
-      const corsOk = res && res.ok && res.headers.get("content-type")?.includes("application/json");
-      if (!corsOk) {
-        res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`);
+      const domain = import.meta.env.VITE_SHOPIFY_STORE_DOMAIN;
+      const token = import.meta.env.VITE_JUDGEME_API_TOKEN || import.meta.env.VITE_SHOPIFY_STOREFRONT_TOKEN;
+      const productId = import.meta.env.VITE_SHOPIFY_PRODUCT_ID;
+
+      if (!domain || !token || token === DUMMY_TOKEN || !productId) {
+        console.warn("[ShopifyReviews] Skipping fetch: serverless /api/judgeme/reviews unavailable and no VITE_* env vars set.");
+        return null;
+      }
+
+      const params = new URLSearchParams({
+        api_token: token,
+        shop_domain: domain,
+        external_id: productId,
+        per_page: "100",
+      });
+
+      const targetUrl = `https://judge.me/api/v1/reviews?${params.toString()}`;
+      const candidates = [
+        `/api/judgeme/reviews?${params.toString()}`,
+        targetUrl,
+        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+      ];
+
+      res = null;
+      for (const url of candidates) {
+        const attempt = await fetch(url).catch(() => null);
+        const ok = attempt && attempt.ok && attempt.headers.get("content-type")?.includes("application/json");
+        if (ok) {
+          res = attempt;
+          break;
+        }
       }
     }
 
-    if (!res.ok) {
-      console.warn(`[ShopifyReviews] Judge.me API returned HTTP ${res.status}`);
+    if (!res) {
+      console.warn("[ShopifyReviews] All Judge.me endpoints failed or returned non-JSON.");
       return null;
     }
 

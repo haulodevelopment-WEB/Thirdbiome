@@ -352,6 +352,7 @@ export default function ProductReviews() {
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
   const [activeLightboxImg, setActiveLightboxImg] = useState(null);
   const [toastMessage, setToastMessage] = useState("");
+  const [expandedReviews, setExpandedReviews] = useState({});
 
   // Form state
   const [formName, setFormName] = useState("");
@@ -591,6 +592,8 @@ export default function ProductReviews() {
         <div className="revs">
           {paginatedReviews.map((r) => {
             const isOwner = r.isUserSubmitted === true;
+            const isLong = (r.quote || "").length > 220;
+            const isExpanded = !!expandedReviews[r.id];
             return (
               <div className={`rev${isOwner ? " rev--owner" : ""}`} key={r.id}>
                 {/* Header line: Stars & Topics & User Badge */}
@@ -648,7 +651,16 @@ export default function ProductReviews() {
                 )}
 
                 {/* Review Text */}
-                <p className="rev__quote">{r.quote}</p>
+                <p className={`rev__quote${!isExpanded ? " is-clamped" : ""}`}>{r.quote}</p>
+                {isLong && (
+                  <button
+                    type="button"
+                    className="rev__readmore"
+                    onClick={() => setExpandedReviews((prev) => ({ ...prev, [r.id]: !prev[r.id] }))}
+                  >
+                    {isExpanded ? "Show less" : "Read more"}
+                  </button>
+                )}
 
                 {/* Product Image Posted by User (as shown in reference image) */}
                 {r.photo && (

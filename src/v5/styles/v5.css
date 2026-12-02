@@ -821,7 +821,10 @@ a{ color:inherit; text-decoration:none; }
 
 .rev__topics{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 10px; }
 .rev__topics span{ padding:3px 8px; border-radius:999px; color:var(--green-d); background:color-mix(in srgb,var(--green) 10%,var(--panel)); font-size:.64rem; font-weight:600; }
-.rev__quote{ font-size:.92rem; line-height:1.52; color:var(--ink); margin:0 0 14px; flex:1; }
+.rev__quote{ font-size:.92rem; line-height:1.52; color:var(--ink); margin:0 0 14px; }
+.rev__quote.is-clamped{ display:-webkit-box; -webkit-line-clamp:6; -webkit-box-orient:vertical; overflow:hidden; }
+.rev__readmore{ background:none; border:none; padding:0; margin:-6px 0 14px; align-self:flex-start; font-family:inherit; font-size:.82rem; font-weight:700; color:var(--green-d); cursor:pointer; }
+.rev__readmore:hover{ text-decoration:underline; }
 
 /* Review Product Photo Thumbnail (As requested from reference image) */
 .rev__photo-wrap{ margin-bottom:14px; }
