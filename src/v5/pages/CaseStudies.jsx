@@ -112,6 +112,216 @@ const CARDS = [
       { n: "63%", l: "Constipation ↓" },
     ],
   },
+  {
+    id: "nimesh",
+    cats: "digestion brain energy",
+    av: "N",
+    avStyle: { background: "#2e5e3b" },
+    name: "Nimesh",
+    meta: "35 · Male · 30 days",
+    tags: ["Bloating", "High-protein diet", "Mood"],
+    stats: [
+      { n: "100%", l: "Bloating gone" },
+      { n: "100%", l: "Mood ↑" },
+      { n: "67%", l: "Fatigue ↓" },
+    ],
+  },
+  {
+    id: "shreya",
+    cats: "digestion brain womens",
+    av: "Sj",
+    avStyle: { background: "#4e8a43" },
+    name: "Shreya",
+    meta: "31 · Female · 30 days",
+    tags: ["Gas & bloating", "Headaches", "Constipation"],
+    stats: [
+      { n: "80%", l: "Gas ↓" },
+      { n: "75%", l: "Headaches ↓" },
+      { n: "67%", l: "Bloating ↓" },
+    ],
+  },
+  {
+    id: "prakriti",
+    cats: "digestion brain energy womens",
+    av: "Py",
+    avStyle: { background: "#356844" },
+    name: "Dr. Prakriti",
+    meta: "24 · Female · 30 days",
+    tags: ["Brain fog", "Fatigue", "Sugar cravings"],
+    stats: [
+      { n: "100%", l: "Brain fog gone" },
+      { n: "100%", l: "Gas gone" },
+      { n: "100%", l: "Mood ↑" },
+    ],
+  },
+  {
+    id: "ruchika",
+    cats: "digestion brain womens",
+    av: "R",
+    avStyle: { background: "#3f7a53" },
+    name: "Ruchika",
+    meta: "41 · Female · 30 days",
+    tags: ["Brain fog", "Mood", "Women's health"],
+    stats: [
+      { n: "20%", l: "Low mood ↓" },
+      { n: "17%", l: "Brain fog ↓" },
+      { n: "Lighter", l: "Menstrual comfort" },
+    ],
+  },
+  {
+    id: "kabir",
+    cats: "digestion energy",
+    av: "Km",
+    avStyle: { background: "#2b593c" },
+    name: "Kabir",
+    meta: "23 · Male · 30 days",
+    tags: ["Bloating", "Gas & burping", "Outside food"],
+    stats: [
+      { n: "40%", l: "Bloating ↓" },
+      { n: "40%", l: "Gas ↓" },
+      { n: "Better", l: "Energy" },
+    ],
+  },
+  {
+    id: "manish",
+    cats: "digestion brain skin",
+    av: "M",
+    avStyle: { background: "#32643f" },
+    name: "Manish",
+    meta: "Male · 30 days · High-protein diet",
+    tags: ["Bloating", "Sugar cravings", "Skin"],
+    stats: [
+      { n: "100%", l: "Bloating gone" },
+      { n: "89%", l: "Cravings ↓" },
+      { n: "86%", l: "Gas ↓" },
+    ],
+  },
+  {
+    id: "ashita",
+    cats: "digestion brain energy skin womens",
+    av: "As",
+    avStyle: { background: "#437f52" },
+    name: "Ashita",
+    meta: "26 · Female · 500 mg",
+    tags: ["Bloating", "Fatigue", "Sleep"],
+    stats: [
+      { n: "100%", l: "Bloating gone" },
+      { n: "80%", l: "Mood ↑" },
+      { n: "71%", l: "Fatigue ↓" },
+    ],
+  },
+  {
+    id: "divya",
+    cats: "digestion energy womens",
+    av: "Dc",
+    avStyle: { background: "#295c48" },
+    name: "Divya",
+    meta: "Female · Postbiotic",
+    tags: ["Gas & burping", "Incomplete evacuation", "Energy"],
+    stats: [
+      { n: "100%", l: "Gas gone" },
+      { n: "71%", l: "Evacuation ↑" },
+      { n: "71%", l: "Fatigue ↓" },
+    ],
+  },
+  {
+    id: "sahana",
+    cats: "digestion brain energy womens",
+    av: "Sa",
+    avStyle: { background: "#3c7548" },
+    name: "Sahana",
+    meta: "31 · Female · Postbiotic",
+    tags: ["Sugar cravings", "Evacuation", "Nausea"],
+    stats: [
+      { n: "89%", l: "Cravings ↓" },
+      { n: "7→0", l: "Evacuation" },
+      { n: "7→0", l: "Nausea" },
+    ],
+  },
+  {
+    id: "varshita",
+    cats: "digestion brain skin womens",
+    av: "V",
+    avStyle: { background: "#41734d" },
+    name: "Varshita",
+    meta: "24 · Female · Postbiotic",
+    tags: ["Stomach cramps", "Constipation", "Sleep"],
+    stats: [
+      { n: "100%", l: "Cramps gone" },
+      { n: "63%", l: "Sleep ↑" },
+      { n: "Better", l: "Constipation" },
+    ],
+  },
+  {
+    id: "manish",
+    cats: "digestion brain skin",
+    av: "M",
+    avStyle: { background: "#32643f" },
+    name: "Manish",
+    meta: "Male · 30 days · High-protein diet",
+    tags: ["Bloating", "Sugar cravings", "Skin"],
+    stats: [
+      { n: "100%", l: "Bloating gone" },
+      { n: "89%", l: "Cravings ↓" },
+      { n: "86%", l: "Gas ↓" },
+    ],
+  },
+  {
+    id: "ashita",
+    cats: "digestion brain energy skin womens",
+    av: "As",
+    avStyle: { background: "#437f52" },
+    name: "Ashita",
+    meta: "26 · Female · 500 mg",
+    tags: ["Bloating", "Fatigue", "Sleep"],
+    stats: [
+      { n: "100%", l: "Bloating gone" },
+      { n: "80%", l: "Mood ↑" },
+      { n: "71%", l: "Fatigue ↓" },
+    ],
+  },
+  {
+    id: "divya",
+    cats: "digestion energy womens",
+    av: "Dc",
+    avStyle: { background: "#295c48" },
+    name: "Divya",
+    meta: "Female · Postbiotic",
+    tags: ["Gas & burping", "Incomplete evacuation", "Energy"],
+    stats: [
+      { n: "100%", l: "Gas gone" },
+      { n: "71%", l: "Evacuation ↑" },
+      { n: "71%", l: "Fatigue ↓" },
+    ],
+  },
+  {
+    id: "sahana",
+    cats: "digestion brain energy womens",
+    av: "Sa",
+    avStyle: { background: "#3c7548" },
+    name: "Sahana",
+    meta: "31 · Female · Postbiotic",
+    tags: ["Sugar cravings", "Evacuation", "Nausea"],
+    stats: [
+      { n: "89%", l: "Cravings ↓" },
+      { n: "7→0", l: "Evacuation" },
+      { n: "7→0", l: "Nausea" },
+    ],
+  },
+  {
+    id: "varshita",
+    cats: "digestion brain skin womens",
+    av: "V",
+    avStyle: { background: "#41734d" },
+    name: "Varshita",
+    meta: "24 · Female · Postbiotic",
+    tags: ["Stomach cramps", "Constipation", "Sleep"],
+    stats: [
+      { n: "100%", l: "Cramps gone" },
+      { n: "63%", l: "Sleep ↑" },
+      { n: "Better", l: "Constipation" },
+    ],
+  },
 ];
 
 /* Expandable case detail item (.v5-cs-item), max-height accordion */
@@ -393,6 +603,438 @@ export function CaseStudyBrowser({ syncHash = false }) {
               <p className="v5-cs-disc">Single participant · self-reported · causality cannot be established</p>
             </CsItem>
 
+            <CsItem
+              id="nimesh"
+              open={!!open.nimesh}
+              onToggle={() => toggle("nimesh")}
+              itemRef={(el) => (itemRefs.current.nimesh = el)}
+              av="N"
+              avStyle={{ background: "#2e5e3b", width: "40px", height: "40px", fontSize: ".9rem" }}
+              title="Nimesh, Bloating, Mood & Gut-Brain"
+              meta="35 · Male · 30 days · high-protein diet (~100 g/day) · no lifestyle changes"
+            >
+              <div className="v5-cs-quote">"Complete resolution of bloating and mood-related symptoms, with independent confirmation of improved mood by his partner."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Bloating (4→0)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Mood / Irritability (3→0)</div></div>
+                <div className="v5-cs-top"><div className="n">67%</div><div className="l">Fatigue After Rest (3→1)</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Mood Changes / Irritability</td><td>3</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Bloating</td><td>4</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Anxiety / Low Mood</td><td>5</td><td>2</td><td className="pct">60%</td></tr>
+                <tr><td>Feeling Tired After Rest</td><td>3</td><td>1</td><td className="pct">67%</td></tr>
+                <tr><td>Brain Fog</td><td>6</td><td>4</td><td className="pct">33%</td></tr>
+                <tr><td>Incomplete Evacuation</td><td>6</td><td>4</td><td className="pct">33%</td></tr>
+                <tr><td>Gas</td><td>4</td><td>4</td><td className="pct">No Change</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> May benefit individuals with bloating, incomplete evacuation, and gut-related mood or cognitive symptoms, including those on high-protein diets.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · no biomarker validation · no dietary control</p>
+            </CsItem>
+
+            <CsItem
+              id="shreya"
+              open={!!open.shreya}
+              onToggle={() => toggle("shreya")}
+              itemRef={(el) => (itemRefs.current.shreya = el)}
+              av="Sj"
+              avStyle={{ background: "#4e8a43", width: "40px", height: "40px", fontSize: ".8rem" }}
+              title="Shreya, Gas, Headaches & Bowel Regularity"
+              meta="31 · Female · 30 days · no dietary or lifestyle changes"
+            >
+              <div className="v5-cs-quote">"Bowel movements became regular in the morning, with marked reductions in headaches, gas, bloating, and stress intolerance."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">80%</div><div className="l">Gas / Burping (5→1)</div></div>
+                <div className="v5-cs-top"><div className="n">75%</div><div className="l">Headaches / Migraines (8→2)</div></div>
+                <div className="v5-cs-top"><div className="n">67%</div><div className="l">Bloating (6→2)</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Headaches / Migraines</td><td>8</td><td>2</td><td className="pct">75%</td></tr>
+                <tr><td>Stress Handling Difficulty</td><td>7</td><td>3</td><td className="pct">57%</td></tr>
+                <tr><td>Gas / Burping</td><td>5</td><td>1</td><td className="pct">80%</td></tr>
+                <tr><td>Bloating</td><td>6</td><td>2</td><td className="pct">67%</td></tr>
+                <tr><td>Anxiety / Low Mood</td><td>6</td><td>3</td><td className="pct">50%</td></tr>
+                <tr><td>Brain Fog</td><td>7</td><td>4</td><td className="pct">43%</td></tr>
+                <tr><td>Incomplete Evacuation</td><td>8</td><td>4</td><td className="pct">50%</td></tr>
+                <tr><td>Bad Breath / Coated Tongue</td><td>4</td><td>2</td><td className="pct">50%</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> May benefit individuals experiencing constipation, bloating, headaches, and gut-related mood or stress symptoms.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · no biomarker validation · no dietary control</p>
+            </CsItem>
+
+            <CsItem
+              id="prakriti"
+              open={!!open.prakriti}
+              onToggle={() => toggle("prakriti")}
+              itemRef={(el) => (itemRefs.current.prakriti = el)}
+              av="Py"
+              avStyle={{ background: "#356844", width: "40px", height: "40px", fontSize: ".8rem" }}
+              title="Dr. Prakriti, Brain Fog, Fatigue & Gut-Brain"
+              meta="24 · Female · 30 days · MBBS intern · no lifestyle changes"
+            >
+              <div className="v5-cs-quote">"Complete resolution of brain fog, gas, and digestion-related mood changes, with friends noting she appeared noticeably calmer and happier."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Brain Fog (6→0)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Gas / Burping (4→0)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Mood / Irritability (5→0)</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Brain Fog</td><td>6</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Mood Changes / Irritability</td><td>5</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Gas / Burping</td><td>4</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Fatigue</td><td>7</td><td>2</td><td className="pct">71%</td></tr>
+                <tr><td>Bloating</td><td>4</td><td>1</td><td className="pct">75%</td></tr>
+                <tr><td>Sugar Cravings</td><td>9</td><td>3</td><td className="pct">67%</td></tr>
+                <tr><td>Stress Handling Difficulty</td><td>5</td><td>2</td><td className="pct">60%</td></tr>
+                <tr><td>Bad Breath / Coated Tongue</td><td>3</td><td>1</td><td className="pct">67%</td></tr>
+                <tr><td>Headaches / Migraines</td><td>6</td><td>3</td><td className="pct">50%</td></tr>
+                <tr><td>Stomach Aches / Cramps</td><td>2</td><td>1</td><td className="pct">50%</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> May provide benefits extending beyond digestive health, with meaningful improvements in energy, cognitive function, cravings, and stress tolerance.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · no biomarker validation · no dietary control</p>
+            </CsItem>
+
+            <CsItem
+              id="ruchika"
+              open={!!open.ruchika}
+              onToggle={() => toggle("ruchika")}
+              itemRef={(el) => (itemRefs.current.ruchika = el)}
+              av="R"
+              avStyle={{ background: "#3f7a53", width: "40px", height: "40px", fontSize: ".9rem" }}
+              title="Ruchika, Brain Fog, Mood & Digestive Wellbeing"
+              meta="41 · Female · 30 days · ~80 g protein/day · concurrent Vitamin D3 & Omega-3"
+            >
+              <div className="v5-cs-quote">"Felt her gut was getting cleaner and metabolism boosted, with no heaviness during menstruation and friends noting she appeared lighter and happier."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">20%</div><div className="l">Anxiety / Low Mood (5→4)</div></div>
+                <div className="v5-cs-top"><div className="n">17%</div><div className="l">Brain Fog (6→5)</div></div>
+                <div className="v5-cs-top"><div className="n">Lighter</div><div className="l">Menstrual comfort</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Anxiety / Low Mood (Digestion)</td><td>5</td><td>4</td><td className="pct">20%</td></tr>
+                <tr><td>Brain Fog</td><td>6</td><td>5</td><td className="pct">17%</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> May contribute to improvements in perceived digestive wellbeing, menstrual comfort, and gut-related mood symptoms, even when score changes are modest.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · concurrent Vitamin D3 &amp; Omega-3 · no biomarker validation</p>
+            </CsItem>
+
+            <CsItem
+              id="kabir"
+              open={!!open.kabir}
+              onToggle={() => toggle("kabir")}
+              itemRef={(el) => (itemRefs.current.kabir = el)}
+              av="Km"
+              avStyle={{ background: "#2b593c", width: "40px", height: "40px", fontSize: ".8rem" }}
+              title="Kabir, Bloating, Gas & Fatigue"
+              meta="23 · Male · 30 days · frequent outside food · no lifestyle changes"
+            >
+              <div className="v5-cs-quote">"Moderate improvements in bloating, gas, and perceived energy levels despite continuing to consume predominantly outside food."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">40%</div><div className="l">Bloating (10→6)</div></div>
+                <div className="v5-cs-top"><div className="n">40%</div><div className="l">Gas / Burping (10→6)</div></div>
+                <div className="v5-cs-top"><div className="n">Better</div><div className="l">Energy (qualitative)</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Bloating</td><td>10</td><td>6</td><td className="pct">40%</td></tr>
+                <tr><td>Gas / Burping</td><td>10</td><td>6</td><td className="pct">40%</td></tr>
+                <tr><td>Fatigue</td><td>Reported</td><td>Improved</td><td className="pct">Qualitative</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> May help reduce digestive discomfort and improve perceived energy levels in individuals who frequently consume outside food, even without dietary changes.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · no biomarker validation · no dietary control</p>
+            </CsItem>
+
+            <CsItem
+              id="manish"
+              open={!!open.manish}
+              onToggle={() => toggle("manish")}
+              itemRef={(el) => (itemRefs.current.manish = el)}
+              av="M"
+              avStyle={{ background: "#32643f", width: "40px", height: "40px", fontSize: ".9rem" }}
+              title="Manish, Bloating, Cravings & High-Protein Diet"
+              meta="Male · 30 days · 80–100 g protein/day · no lifestyle changes"
+            >
+              <div className="v5-cs-quote">"Complete resolution of bloating and constipation, with marked reductions in sugar cravings, gas, and mood disturbances while maintaining a high-protein diet."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Bloating (6→0)</div></div>
+                <div className="v5-cs-top"><div className="n">89%</div><div className="l">Sugar Cravings (9→1)</div></div>
+                <div className="v5-cs-top"><div className="n">86%</div><div className="l">Gas / Burping (7→1)</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Bloating</td><td>6</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Sugar / Refined Carb Cravings</td><td>9</td><td>1</td><td className="pct">89%</td></tr>
+                <tr><td>Mood Changes / Irritability</td><td>7</td><td>1</td><td className="pct">86%</td></tr>
+                <tr><td>Gas / Burping</td><td>7</td><td>1</td><td className="pct">86%</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> May provide comprehensive digestive support for individuals on higher-protein diets, with benefits extending to cravings, mood, bowel regularity, and perceived skin health.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · no biomarker validation · no dietary control</p>
+            </CsItem>
+
+            <CsItem
+              id="ashita"
+              open={!!open.ashita}
+              onToggle={() => toggle("ashita")}
+              itemRef={(el) => (itemRefs.current.ashita = el)}
+              av="As"
+              avStyle={{ background: "#437f52", width: "40px", height: "40px", fontSize: ".8rem" }}
+              title="Ashita, Bloating, Energy, Sleep & Gut-Brain"
+              meta="26 · Female · 500 mg · concurrent gym, clean diet, Vitamin D & Calcium"
+            >
+              <div className="v5-cs-quote">"Complete resolution of bloating alongside substantial reductions in fatigue, brain fog, gas, and difficulty falling asleep during postbiotic use with lifestyle changes."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Bloating (7→0)</div></div>
+                <div className="v5-cs-top"><div className="n">80%</div><div className="l">Mood / Irritability (5→1)</div></div>
+                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Fatigue &amp; Sleep (7→2)</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Bloating</td><td>7</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Mood Changes / Irritability</td><td>5</td><td>1</td><td className="pct">80%</td></tr>
+                <tr><td>Headaches</td><td>4</td><td>1</td><td className="pct">75%</td></tr>
+                <tr><td>Gas / Burping</td><td>7</td><td>2</td><td className="pct">71%</td></tr>
+                <tr><td>Fatigue</td><td>7</td><td>2</td><td className="pct">71%</td></tr>
+                <tr><td>Brain Fog</td><td>7</td><td>2</td><td className="pct">71%</td></tr>
+                <tr><td>Difficulty Falling Asleep</td><td>7</td><td>2</td><td className="pct">71%</td></tr>
+                <tr><td>Sugar Cravings</td><td>8</td><td>3</td><td className="pct">63%</td></tr>
+                <tr><td>Incomplete Evacuation</td><td>8</td><td>4</td><td className="pct">50%</td></tr>
+                <tr><td>Acne</td><td>6</td><td>3</td><td className="pct">50%</td></tr>
+                <tr><td>Anxiety / Low Mood</td><td>7</td><td>4</td><td className="pct">43%</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> Broad improvements across digestive, cognitive, emotional, sleep, and skin domains observed during postbiotic use alongside exercise and cleaner eating.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · concurrent gym, clean diet, Vitamin D &amp; Calcium · association, not causation</p>
+            </CsItem>
+
+            <CsItem
+              id="divya"
+              open={!!open.divya}
+              onToggle={() => toggle("divya")}
+              itemRef={(el) => (itemRefs.current.divya = el)}
+              av="Dc"
+              avStyle={{ background: "#295c48", width: "40px", height: "40px", fontSize: ".8rem" }}
+              title="Divya, Bowel Evacuation, Food Tolerance & Energy"
+              meta="Female · Postbiotic · self-reported outcomes"
+            >
+              <div className="v5-cs-quote">"Complete resolution of gas and burping, substantial improvement in bowel emptying and energy, plus reduced burning after spicy meals."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Gas / Burping (2→0)</div></div>
+                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Incomplete Evacuation (7→2)</div></div>
+                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Fatigue / Low Energy (7→2)</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Gas / Burping</td><td>2</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Incomplete Evacuation</td><td>7</td><td>2</td><td className="pct">71%</td></tr>
+                <tr><td>Fatigue / Low Energy</td><td>7</td><td>2</td><td className="pct">71%</td></tr>
+                <tr><td>Constipation with Regular Foods</td><td>6</td><td>4</td><td className="pct">33%</td></tr>
+                <tr><td>Bad Breath</td><td>6</td><td>4</td><td className="pct">33%</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> Meaningful improvements across digestive function, bowel evacuation, food tolerance, oral symptoms, and perceived energy.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · duration/dosage not provided · no biomarker validation</p>
+            </CsItem>
+
+            <CsItem
+              id="sahana"
+              open={!!open.sahana}
+              onToggle={() => toggle("sahana")}
+              itemRef={(el) => (itemRefs.current.sahana = el)}
+              av="Sa"
+              avStyle={{ background: "#3c7548", width: "40px", height: "40px", fontSize: ".8rem" }}
+              title="Sahana, Cravings, Evacuation, Nausea & Gut-Brain"
+              meta="31 · Female · Postbiotic · self-reported outcomes"
+            >
+              <div className="v5-cs-quote">"Complete resolution of incomplete evacuation, post-meal nausea, and headaches alongside marked reductions in sugar cravings, bloating, and fatigue."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">89%</div><div className="l">Sugar Cravings (9→1)</div></div>
+                <div className="v5-cs-top"><div className="n">7→0</div><div className="l">Incomplete Evacuation</div></div>
+                <div className="v5-cs-top"><div className="n">7→0</div><div className="l">Post-Meal Nausea</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Headaches / Migraines</td><td>8</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Incomplete Evacuation</td><td>7</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Post-Meal Nausea</td><td>7</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Cold Hands / Feet</td><td>6</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Stomach Aches / Cramps</td><td>4</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Sugar Cravings</td><td>9</td><td>1</td><td className="pct">89%</td></tr>
+                <tr><td>Bloating</td><td>7</td><td>1</td><td className="pct">86%</td></tr>
+                <tr><td>Stress Handling Difficulty</td><td>7</td><td>1</td><td className="pct">86%</td></tr>
+                <tr><td>Gas / Burping</td><td>6</td><td>1</td><td className="pct">83%</td></tr>
+                <tr><td>Low Mood with Digestive Issues</td><td>9</td><td>2</td><td className="pct">78%</td></tr>
+                <tr><td>Brain Fog</td><td>8</td><td>2</td><td className="pct">75%</td></tr>
+                <tr><td>Fatigue</td><td>8</td><td>3</td><td className="pct">63%</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> Illustrates how improvements in digestive and bowel comfort may coincide with broader changes in energy, cognitive clarity, cravings, mood, and perceived wellbeing.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · duration/dosage not provided · no biomarker validation</p>
+            </CsItem>
+
+            <CsItem
+              id="varshita"
+              open={!!open.varshita}
+              onToggle={() => toggle("varshita")}
+              itemRef={(el) => (itemRefs.current.varshita = el)}
+              av="V"
+              avStyle={{ background: "#41734d", width: "40px", height: "40px", fontSize: ".9rem" }}
+              title="Varshita, Stomach Cramps, Constipation & Sleep"
+              meta="24 · Female · Postbiotic · self-reported outcomes"
+            >
+              <div className="v5-cs-quote">"Complete resolution of stomach aches and cramps (7/10 → 0/10) with drastic improvement in severe constipation, better sleep initiation, and clearer skin."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Stomach Aches / Cramps (7→0)</div></div>
+                <div className="v5-cs-top"><div className="n">63%</div><div className="l">Trouble Falling Asleep (8→3)</div></div>
+                <div className="v5-cs-top"><div className="n">Better</div><div className="l">Severe Constipation</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Stomach Aches / Cramps</td><td>7</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Trouble Falling Asleep</td><td>8</td><td>3</td><td className="pct">63%</td></tr>
+                <tr><td>Sugar Cravings</td><td>7</td><td>5</td><td className="pct">29%</td></tr>
+                <tr><td>Brain Fog</td><td>8</td><td>6</td><td className="pct">25%</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> Broad participant-reported improvement spanning digestive comfort, bowel function, sleep initiation, cognitive clarity, cravings, and skin.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · duration/dosage not provided · no biomarker validation</p>
+            </CsItem>
+
+            <CsItem
+              id="manish"
+              open={!!open.manish}
+              onToggle={() => toggle("manish")}
+              itemRef={(el) => (itemRefs.current.manish = el)}
+              av="M"
+              avStyle={{ background: "#32643f", width: "40px", height: "40px", fontSize: ".9rem" }}
+              title="Manish, Bloating, Cravings & High-Protein Diet"
+              meta="Male · 30 days · 80–100 g protein/day · no lifestyle changes"
+            >
+              <div className="v5-cs-quote">"Complete resolution of bloating and constipation, with marked reductions in sugar cravings, gas, and mood disturbances while maintaining a high-protein diet."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Bloating (6→0)</div></div>
+                <div className="v5-cs-top"><div className="n">89%</div><div className="l">Sugar Cravings (9→1)</div></div>
+                <div className="v5-cs-top"><div className="n">86%</div><div className="l">Gas / Burping (7→1)</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Bloating</td><td>6</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Sugar / Refined Carb Cravings</td><td>9</td><td>1</td><td className="pct">89%</td></tr>
+                <tr><td>Mood Changes / Irritability</td><td>7</td><td>1</td><td className="pct">86%</td></tr>
+                <tr><td>Gas / Burping</td><td>7</td><td>1</td><td className="pct">86%</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> May provide comprehensive digestive support for individuals on higher-protein diets, with benefits extending to cravings, mood, bowel regularity, and perceived skin health.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · no biomarker validation · no dietary control</p>
+            </CsItem>
+
+            <CsItem
+              id="ashita"
+              open={!!open.ashita}
+              onToggle={() => toggle("ashita")}
+              itemRef={(el) => (itemRefs.current.ashita = el)}
+              av="As"
+              avStyle={{ background: "#437f52", width: "40px", height: "40px", fontSize: ".8rem" }}
+              title="Ashita, Bloating, Energy, Sleep & Gut-Brain"
+              meta="26 · Female · 500 mg · concurrent gym, clean diet, Vitamin D & Calcium"
+            >
+              <div className="v5-cs-quote">"Complete resolution of bloating alongside substantial reductions in fatigue, brain fog, gas, and difficulty falling asleep during postbiotic use with lifestyle changes."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Bloating (7→0)</div></div>
+                <div className="v5-cs-top"><div className="n">80%</div><div className="l">Mood / Irritability (5→1)</div></div>
+                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Fatigue &amp; Sleep (7→2)</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Bloating</td><td>7</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Mood Changes / Irritability</td><td>5</td><td>1</td><td className="pct">80%</td></tr>
+                <tr><td>Headaches</td><td>4</td><td>1</td><td className="pct">75%</td></tr>
+                <tr><td>Gas / Burping</td><td>7</td><td>2</td><td className="pct">71%</td></tr>
+                <tr><td>Fatigue</td><td>7</td><td>2</td><td className="pct">71%</td></tr>
+                <tr><td>Brain Fog</td><td>7</td><td>2</td><td className="pct">71%</td></tr>
+                <tr><td>Difficulty Falling Asleep</td><td>7</td><td>2</td><td className="pct">71%</td></tr>
+                <tr><td>Sugar Cravings</td><td>8</td><td>3</td><td className="pct">63%</td></tr>
+                <tr><td>Incomplete Evacuation</td><td>8</td><td>4</td><td className="pct">50%</td></tr>
+                <tr><td>Acne</td><td>6</td><td>3</td><td className="pct">50%</td></tr>
+                <tr><td>Anxiety / Low Mood</td><td>7</td><td>4</td><td className="pct">43%</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> Broad improvements across digestive, cognitive, emotional, sleep, and skin domains observed during postbiotic use alongside exercise and cleaner eating.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · concurrent gym, clean diet, Vitamin D &amp; Calcium · association, not causation</p>
+            </CsItem>
+
+            <CsItem
+              id="divya"
+              open={!!open.divya}
+              onToggle={() => toggle("divya")}
+              itemRef={(el) => (itemRefs.current.divya = el)}
+              av="Dc"
+              avStyle={{ background: "#295c48", width: "40px", height: "40px", fontSize: ".8rem" }}
+              title="Divya, Bowel Evacuation, Food Tolerance & Energy"
+              meta="Female · Postbiotic · self-reported outcomes"
+            >
+              <div className="v5-cs-quote">"Complete resolution of gas and burping, substantial improvement in bowel emptying and energy, plus reduced burning after spicy meals."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Gas / Burping (2→0)</div></div>
+                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Incomplete Evacuation (7→2)</div></div>
+                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Fatigue / Low Energy (7→2)</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Gas / Burping</td><td>2</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Incomplete Evacuation</td><td>7</td><td>2</td><td className="pct">71%</td></tr>
+                <tr><td>Fatigue / Low Energy</td><td>7</td><td>2</td><td className="pct">71%</td></tr>
+                <tr><td>Constipation with Regular Foods</td><td>6</td><td>4</td><td className="pct">33%</td></tr>
+                <tr><td>Bad Breath</td><td>6</td><td>4</td><td className="pct">33%</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> Meaningful improvements across digestive function, bowel evacuation, food tolerance, oral symptoms, and perceived energy.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · duration/dosage not provided · no biomarker validation</p>
+            </CsItem>
+
+            <CsItem
+              id="sahana"
+              open={!!open.sahana}
+              onToggle={() => toggle("sahana")}
+              itemRef={(el) => (itemRefs.current.sahana = el)}
+              av="Sa"
+              avStyle={{ background: "#3c7548", width: "40px", height: "40px", fontSize: ".8rem" }}
+              title="Sahana, Cravings, Evacuation, Nausea & Gut-Brain"
+              meta="31 · Female · Postbiotic · self-reported outcomes"
+            >
+              <div className="v5-cs-quote">"Complete resolution of incomplete evacuation, post-meal nausea, and headaches alongside marked reductions in sugar cravings, bloating, and fatigue."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">89%</div><div className="l">Sugar Cravings (9→1)</div></div>
+                <div className="v5-cs-top"><div className="n">7→0</div><div className="l">Incomplete Evacuation</div></div>
+                <div className="v5-cs-top"><div className="n">7→0</div><div className="l">Post-Meal Nausea</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Headaches / Migraines</td><td>8</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Incomplete Evacuation</td><td>7</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Post-Meal Nausea</td><td>7</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Cold Hands / Feet</td><td>6</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Stomach Aches / Cramps</td><td>4</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Sugar Cravings</td><td>9</td><td>1</td><td className="pct">89%</td></tr>
+                <tr><td>Bloating</td><td>7</td><td>1</td><td className="pct">86%</td></tr>
+                <tr><td>Stress Handling Difficulty</td><td>7</td><td>1</td><td className="pct">86%</td></tr>
+                <tr><td>Gas / Burping</td><td>6</td><td>1</td><td className="pct">83%</td></tr>
+                <tr><td>Low Mood with Digestive Issues</td><td>9</td><td>2</td><td className="pct">78%</td></tr>
+                <tr><td>Brain Fog</td><td>8</td><td>2</td><td className="pct">75%</td></tr>
+                <tr><td>Fatigue</td><td>8</td><td>3</td><td className="pct">63%</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> Illustrates how improvements in digestive and bowel comfort may coincide with broader changes in energy, cognitive clarity, cravings, mood, and perceived wellbeing.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · duration/dosage not provided · no biomarker validation</p>
+            </CsItem>
+
+            <CsItem
+              id="varshita"
+              open={!!open.varshita}
+              onToggle={() => toggle("varshita")}
+              itemRef={(el) => (itemRefs.current.varshita = el)}
+              av="V"
+              avStyle={{ background: "#41734d", width: "40px", height: "40px", fontSize: ".9rem" }}
+              title="Varshita, Stomach Cramps, Constipation & Sleep"
+              meta="24 · Female · Postbiotic · self-reported outcomes"
+            >
+              <div className="v5-cs-quote">"Complete resolution of stomach aches and cramps (7/10 → 0/10) with drastic improvement in severe constipation, better sleep initiation, and clearer skin."</div>
+              <div className="v5-cs-top3">
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Stomach Aches / Cramps (7→0)</div></div>
+                <div className="v5-cs-top"><div className="n">63%</div><div className="l">Trouble Falling Asleep (8→3)</div></div>
+                <div className="v5-cs-top"><div className="n">Better</div><div className="l">Severe Constipation</div></div>
+              </div>
+              <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
+                <tr><td>Stomach Aches / Cramps</td><td>7</td><td>0</td><td className="pct">100%</td></tr>
+                <tr><td>Trouble Falling Asleep</td><td>8</td><td>3</td><td className="pct">63%</td></tr>
+                <tr><td>Sugar Cravings</td><td>7</td><td>5</td><td className="pct">29%</td></tr>
+                <tr><td>Brain Fog</td><td>8</td><td>6</td><td className="pct">25%</td></tr>
+              </tbody></table>
+              <div className="v5-cs-takeaway"><b>Key takeaway:</b> Broad participant-reported improvement spanning digestive comfort, bowel function, sleep initiation, cognitive clarity, cravings, and skin.</div>
+              <p className="v5-cs-disc">Single participant · self-reported · duration/dosage not provided · no biomarker validation</p>
+            </CsItem>
+
           </div>
 
     </>
@@ -411,7 +1053,7 @@ export default function CaseStudies() {
         <div className="wrap">
           <span className="eyebrow">Real people · Real results</span>
           <h1>How we helped <em>patients.</em></h1>
-          <p>Seven documented cases across bloating, brain fog, energy, skin, and constipation, tracked week by week, no dietary changes required.</p>
+          <p>Cases across bloating, brain fog, energy, skin, and constipation, tracked week by week, no dietary changes required.</p>
         </div>
       </section>
 

@@ -537,34 +537,6 @@ export default function ProductBiomeBalance() {
       </section>
 
       {/* DELIVERY SCIENCE (frosted-glass panel over nature photo) */}
-      <section className="sheet glasssci" id="science" data-screen-label="Delivery science">
-        <div className="glasssci__bg"><Shot src={IMG.microbes} alt="Microbiome macro background" style={{ width: "100%", height: "100%", display: "block" }} /></div>
-        <div className="glasssci__grain" style={{ height: 1020 }}></div>
-        <div className="wrap" data-reveal="">
-          <div className="gpanel gpanel--v5" style={{ margin: "50px 0px" }}>
-            <div className="gpanel__body">
-              <span className="gpanel__eye gpanel__eye--v5">GTB™ delivery technology</span>
-              <h2>Most gut actives don't survive digestion, <em>GTB™ does.</em></h2>
-              <div className="gchip gchip--v5">
-                <span className="gchip__tag">GTB arm</span>
-                <span className="gchip__txt">Raised stool butyrate</span>
-                <span className="gchip__n gchip__n--v5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M12 19V5M5 12l7-7 7 7" /></svg>74%</span>
-              </div>
-              <p className="gpanel__fine gpanel__fine--v5">Registered, double-blinded RCT · 45 days · CTRI/2025/09/094597</p>
-            </div>
-            <div className="gpanel__cap">
-              <div className="anno anno--tr">
-                <p>A pH-targeted shell shields GTB™ from stomach acid through the digestive tract.</p>
-              </div>
-              <div className="cap" style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)" }}><span className="cap__t"></span><span className="cap__b"></span></div>
-              <div className="anno anno--br">
-                <p>Releases butyrate at the colon, exactly where your gut lining needs it most.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* WHAT'S INSIDE (supplement facts + cert pills) */}
       <section className="sheet sheet--pad" id="inside" data-screen-label="What's inside">
         <div className="wrap">
@@ -674,8 +646,36 @@ export default function ProductBiomeBalance() {
         </div>
       </section>
 
-      {/* RESULTS (patient outcome cards) */}
-      <section className="sheet sheet--pad" data-screen-label="Results">
+      <section className="sheet glasssci" id="science" data-screen-label="Delivery science">
+        <div className="glasssci__bg"><Shot src={IMG.microbes} alt="Microbiome macro background" style={{ width: "100%", height: "100%", display: "block" }} /></div>
+        <div className="glasssci__grain" style={{ height: 1020 }}></div>
+        <div className="wrap" data-reveal="">
+          <div className="gpanel gpanel--v5" style={{ margin: "50px 0px" }}>
+            <div className="gpanel__body">
+              <span className="gpanel__eye gpanel__eye--v5">GTB™ delivery technology</span>
+              <h2>Most gut actives don't survive digestion, <em>GTB™ does.</em></h2>
+              <div className="gchip gchip--v5">
+                <span className="gchip__tag">GTB arm</span>
+                <span className="gchip__txt">Raised stool butyrate</span>
+                <span className="gchip__n gchip__n--v5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M12 19V5M5 12l7-7 7 7" /></svg>74%</span>
+              </div>
+              <p className="gpanel__fine gpanel__fine--v5">Registered, double-blinded RCT · 45 days · CTRI/2025/09/094597</p>
+            </div>
+            <div className="gpanel__cap">
+              <div className="anno anno--tr">
+                <p>A pH-targeted shell shields GTB™ from stomach acid through the digestive tract.</p>
+              </div>
+              <div className="cap" style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)" }}><span className="cap__t"></span><span className="cap__b"></span></div>
+              <div className="anno anno--br">
+                <p>Releases butyrate at the colon, exactly where your gut lining needs it most.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* RESULTS (patient outcome cards) - hidden */}
+      {/* <section className="sheet sheet--pad" data-screen-label="Results">
         <div className="wrap">
           <div className="v5-helped">
             <span className="eyebrow">Real guts, real results</span>
@@ -688,7 +688,7 @@ export default function ProductBiomeBalance() {
             <div className="v5-helped__foot"><Link className="btn btn--white" to="/case-studies">Read all case studies →</Link><p className="v5-helped__disc">All cases are single-participant, self-reported, and do not establish causality.</p></div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* REVIEWS (Full CRUD with customer-posted product photos) */}
       <ProductReviews />

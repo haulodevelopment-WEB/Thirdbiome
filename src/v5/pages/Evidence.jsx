@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
-import CaseStudies, { CaseStudyBrowser } from "./CaseStudies";
+import CaseStudies from "./CaseStudies";
 
 export default function Evidence() {
   return (
@@ -62,12 +62,13 @@ export default function Evidence() {
               </ul>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Case study cards & detail accordions */}
-          <div style={{ marginBottom: "clamp(36px,5vw,60px)" }}>
-            <CaseStudyBrowser />
-          </div>
+      <CaseStudies />
 
+      <section className="sheet sheet--pad v5-page-body">
+        <div className="wrap">
           {/* Stat cards */}
           <span className="eyebrow">Member outcomes · T3B Club stewardship</span>
           <h2 style={{ fontSize: "clamp(1.8rem,3.6vw,2.8rem)", margin: "12px 0 clamp(22px,3vw,36px)" }}>The stats, in full.</h2>
@@ -105,7 +106,6 @@ export default function Evidence() {
           <p style={{ marginTop: "clamp(20px,3vw,36px)", fontFamily: "var(--mono)", fontSize: ".64rem", letterSpacing: ".06em", textTransform: "uppercase", color: "var(--ink-soft)", lineHeight: "1.8", maxWidth: "72ch" }}>Disclosure: All T3B Club data is self-reported via weekly check-in questionnaires, Urban India cohorts 2025-2026. The clinical RCT (CTRI/2025/09/094597) had no placebo arm, disclosed. These statements describe ingredient mechanisms and have not been evaluated by a regulatory authority to diagnose, treat, cure, or prevent any disease.</p>
         </div>
       </section>
-      <CaseStudies />
       <section className="sheet sheet--pad" style={{ textAlign: "center" }}>
         <div className="wrap">
           <span className="eyebrow" style={{ justifyContent: "center", fontSize: ".76rem" }}>Start your 30 days</span>

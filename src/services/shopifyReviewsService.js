@@ -48,7 +48,13 @@ export async function fetchShopifyReviews() {
       per_page: "100",
     });
 
-    const res = await fetch(`/api/judgeme/reviews?${params.toString()}`);
+    const targetUrl = `https://judge.me/api/v1/reviews?${params.toString()}`;
+    let res = await fetch(`/api/judgeme/reviews?${params.toString()}`).catch(() => null);
+    const isJson = res && res.ok && res.headers.get("content-type")?.includes("application/json");
+
+    if (!isJson) {
+      res = await fetch(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`);
+    }
 
     if (!res.ok) {
       console.warn(`[ShopifyReviews] Judge.me API returned HTTP ${res.status}`);

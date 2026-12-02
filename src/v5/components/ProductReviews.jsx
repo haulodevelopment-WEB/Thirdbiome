@@ -680,12 +680,7 @@ export default function ProductReviews() {
                 <div className="who">
                   <div className="av">{r.av}</div>
                   <div>
-                    <div className="nm">
-                      {r.nm}
-                      {r.source === "shopify" && (
-                        <span className="review-shopify-tag">Shopify</span>
-                      )}
-                    </div>
+                    <div className="nm">{r.nm}</div>
                     <div className="vf">{r.vf}</div>
                   </div>
                 </div>
