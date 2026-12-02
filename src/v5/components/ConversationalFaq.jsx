@@ -48,7 +48,7 @@ const FAQ_CONVERSATIONS = [
 
 export const FaqTibbyAvatar = () => (
   <div className="conv-faq__avatar conv-faq__avatar--tibby" aria-hidden="true">
-    <img src={mascotImg} alt="Tibby" className="conv-faq__avatar-img" />
+    <img src={mascotImg} alt="Tabby" className="conv-faq__avatar-img" />
   </div>
 );
 
@@ -88,9 +88,9 @@ function ConvFaqItem({ item, isOpen, onToggle }) {
         }}
       >
         <div className="conv-faq__body">
-          {/* Tibby Bubble */}
+          {/* Tabby Bubble */}
           <div className="conv-faq__msg conv-faq__msg--tibby">
-            <span className="conv-faq__sender-label">TIBBY</span>
+            <span className="conv-faq__sender-label">TABBY</span>
             <div className="conv-faq__bubble-row">
               <FaqTibbyAvatar />
               <div className="conv-faq__bubble conv-faq__bubble--tibby">
@@ -128,7 +128,7 @@ export default function ConversationalFaq() {
         <div className="conv-faq-container">
           <div className="conv-faq-header">
             <span className="conv-faq-eyebrow">Good Questions</span>
-            <h2>Frequently Asked Questions About Third Biome & Postbiotics</h2>
+            <h2>More About Third Biome & Postbiotics</h2>
           </div>
 
           <div className="conv-faq__list">

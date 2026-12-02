@@ -7,6 +7,7 @@ import StickyBuy from "../components/StickyBuy";
 import Seo from "../components/Seo";
 import PdpWelcomeOffer from "../components/PdpWelcomeOffer";
 import ProductReviews from "../components/ProductReviews";
+import StoriesSection from "../components/StoriesSection";
 import { track, PIXEL_PRODUCT } from "../lib/analytics";
 import biomeProductVideo from "../assets/biome-product-video.mp4";
 import biomeVideoPoster from "../assets/biome-video-poster.jpg";
@@ -640,6 +641,8 @@ export default function ProductBiomeBalance() {
           <p className="pdp-experience-timeline__note">Experience varies. These milestones describe member-reported expectations and the product mechanism; they are not separate clinical-trial timepoints. The registered RCT reported findings over 45 days. <Link to="/evidence#clinical-trial">See clinical evidence →</Link></p>
         </div>
       </section>
+
+      <StoriesSection />
 
       {/* WHY POSTBIOTIC (comparison table + outcomes strip) */}
       <section className="sheet sheet--pad" data-screen-label="Why postbiotic">

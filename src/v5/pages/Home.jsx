@@ -468,12 +468,12 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Tibbi Bubble */}
+              {/* Tabby Bubble */}
               <div className="garden-chat__row garden-chat__row--tibby">
-                <span className="garden-chat__sender">TIBBI</span>
+                <span className="garden-chat__sender">TABBY</span>
                 <div className="garden-chat__bubble-wrap">
                   <div className="garden-chat__avatar-tibby">
-                    <img src={mascotImg} alt="Tibbi" />
+                    <img src={mascotImg} alt="Tabby" />
                   </div>
                   <div className="garden-chat__bubble garden-chat__bubble--tibby">
                     It's on team "deliver". It carries butyrate, one of the most useful things good bacteria make, straight to where your gut needs it.
@@ -492,7 +492,7 @@ export default function Home() {
                 className="btn btn--white garden-chat-btn"
                 onClick={() => window.dispatchEvent(new Event("t3b:open-tibby-chat"))}
               >
-                Ask Tibbi anything
+                Ask Tabby anything
               </button>
             </div>
           </div>
@@ -881,29 +881,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CONVERSATIONAL FAQ (SUNNY & TIBBY) */}
-      <ConversationalFaq />
-
-      {/* GUT SCORE BANNER */}
-      <section className="sheet sheet--pad gut-score-section" data-screen-label="Gut Score">
-        <div className="wrap" data-reveal="">
-          <div className="gut-score-banner">
-            <h2 className="gut-score-banner__title">
-              Your gut doesn't need more noise.<br />
-              It needs a better starting point.
-            </h2>
-            <div className="gut-score-banner__actions">
-              <Link to="/quiz" className="gut-score-banner__btn gut-score-banner__btn--score">
-                Take the Gut Score
-              </Link>
-              <Link to="/products/biome-balance" className="gut-score-banner__btn gut-score-banner__btn--shop">
-                Start feeling lighter · Shop now
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CAROUSEL */}
       <section className="sheet sheet--pad" id="system" data-screen-label="System">
         <div className="wrap">
@@ -925,6 +902,29 @@ export default function Home() {
                 <div className="ccard__body"><h3>{c.h}</h3><p>{c.p}</p></div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONVERSATIONAL FAQ (SUNNY & TIBBY) */}
+      <ConversationalFaq />
+
+      {/* GUT SCORE BANNER */}
+      <section className="sheet sheet--pad gut-score-section" data-screen-label="Gut Score">
+        <div className="wrap" data-reveal="">
+          <div className="gut-score-banner">
+            <h2 className="gut-score-banner__title">
+              Your gut doesn't need more noise.<br />
+              It needs a better starting point.
+            </h2>
+            <div className="gut-score-banner__actions">
+              <Link to="/quiz" className="gut-score-banner__btn gut-score-banner__btn--score">
+                Take the Gut Score
+              </Link>
+              <Link to="/products/biome-balance" className="gut-score-banner__btn gut-score-banner__btn--shop">
+                Start feeling lighter · Shop now
+              </Link>
+            </div>
           </div>
         </div>
       </section>

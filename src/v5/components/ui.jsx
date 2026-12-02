@@ -61,7 +61,11 @@ export function AccItem({ q, children, defaultOpen = false }) {
     <div className={`acc__item${open ? " open" : ""}`}>
       <button className="acc__head" onClick={() => setOpen(!open)}>
         {q}
-        <span className="acc__ic">+</span>
+        <span className="acc__ic" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+            <path d="M7 1.5v11M1.5 7h11" />
+          </svg>
+        </span>
       </button>
       <div className="acc__body" ref={body}>{children}</div>
     </div>

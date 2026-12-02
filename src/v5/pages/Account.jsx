@@ -215,7 +215,16 @@ export default function Account() {
       else if (Array.isArray(response?.data)) data = response.data;
       else if (Array.isArray(response?.data?.data)) data = response.data.data;
       else if (Array.isArray(response?.orders)) data = response.orders;
-      setOrders(data);
+      const userId = user?.id != null ? String(user.id) : null;
+      const userEmail = user?.email ? String(user.email).trim().toLowerCase() : null;
+      const filtered = data.filter((order) => {
+        const oId = order.customerId ?? order.customer_id ?? order.userId ?? order.user_id ?? null;
+        const oEmail = order.customerEmail ?? order.customer_email ?? order.email ?? null;
+        if (userId && oId != null) return String(oId) === userId;
+        if (userEmail && oEmail) return String(oEmail).trim().toLowerCase() === userEmail;
+        return false;
+      });
+      setOrders(filtered);
       setOrdersState("ready");
     } catch (err) {
       if (err?.response?.status === 404) {

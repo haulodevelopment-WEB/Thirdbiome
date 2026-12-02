@@ -179,6 +179,28 @@ export default function Checkout() {
     }
   }, []);
 
+  // Auto-fill checkout fields when user is signed in (without overwriting existing input)
+  useEffect(() => {
+    if (!isAuthenticated || !user) return;
+    if (user.email) {
+      setEmail((prev) => prev || user.email);
+    }
+    const nameParts = (user.name || user.fullName || "").trim().split(/\s+/);
+    const derivedFirst = user.firstName || nameParts[0] || "";
+    const derivedLast = user.lastName || nameParts.slice(1).join(" ") || "";
+    setDelivery((prev) => ({
+      ...prev,
+      firstName: prev.firstName || derivedFirst,
+      lastName: prev.lastName || derivedLast,
+      phone: prev.phone || user.phone || user.mobile || "",
+      address: prev.address || user.address || "",
+      apartment: prev.apartment || user.apartment || "",
+      city: prev.city || user.city || "",
+      state: prev.state || user.state || "",
+      zip: prev.zip || user.zip || user.pincode || "",
+    }));
+  }, [isAuthenticated, user]);
+
   // Fetch cart data on component mount (ensure a guest session id exists)
   useEffect(() => {
     const fetchCart = async () => {

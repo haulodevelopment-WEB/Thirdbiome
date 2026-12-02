@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
-import CaseStudies from "./CaseStudies";
+import CaseStudies, { CaseStudyBrowser } from "./CaseStudies";
 
 export default function Evidence() {
   return (
@@ -14,6 +14,11 @@ export default function Evidence() {
           <span className="eyebrow">The numbers, honestly</span>
           <h1>Real world <em>evidence.</em></h1>
           <p>Every stat we publish, with its source and its limits. Not a marketing deck, a stewardship record.</p>
+          <div className="evidence-pub-cta">
+            <Link to="/scientific-publications" className="btn btn--dark">
+              Scientific Publications <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -58,6 +63,11 @@ export default function Evidence() {
             </div>
           </div>
 
+          {/* Case study cards & detail accordions */}
+          <div style={{ marginBottom: "clamp(36px,5vw,60px)" }}>
+            <CaseStudyBrowser />
+          </div>
+
           {/* Stat cards */}
           <span className="eyebrow">Member outcomes · T3B Club stewardship</span>
           <h2 style={{ fontSize: "clamp(1.8rem,3.6vw,2.8rem)", margin: "12px 0 clamp(22px,3vw,36px)" }}>The stats, in full.</h2>
@@ -98,8 +108,8 @@ export default function Evidence() {
       <CaseStudies />
       <section className="sheet sheet--pad" style={{ textAlign: "center" }}>
         <div className="wrap">
-          <span className="eyebrow" style={{ justifyContent: "center" }}>Start your 30 days</span>
-          <h2 style={{ margin: "14px auto 18px", maxWidth: "18ch" }}>The evidence is real.<br />So is the <em>guarantee.</em></h2>
+          <span className="eyebrow" style={{ justifyContent: "center", fontSize: ".76rem" }}>Start your 30 days</span>
+          <h2 style={{ margin: "14px auto 18px", maxWidth: "18ch", fontSize: "clamp(1.8rem, 3.4vw, 2.6rem)" }}>The evidence is real.<br />So is the <em>guarantee.</em></h2>
           <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap", marginTop: "20px" }}>
             <Link className="btn btn--dark" to="/products/biome-balance">Shop Biome Balance →</Link>
             <a

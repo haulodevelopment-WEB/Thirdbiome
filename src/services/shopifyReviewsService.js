@@ -1,0 +1,73 @@
+const DUMMY_TOKEN = "dummy_shopify_api_key_replace_me";
+
+/**
+ * Normalizes a raw Judge.me / Shopify review object into the shape expected by ProductReviews.
+ */
+function normalizeShopifyReview(item, idx) {
+  const name = item.reviewer?.name || item.author || item.nm || "Verified Customer";
+  const initial = name.trim().charAt(0).toUpperCase() || "V";
+  const location = item.reviewer?.location || item.location || "";
+  const createdAt = item.created_at || item.createdAt || new Date().toISOString().slice(0, 10);
+  const pictureUrl = item.pictures?.[0]?.urls?.compact || item.pictures?.[0]?.urls?.original || item.photo || item.image_url || null;
+
+  return {
+    id: `shopify-${item.id || idx}`,
+    quote: item.body || item.title || item.content || item.quote || "",
+    av: initial,
+    nm: name,
+    vf: location ? `Verified Buyer · ${location}` : "Verified Shopify Buyer",
+    rating: Number(item.rating) || 5,
+    topics: Array.isArray(item.topics) && item.topics.length ? item.topics : ["Digestion"],
+    photo: pictureUrl,
+    photoCaption: `Product snapshot by ${name}`,
+    createdAt: String(createdAt).slice(0, 10),
+    isUserSubmitted: false,
+    source: "shopify",
+  };
+}
+
+/**
+ * Fetches live product reviews from Judge.me (Shopify) API.
+ * Uses VITE_JUDGEME_API_TOKEN or VITE_SHOPIFY_STOREFRONT_TOKEN from .env.local.
+ */
+export async function fetchShopifyReviews() {
+  const domain = import.meta.env.VITE_SHOPIFY_STORE_DOMAIN;
+  const token = import.meta.env.VITE_JUDGEME_API_TOKEN || import.meta.env.VITE_SHOPIFY_STOREFRONT_TOKEN;
+  const productId = import.meta.env.VITE_SHOPIFY_PRODUCT_ID;
+
+  if (!domain || !token || token === DUMMY_TOKEN || !productId) {
+    console.warn("[ShopifyReviews] Skipping fetch: set your Judge.me API token in .env.local (VITE_SHOPIFY_STOREFRONT_TOKEN or VITE_JUDGEME_API_TOKEN) and restart npm run dev.");
+    return null;
+  }
+
+  try {
+    const params = new URLSearchParams({
+      api_token: token,
+      shop_domain: domain,
+      external_id: productId,
+      per_page: "100",
+    });
+
+    const endpoint = import.meta.env.DEV
+      ? "/api/judgeme/reviews"
+      : "https://judge.me/api/v1/reviews";
+    const res = await fetch(`${endpoint}?${params.toString()}`);
+
+    if (!res.ok) {
+      console.warn(`[ShopifyReviews] Judge.me API returned HTTP ${res.status}`);
+      return null;
+    }
+
+    const json = await res.json();
+    const list = json?.reviews;
+    if (!Array.isArray(list) || list.length === 0) {
+      console.warn("[ShopifyReviews] Judge.me returned 0 reviews for product:", productId);
+      return null;
+    }
+
+    return list.map(normalizeShopifyReview).filter((r) => r.quote);
+  } catch (err) {
+    console.warn("[ShopifyReviews] Failed to fetch Judge.me reviews:", err);
+    return null;
+  }
+}

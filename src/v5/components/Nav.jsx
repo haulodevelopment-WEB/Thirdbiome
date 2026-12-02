@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useCart } from "../cart/CartProvider";
 import { NAV_LINKS, IMG } from "../data/content";
 import { Arr } from "./ui";
+import ScienceDirectory from "./ScienceDirectory";
 
 /* active link helper */
 const isLinkActive = (to, currentPath) => {
@@ -22,12 +23,14 @@ const isLinkActive = (to, currentPath) => {
   return currentPath === to || currentPath.startsWith(`${to}/`);
 };
 
-const NavLink = ({ to, children, onClick, currentPath }) => {
+const NavLink = ({ to, children, onClick, currentPath, onMouseEnter, onMouseLeave }) => {
   const active = isLinkActive(to, currentPath);
   return (
     <Link
       to={to}
       onClick={onClick}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
       className={active ? "is-active" : undefined}
     >
       {children}
@@ -38,10 +41,13 @@ const NavLink = ({ to, children, onClick, currentPath }) => {
 export default function Nav() {
   const { count, openDrawer } = useCart();
   const [open, setOpen] = useState(false);
+  const [scienceHover, setScienceHover] = useState(false);
+  const hoverTimeoutRef = useRef(null);
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
     setOpen(false);
+    setScienceHover(false);
   }, [pathname, hash]);
 
   useEffect(() => {
@@ -52,10 +58,30 @@ export default function Nav() {
   useEffect(() => {
     const onResize = () => {
       if (window.innerWidth > 820) setOpen(false);
+      if (window.innerWidth <= 820) setScienceHover(false);
+    };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setScienceHover(false);
     };
     window.addEventListener("resize", onResize, { passive: true });
-    return () => window.removeEventListener("resize", onResize);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("keydown", onKeyDown);
+      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    };
   }, []);
+
+  const handleScienceEnter = () => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    setScienceHover(true);
+  };
+
+  const handleScienceLeave = () => {
+    hoverTimeoutRef.current = setTimeout(() => {
+      setScienceHover(false);
+    }, 150);
+  };
 
   return (
     <>
@@ -70,6 +96,8 @@ export default function Nav() {
                 key={label}
                 to={to}
                 currentPath={pathname}
+                onMouseEnter={label === "Science" ? handleScienceEnter : undefined}
+                onMouseLeave={label === "Science" ? handleScienceLeave : undefined}
               >
                 {label}
               </NavLink>
@@ -87,6 +115,16 @@ export default function Nav() {
               onClick={() => setOpen(!open)}
             ><i></i><i></i><i></i></button>
           </div>
+        </div>
+
+        <div
+          className={`nav-mega-menu ${scienceHover ? "is-visible" : ""}`}
+          onMouseEnter={handleScienceEnter}
+          onMouseLeave={handleScienceLeave}
+          role="region"
+          aria-label="Science and Research Directory"
+        >
+          <ScienceDirectory onNavigate={() => setScienceHover(false)} />
         </div>
 
         {/* menu drops in just below the pill, aligned to its edges (anchored inside

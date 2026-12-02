@@ -1,5 +1,6 @@
 import { useState, useEffect, useId } from "react";
 import { IMG } from "../data/content";
+import { fetchShopifyReviews } from "../../services/shopifyReviewsService";
 
 const USER_REVIEWS_STORAGE_KEY = "t3b_user_reviews_v1";
 const PAGE_SIZE = 4;
@@ -343,6 +344,7 @@ export default function ProductReviews() {
     }
   });
 
+  const [shopifyReviews, setShopifyReviews] = useState(null);
   const [reviewFilter, setReviewFilter] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -373,7 +375,15 @@ export default function ProductReviews() {
   }, [userReviews]);
 
   // Combine seed and user reviews (user reviews first)
-  const allReviews = [...userReviews, ...DEFAULT_REVIEWS];
+  useEffect(() => {
+    let active = true;
+    fetchShopifyReviews().then((reviews) => {
+      if (active && reviews) setShopifyReviews(reviews);
+    });
+    return () => { active = false; };
+  }, []);
+
+  const allReviews = [...userReviews, ...DEFAULT_REVIEWS, ...(shopifyReviews || [])];
 
   // Filter reviews
   const filteredReviews = allReviews.filter((review) => {
@@ -542,7 +552,7 @@ export default function ProductReviews() {
           <div>
             <span className="eyebrow">Real guts, real talk</span>
             <h2 style={{ marginTop: 14 }}>
-              4.8 from {212 + userReviews.length} verified members
+              {(allReviews.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) / (allReviews.length || 1)).toFixed(1)} from {allReviews.length} verified members
             </h2>
           </div>
           <div className="rev-shead__action">
@@ -670,7 +680,12 @@ export default function ProductReviews() {
                 <div className="who">
                   <div className="av">{r.av}</div>
                   <div>
-                    <div className="nm">{r.nm}</div>
+                    <div className="nm">
+                      {r.nm}
+                      {r.source === "shopify" && (
+                        <span className="review-shopify-tag">Shopify</span>
+                      )}
+                    </div>
                     <div className="vf">{r.vf}</div>
                   </div>
                 </div>
@@ -701,23 +716,44 @@ export default function ProductReviews() {
               </svg>
             </button>
 
-            {/* Numbers: 1, 2, 3, 4, 5, 6... */}
+            {/* Compact pagination numbers with ellipsis */}
             <div className="rev-page-numbers">
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => {
-                const isActive = validCurrentPage === num;
-                return (
-                  <button
-                    key={num}
-                    type="button"
-                    className={`rev-page-num${isActive ? " is-active" : ""}`}
-                    onClick={() => handlePageChange(num)}
-                    aria-current={isActive ? "page" : undefined}
-                    aria-label={`Page ${num}`}
-                  >
-                    {num}
-                  </button>
-                );
-              })}
+              {(() => {
+                const pages = [];
+                if (totalPages <= 6) {
+                  for (let i = 1; i <= totalPages; i++) pages.push(i);
+                } else {
+                  pages.push(1);
+                  const start = Math.max(2, validCurrentPage - 1);
+                  const end = Math.min(totalPages - 1, validCurrentPage + 1);
+                  if (start > 2) pages.push("...");
+                  for (let i = start; i <= end; i++) pages.push(i);
+                  if (end < totalPages - 1) pages.push("...");
+                  pages.push(totalPages);
+                }
+                return pages.map((item, idx) => {
+                  if (item === "...") {
+                    return (
+                      <span key={`ellipsis-${idx}`} className="rev-page-ellipsis" aria-hidden="true" style={{ padding: "0 4px", color: "var(--ink-soft)" }}>
+                        …
+                      </span>
+                    );
+                  }
+                  const isActive = validCurrentPage === item;
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      className={`rev-page-num${isActive ? " is-active" : ""}`}
+                      onClick={() => handlePageChange(item)}
+                      aria-current={isActive ? "page" : undefined}
+                      aria-label={`Page ${item}`}
+                    >
+                      {item}
+                    </button>
+                  );
+                });
+              })()}
             </div>
 
             {/* Next Arrow */}

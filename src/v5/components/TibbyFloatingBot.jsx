@@ -179,7 +179,7 @@ function formatTibbyMessage(text) {
 
 export const TibbyMascotAvatar = () => (
   <div className="gut-chat__avatar gut-chat__avatar--tibby-mascot" aria-hidden="true">
-    <img src={mascotImg} alt="Tibby" className="gut-chat__mascot-img" />
+    <img src={mascotImg} alt="Tabby" className="gut-chat__mascot-img" />
   </div>
 );
 
@@ -212,7 +212,7 @@ export default function TibbyFloatingBot() {
       q === "hi" || q === "hello" || q === "hey" || q === "who are you" || q === "what is this" || q === "what do you do" || q.includes("introduce yourself");
 
     if (isGreeting) {
-      return "Hi there! I’m Tibby, your gut health & clinical research guide at Third Biome. We are India’s 1st precision postbiotic brand, dedicated to direct cellular gut fueling with Biome Balance (pure GTB™ butyrate).\n\nYou can ask me about our clinical trial evidence, scientific publications, postbiotics, dosage, bloating, or how our research works!";
+      return "Hi there! I’m Tabby, your gut health & clinical research guide at Third Biome. We are India’s 1st precision postbiotic brand, dedicated to direct cellular gut fueling with Biome Balance (pure GTB™ butyrate).\n\nYou can ask me about our clinical trial evidence, scientific publications, postbiotics, dosage, bloating, or how our research works!";
     }
 
     // 2. CLINICAL EVIDENCE / TRIALS / RCT / PROVEN / DATA
@@ -302,7 +302,7 @@ export default function TibbyFloatingBot() {
 
     // 19. DOCTOR / MEDICAL ADVICE
     if (q.includes("doctor") || q.includes("pregnant") || q.includes("pregnancy") || q.includes("disease") || q.includes("cure")) {
-      return "Tibby is a wellness guide, not a doctor. If you are pregnant, nursing, or managing a medical condition, we always recommend consulting your healthcare physician before beginning any new supplement.";
+      return "Tabby is a wellness guide, not a doctor. If you are pregnant, nursing, or managing a medical condition, we always recommend consulting your healthcare physician before beginning any new supplement.";
     }
 
     // 20. GENERAL GUT / HEALTH TERMS
@@ -423,13 +423,13 @@ export default function TibbyFloatingBot() {
           type="button"
           className={`tibby-floating-trigger ${isOpen ? "is-active" : ""}`}
           onClick={() => setIsOpen((prev) => !prev)}
-          aria-label="Chat with Tibby"
+          aria-label="Chat with Tabby"
         >
           <div className="tibby-floating-avatar">
-            <img src={mascotImg} alt="Tibby Mascot" className="tibby-floating-img" />
+            <img src={mascotImg} alt="Tabby Mascot" className="tibby-floating-img" />
             <span className="tibby-online-badge" />
           </div>
-          <span className="tibby-floating-label">Ask Tibby</span>
+          <span className="tibby-floating-label">Ask Tabby</span>
         </button>
       </div>
 
@@ -450,7 +450,7 @@ export default function TibbyFloatingBot() {
               type="button"
               className="tibby-popup-close"
               onClick={() => setIsOpen(false)}
-              aria-label="Close Tibby Chat"
+              aria-label="Close Tabby Chat"
             >
               ✕
             </button>
@@ -458,12 +458,12 @@ export default function TibbyFloatingBot() {
             {/* Popup Header */}
             <div className="tibby-popup-header">
               <div className="tibby-popup-mascot-badge">
-                <img src={mascotImg} alt="Tibby" className="tibby-popup-mascot-img" />
+                <img src={mascotImg} alt="Tabby" className="tibby-popup-mascot-img" />
               </div>
               <div className="tibby-popup-title-wrap">
                 <div className="tibby-popup-tag">
                   <span className="tibby-popup-dot" />
-                  <span>MEET TIBBY · YOUR GUT BOT</span>
+                  <span>MEET TABBY · YOUR GUT BOT</span>
                 </div>
                 <h2>Why postbiotics skip the guesswork</h2>
                 <p>A quick breakdown of how direct cellular fueling works.</p>
@@ -514,7 +514,7 @@ export default function TibbyFloatingBot() {
             {/* Interactive Questions Footer */}
             <div className="gut-chat__footer tibby-popup-footer">
               <div className="gut-chat__prompts-label">
-                <span>Ask Tibby anything:</span>
+                <span>Ask Tabby anything:</span>
                 {usedTopics.size > 0 && (
                   <button
                     type="button"
@@ -553,7 +553,7 @@ export default function TibbyFloatingBot() {
 
               {/* Disclaimer Note */}
               <p className="tibby-disclaimer-note">
-                Tibby is a guide, not a doctor. For health worries, please see one.
+                Tabby is a guide, not a doctor. For health worries, please see one.
               </p>
 
               {/* Chat Input Bar */}

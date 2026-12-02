@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Seo from "../components/Seo";
 
 /* Filter categories */
@@ -141,8 +141,64 @@ function CsItem({ id, open, onToggle, itemRef, av, avStyle, title, meta, childre
   );
 }
 
-export default function CaseStudies() {
+export function CaseStudyCards({ onOpenCase }) {
   const [cat, setCat] = useState("all");
+  const navigate = useNavigate();
+  const handleOpen = onOpenCase || ((id) => navigate(`#${id}`));
+
+  return (
+    <>
+      {/* Filter */}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "clamp(22px,3vw,36px)" }}>
+        {FILTERS.map((f, i) => (
+          <button
+            key={f.cat}
+            className={i === 0 ? "btn btn--dark" : "btn"}
+            onClick={() => setCat(f.cat)}
+            style={
+              cat === f.cat
+                ? { fontSize: ".72rem", background: "var(--ink)", color: "#fff" }
+                : { fontSize: ".72rem" }
+            }
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Cards */}
+      <div className="v5-csgrid">
+        {CARDS.map((c) => (
+          <div
+            key={c.id}
+            className="v5-cscard"
+            data-cats={c.cats}
+            style={cat === "all" || c.cats.includes(cat) ? undefined : { display: "none" }}
+          >
+            <div className="v5-cscard__head">
+              <span className="v5-cscard__av" style={c.avStyle}>{c.av}</span>
+              <div>
+                <div className="v5-cscard__name">{c.name}</div>
+                <div className="v5-cscard__meta">{c.meta}</div>
+              </div>
+            </div>
+            <div className="v5-cscard__tags">
+              {c.tags.map((t) => <span key={t} className="v5-cscard__tag">{t}</span>)}
+            </div>
+            <div className="v5-cscard__stats">
+              {c.stats.map((s) => (
+                <div key={s.l} className="v5-cscard__stat"><div className="n">{s.n}</div><div className="l">{s.l}</div></div>
+              ))}
+            </div>
+            <button className="v5-cscard__link" onClick={() => handleOpen(c.id)}>View full case →</button>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function CaseStudyBrowser({ syncHash = false }) {
   const [open, setOpen] = useState({ aravind: true });
   const itemRefs = useRef({});
   const location = useLocation();
@@ -157,6 +213,7 @@ export default function CaseStudies() {
 
   /* Deep-link: #v5-aravind or #aravind opens + scrolls to that case */
   useEffect(() => {
+    if (!syncHash) return;
     const hash = location.hash.replace(/^#/, "").replace(/^v5-/, "");
     if (!hash || !CARDS.some((c) => c.id === hash)) return;
     setOpen((o) => ({ ...o, [hash]: true }));
@@ -165,88 +222,14 @@ export default function CaseStudies() {
       if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 80);
     }, 100);
     return () => clearTimeout(t);
-  }, [location.hash]);
-
-  const detailAv = (c, extra) => ({ ...(c.avStyle || {}), ...extra });
+  }, [location.hash, syncHash]);
 
   return (
     <>
-      <Seo
-        title="Case Studies"
-        description="Seven documented Biome Balance cases across bloating, brain fog, energy, skin, and constipation, tracked week by week with no dietary changes."
-      />
-      {/* Hero */}
-      <section className="sheet sheet--pad v5-page" id="case-studies" style={{ scrollMarginTop: "90px" }}>
-        <div className="wrap">
-          <span className="eyebrow">Real people · Real results</span>
-          <h1>How we helped <em>patients.</em></h1>
-          <p>Seven documented cases across bloating, brain fog, energy, skin, and constipation, tracked week by week, no dietary changes required.</p>
-        </div>
-      </section>
+      <CaseStudyCards onOpenCase={openCase} />
 
-      {/* Stats strip */}
-      <section className="sheet sheet--pad" style={{ paddingTop: 0, paddingBottom: 0 }}>
-        <div className="wrap" style={{ paddingBlock: 0 }}>
-          <div className="v5-rwe-strip v5-rwe-strip--3" style={{ borderRadius: "var(--r)" }}>
-            <div className="v5-rwe-cell"><span className="n">500mg</span><span className="l">GTB™ daily · no lifestyle changes</span></div>
-            <div className="v5-rwe-cell"><span className="n">6</span><span className="l">symptom domains tracked</span></div>
-            <div className="v5-rwe-cell"><span className="n">100%</span><span className="l">satisfaction across all cases</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="sheet sheet--pad v5-page-body">
-        <div className="wrap">
-
-          {/* Filter */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "clamp(22px,3vw,36px)" }}>
-            {FILTERS.map((f, i) => (
-              <button
-                key={f.cat}
-                className={i === 0 ? "btn btn--dark" : "btn"}
-                onClick={() => setCat(f.cat)}
-                style={
-                  cat === f.cat
-                    ? { fontSize: ".72rem", background: "var(--ink)", color: "#fff" }
-                    : { fontSize: ".72rem" }
-                }
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Cards */}
-          <div className="v5-csgrid" id="v5csgrid">
-            {CARDS.map((c) => (
-              <div
-                key={c.id}
-                className="v5-cscard"
-                data-cats={c.cats}
-                style={cat === "all" || c.cats.includes(cat) ? undefined : { display: "none" }}
-              >
-                <div className="v5-cscard__head">
-                  <span className="v5-cscard__av" style={c.avStyle}>{c.av}</span>
-                  <div>
-                    <div className="v5-cscard__name">{c.name}</div>
-                    <div className="v5-cscard__meta">{c.meta}</div>
-                  </div>
-                </div>
-                <div className="v5-cscard__tags">
-                  {c.tags.map((t) => <span key={t} className="v5-cscard__tag">{t}</span>)}
-                </div>
-                <div className="v5-cscard__stats">
-                  {c.stats.map((s) => (
-                    <div key={s.l} className="v5-cscard__stat"><div className="n">{s.n}</div><div className="l">{s.l}</div></div>
-                  ))}
-                </div>
-                <button className="v5-cscard__link" onClick={() => openCase(c.id)}>View full case →</button>
-              </div>
-            ))}
-          </div>
-
-          {/* Detail accordions */}
-          <div className="v5-cs-detail" id="v5csDetail">
+      {/* Detail accordions */}
+      <div className="v5-cs-detail">
 
             <CsItem
               id="aravind"
@@ -412,6 +395,40 @@ export default function CaseStudies() {
 
           </div>
 
+    </>
+  );
+}
+
+export default function CaseStudies() {
+  return (
+    <>
+      <Seo
+        title="Case Studies"
+        description="Seven documented Biome Balance cases across bloating, brain fog, energy, skin, and constipation, tracked week by week with no dietary changes."
+      />
+      {/* Hero */}
+      <section className="sheet sheet--pad v5-page" id="case-studies" style={{ scrollMarginTop: "90px" }}>
+        <div className="wrap">
+          <span className="eyebrow">Real people · Real results</span>
+          <h1>How we helped <em>patients.</em></h1>
+          <p>Seven documented cases across bloating, brain fog, energy, skin, and constipation, tracked week by week, no dietary changes required.</p>
+        </div>
+      </section>
+
+      {/* Stats strip */}
+      <section className="sheet sheet--pad" style={{ paddingTop: 0, paddingBottom: 0 }}>
+        <div className="wrap" style={{ paddingBlock: 0 }}>
+          <div className="v5-rwe-strip v5-rwe-strip--3" style={{ borderRadius: "var(--r)" }}>
+            <div className="v5-rwe-cell"><span className="n">500mg</span><span className="l">GTB™ daily · no lifestyle changes</span></div>
+            <div className="v5-rwe-cell"><span className="n">6</span><span className="l">symptom domains tracked</span></div>
+            <div className="v5-rwe-cell"><span className="n">100%</span><span className="l">satisfaction across all cases</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sheet sheet--pad v5-page-body">
+        <div className="wrap">
+          <CaseStudyBrowser syncHash />
         </div>
       </section>
     </>

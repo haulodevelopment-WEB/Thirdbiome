@@ -9,6 +9,13 @@ export default defineConfig({
   server: {
     host: true,
     port: 5174,
+    proxy: {
+      "/api/judgeme": {
+        target: "https://judge.me",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/judgeme/, "/api/v1"),
+      },
+    },
   },
   build: {
     rollupOptions: {
