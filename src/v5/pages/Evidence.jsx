@@ -108,7 +108,7 @@ export default function Evidence() {
       </section>
       <section className="sheet sheet--pad" style={{ textAlign: "center" }}>
         <div className="wrap">
-          <span className="eyebrow" style={{ justifyContent: "center", fontSize: ".76rem" }}>Start your 30 days</span>
+          <span className="eyebrow" style={{ justifyContent: "center" }}>Start your 30 days</span>
           <h2 style={{ margin: "14px auto 18px", maxWidth: "18ch", fontSize: "clamp(1.8rem, 3.4vw, 2.6rem)" }}>The evidence is real.<br />So is the <em>guarantee.</em></h2>
           <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap", marginTop: "20px" }}>
             <Link className="btn btn--dark" to="/products/biome-balance">Shop Biome Balance →</Link>

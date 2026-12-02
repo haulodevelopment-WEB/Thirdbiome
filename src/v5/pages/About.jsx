@@ -143,7 +143,7 @@ export default function About() {
 
       <section className="sheet sheet--pad" style={{ textAlign: "center" }}><div className="wrap">
         <span className="eyebrow" style={{ justifyContent: "center" }}>Join the movement</span>
-        <h2 style={{ margin: "14px auto 18px", maxWidth: "18ch" }}>Trust the gut.<br />Question the <em>noise.</em></h2>
+        <h2 style={{ margin: "14px auto 18px", maxWidth: "18ch", fontSize: "clamp(1.8rem, 3.4vw, 2.6rem)" }}>Trust the gut.<br />Question the <em>noise.</em></h2>
         <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap", marginTop: "20px" }}>
           <Link className="btn btn--dark" to="/products/biome-balance">Shop Biome Balance →</Link>
           <Link className="btn" to="/#buy">Explore T3B Club</Link>

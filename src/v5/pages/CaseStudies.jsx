@@ -23,9 +23,9 @@ const CARDS = [
     meta: "46 · Male · 4 weeks",
     tags: ["Gas & bloating", "Nausea", "Fatigue"],
     stats: [
-      { n: "44%", l: "Gas � " },
-      { n: "42%", l: "Nausea � " },
-      { n: "33%", l: "Bloating � " },
+      { n: "44%", l: "Gas ↓" },
+      { n: "42%", l: "Nausea ↓" },
+      { n: "33%", l: "Bloating ↓" },
     ],
   },
   {
@@ -37,7 +37,7 @@ const CARDS = [
     meta: "21 · Male · 3 weeks",
     tags: ["High-protein diet", "Bloating", "Energy"],
     stats: [
-      { n: "~100%", l: "Energy � " },
+      { n: "~100%", l: "Energy ↑" },
       { n: "Gone", l: "Bloating" },
       { n: "Better", l: "Bowel" },
     ],
@@ -53,7 +53,7 @@ const CARDS = [
     stats: [
       { n: "100%", l: "Pain gone" },
       { n: "100%", l: "Urgency gone" },
-      { n: "71%", l: "Gas � " },
+      { n: "71%", l: "Gas ↓" },
     ],
   },
   {
@@ -65,8 +65,8 @@ const CARDS = [
     meta: "20 · Male · 3 weeks",
     tags: ["Urgency", "Sugar cravings", "Acne"],
     stats: [
-      { n: "57%", l: "Cravings � " },
-      { n: "50%", l: "Gas � " },
+      { n: "57%", l: "Cravings ↓" },
+      { n: "50%", l: "Gas ↓" },
       { n: "Better", l: "Urgency" },
     ],
   },
@@ -80,8 +80,8 @@ const CARDS = [
     tags: ["Brain fog", "Bad breath", "Fatigue"],
     stats: [
       { n: "75%", l: "Oral health" },
-      { n: "67%", l: "Fatigue � " },
-      { n: "60%", l: "Brain fog � " },
+      { n: "67%", l: "Fatigue ↓" },
+      { n: "60%", l: "Brain fog ↓" },
     ],
   },
   {
@@ -94,8 +94,8 @@ const CARDS = [
     tags: ["Bloating", "Cravings", "Acne"],
     stats: [
       { n: "100%", l: "Cravings gone" },
-      { n: "90%", l: "Bloating � " },
-      { n: "80%", l: "Mood � " },
+      { n: "90%", l: "Bloating ↓" },
+      { n: "80%", l: "Mood ↑" },
     ],
   },
   {
@@ -107,9 +107,9 @@ const CARDS = [
     meta: "36 · Female · 30 days",
     tags: ["Constipation", "Headaches", "Mood"],
     stats: [
-      { n: "80%", l: "Irritability � " },
-      { n: "80%", l: "Fatigue � " },
-      { n: "63%", l: "Constipation � " },
+      { n: "80%", l: "Irritability ↓" },
+      { n: "80%", l: "Fatigue ↓" },
+      { n: "63%", l: "Constipation ↓" },
     ],
   },
   {
@@ -122,8 +122,8 @@ const CARDS = [
     tags: ["Bloating", "High-protein diet", "Mood"],
     stats: [
       { n: "100%", l: "Bloating gone" },
-      { n: "100%", l: "Mood � " },
-      { n: "67%", l: "Fatigue � " },
+      { n: "100%", l: "Mood ↑" },
+      { n: "67%", l: "Fatigue ↓" },
     ],
   },
   {
@@ -135,9 +135,9 @@ const CARDS = [
     meta: "31 · Female · 30 days",
     tags: ["Gas & bloating", "Headaches", "Constipation"],
     stats: [
-      { n: "80%", l: "Gas � " },
-      { n: "75%", l: "Headaches � " },
-      { n: "67%", l: "Bloating � " },
+      { n: "80%", l: "Gas ↓" },
+      { n: "75%", l: "Headaches ↓" },
+      { n: "67%", l: "Bloating ↓" },
     ],
   },
   {
@@ -151,7 +151,7 @@ const CARDS = [
     stats: [
       { n: "100%", l: "Brain fog gone" },
       { n: "100%", l: "Gas gone" },
-      { n: "100%", l: "Mood � " },
+      { n: "100%", l: "Mood ↑" },
     ],
   },
   {
@@ -163,8 +163,8 @@ const CARDS = [
     meta: "41 · Female · 30 days",
     tags: ["Brain fog", "Mood", "Women's health"],
     stats: [
-      { n: "20%", l: "Low mood � " },
-      { n: "17%", l: "Brain fog � " },
+      { n: "20%", l: "Low mood ↓" },
+      { n: "17%", l: "Brain fog ↓" },
       { n: "Lighter", l: "Menstrual comfort" },
     ],
   },
@@ -177,8 +177,8 @@ const CARDS = [
     meta: "23 · Male · 30 days",
     tags: ["Bloating", "Gas & burping", "Outside food"],
     stats: [
-      { n: "40%", l: "Bloating � " },
-      { n: "40%", l: "Gas � " },
+      { n: "40%", l: "Bloating ↓" },
+      { n: "40%", l: "Gas ↓" },
       { n: "Better", l: "Energy" },
     ],
   },
@@ -192,8 +192,8 @@ const CARDS = [
     tags: ["Bloating", "Sugar cravings", "Skin"],
     stats: [
       { n: "100%", l: "Bloating gone" },
-      { n: "89%", l: "Cravings � " },
-      { n: "86%", l: "Gas � " },
+      { n: "89%", l: "Cravings ↓" },
+      { n: "86%", l: "Gas ↓" },
     ],
   },
   {
@@ -206,8 +206,8 @@ const CARDS = [
     tags: ["Bloating", "Fatigue", "Sleep"],
     stats: [
       { n: "100%", l: "Bloating gone" },
-      { n: "80%", l: "Mood � " },
-      { n: "71%", l: "Fatigue � " },
+      { n: "80%", l: "Mood ↑" },
+      { n: "71%", l: "Fatigue ↓" },
     ],
   },
   {
@@ -220,8 +220,8 @@ const CARDS = [
     tags: ["Gas & burping", "Incomplete evacuation", "Energy"],
     stats: [
       { n: "100%", l: "Gas gone" },
-      { n: "71%", l: "Evacuation � " },
-      { n: "71%", l: "Fatigue � " },
+      { n: "71%", l: "Evacuation ↑" },
+      { n: "71%", l: "Fatigue ↓" },
     ],
   },
   {
@@ -233,9 +233,9 @@ const CARDS = [
     meta: "31 · Female · Postbiotic",
     tags: ["Sugar cravings", "Evacuation", "Nausea"],
     stats: [
-      { n: "89%", l: "Cravings � " },
-      { n: "7� 0", l: "Evacuation" },
-      { n: "7� 0", l: "Nausea" },
+      { n: "89%", l: "Cravings ↓" },
+      { n: "7→0", l: "Evacuation" },
+      { n: "7→0", l: "Nausea" },
     ],
   },
   {
@@ -248,7 +248,7 @@ const CARDS = [
     tags: ["Stomach cramps", "Constipation", "Sleep"],
     stats: [
       { n: "100%", l: "Cramps gone" },
-      { n: "63%", l: "Sleep � " },
+      { n: "63%", l: "Sleep ↑" },
       { n: "Better", l: "Constipation" },
     ],
   },
@@ -330,7 +330,7 @@ export function CaseStudyCards({ onOpenCase }) {
                 <div key={s.l} className="v5-cscard__stat"><div className="n">{s.n}</div><div className="l">{s.l}</div></div>
               ))}
             </div>
-            <button className="v5-cscard__link" onClick={() => handleOpen(c.id)}>View full case � </button>
+            <button className="v5-cscard__link" onClick={() => handleOpen(c.id)}>View full case →</button>
           </div>
         ))}
       </div>
@@ -382,9 +382,9 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Strongest improvements in upper GI, particularly gas, nausea, and bloating, indicating reduced fermentation and improved digestive efficiency."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">44%</div><div className="l">Gas / Burping (9� 5)</div></div>
-                <div className="v5-cs-top"><div className="n">42%</div><div className="l">Nausea (7� 4)</div></div>
-                <div className="v5-cs-top"><div className="n">33%</div><div className="l">Bloating (9� 6)</div></div>
+                <div className="v5-cs-top"><div className="n">44%</div><div className="l">Gas / Burping (9→5)</div></div>
+                <div className="v5-cs-top"><div className="n">42%</div><div className="l">Nausea (7→4)</div></div>
+                <div className="v5-cs-top"><div className="n">33%</div><div className="l">Bloating (9→6)</div></div>
               </div>
               <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
                 <tr><td>Gas / Burping</td><td>9</td><td>5</td><td className="pct">44%</td></tr>
@@ -410,7 +410,7 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Resolution of bloating suggests improved digestive processing. The substantial increase in perceived energy is likely secondary to improved digestion and nutrient assimilation."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">~100%</div><div className="l">Energy (5� ~10)</div></div>
+                <div className="v5-cs-top"><div className="n">~100%</div><div className="l">Energy (5→~10)</div></div>
                 <div className="v5-cs-top"><div className="n">Resolved</div><div className="l">Persistent bloating</div></div>
                 <div className="v5-cs-top"><div className="n">Better</div><div className="l">Bowel evacuation</div></div>
               </div>
@@ -430,9 +430,9 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Resolution of abdominal pain and urgency, combined with strong reduction in gas. Mood, anxiety and sleep improvements consistent with secondary gut-brain axis effects."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Stomach pain (4� 0)</div></div>
-                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Urgency (4� 0)</div></div>
-                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Gas (7� 2)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Stomach pain (4→0)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Urgency (4→0)</div></div>
+                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Gas (7→2)</div></div>
               </div>
               <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
                 <tr><td>Stomach Pain</td><td>4</td><td>0</td><td className="pct">100%</td></tr>
@@ -458,8 +458,8 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"The significant drop in sugar cravings points toward modulation of gut-derived appetite signaling. Acne improvement aligns with gut-skin pathway effects."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">57%</div><div className="l">Sugar Cravings (7� 3)</div></div>
-                <div className="v5-cs-top"><div className="n">50%</div><div className="l">Gas (4� 2)</div></div>
+                <div className="v5-cs-top"><div className="n">57%</div><div className="l">Sugar Cravings (7→3)</div></div>
+                <div className="v5-cs-top"><div className="n">50%</div><div className="l">Gas (4→2)</div></div>
                 <div className="v5-cs-top"><div className="n">Better</div><div className="l">Bowel urgency</div></div>
               </div>
               <div className="v5-cs-takeaway"><b>Key takeaway:</b> Useful for moderate gut instability with urgency, cravings, and digestion-linked emotional disturbance, especially with structured lifestyle guidance.</div>
@@ -478,9 +478,9 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Substantial reduction in bad breath may indicate favorable changes within the oral-gut microbial environment. Complete resolution of bloating, gas, and incomplete evacuation."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">75%</div><div className="l">Bad Breath (8� 2)</div></div>
-                <div className="v5-cs-top"><div className="n">67%</div><div className="l">Fatigue (6� 2)</div></div>
-                <div className="v5-cs-top"><div className="n">60%</div><div className="l">Brain Fog (5� 2)</div></div>
+                <div className="v5-cs-top"><div className="n">75%</div><div className="l">Bad Breath (8→2)</div></div>
+                <div className="v5-cs-top"><div className="n">67%</div><div className="l">Fatigue (6→2)</div></div>
+                <div className="v5-cs-top"><div className="n">60%</div><div className="l">Brain Fog (5→2)</div></div>
               </div>
               <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
                 <tr><td>Bad Breath / Coated Tongue</td><td>8</td><td>2</td><td className="pct">75%</td></tr>
@@ -505,9 +505,9 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Complete resolution of sugar cravings. Bloating improved from 10/10 to 1/10, one of the most substantial improvements observed in any case."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Sugar Cravings (10� 0)</div></div>
-                <div className="v5-cs-top"><div className="n">90%</div><div className="l">Bloating (10� 1)</div></div>
-                <div className="v5-cs-top"><div className="n">80%</div><div className="l">Mood (5� 1)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Sugar Cravings (10→0)</div></div>
+                <div className="v5-cs-top"><div className="n">90%</div><div className="l">Bloating (10→1)</div></div>
+                <div className="v5-cs-top"><div className="n">80%</div><div className="l">Mood (5→1)</div></div>
               </div>
               <div className="v5-cs-takeaway"><b>Key takeaway:</b> Broad systemic impact, digestive comfort, food tolerance, sugar cravings, mood, cognitive clarity, and skin health, without dietary changes.</div>
               <p className="v5-cs-disc">Single participant · self-reported · ~90% compliance · no weekly tracking</p>
@@ -525,9 +525,9 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Fasting, which had previously triggered severe headaches, was no longer associated with headache episodes during supplementation. A particularly noteworthy observation."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">80%</div><div className="l">Irritability (10� 2)</div></div>
-                <div className="v5-cs-top"><div className="n">80%</div><div className="l">Fatigue (5� 1)</div></div>
-                <div className="v5-cs-top"><div className="n">63%</div><div className="l">Constipation (8� 3)</div></div>
+                <div className="v5-cs-top"><div className="n">80%</div><div className="l">Irritability (10→2)</div></div>
+                <div className="v5-cs-top"><div className="n">80%</div><div className="l">Fatigue (5→1)</div></div>
+                <div className="v5-cs-top"><div className="n">63%</div><div className="l">Constipation (8→3)</div></div>
               </div>
               <div className="v5-cs-takeaway"><b>Key takeaway:</b> May benefit individuals experiencing constipation, gut-associated fatigue, irritability, and fasting-related headaches.</div>
               <p className="v5-cs-disc">Single participant · self-reported · causality cannot be established</p>
@@ -545,9 +545,9 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Complete resolution of bloating and mood-related symptoms, with independent confirmation of improved mood by his partner."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Bloating (4� 0)</div></div>
-                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Mood / Irritability (3� 0)</div></div>
-                <div className="v5-cs-top"><div className="n">67%</div><div className="l">Fatigue After Rest (3� 1)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Bloating (4→0)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Mood / Irritability (3→0)</div></div>
+                <div className="v5-cs-top"><div className="n">67%</div><div className="l">Fatigue After Rest (3→1)</div></div>
               </div>
               <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
                 <tr><td>Mood Changes / Irritability</td><td>3</td><td>0</td><td className="pct">100%</td></tr>
@@ -574,9 +574,9 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Bowel movements became regular in the morning, with marked reductions in headaches, gas, bloating, and stress intolerance."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">80%</div><div className="l">Gas / Burping (5� 1)</div></div>
-                <div className="v5-cs-top"><div className="n">75%</div><div className="l">Headaches / Migraines (8� 2)</div></div>
-                <div className="v5-cs-top"><div className="n">67%</div><div className="l">Bloating (6� 2)</div></div>
+                <div className="v5-cs-top"><div className="n">80%</div><div className="l">Gas / Burping (5→1)</div></div>
+                <div className="v5-cs-top"><div className="n">75%</div><div className="l">Headaches / Migraines (8→2)</div></div>
+                <div className="v5-cs-top"><div className="n">67%</div><div className="l">Bloating (6→2)</div></div>
               </div>
               <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
                 <tr><td>Headaches / Migraines</td><td>8</td><td>2</td><td className="pct">75%</td></tr>
@@ -604,9 +604,9 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Complete resolution of brain fog, gas, and digestion-related mood changes, with friends noting she appeared noticeably calmer and happier."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Brain Fog (6� 0)</div></div>
-                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Gas / Burping (4� 0)</div></div>
-                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Mood / Irritability (5� 0)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Brain Fog (6→0)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Gas / Burping (4→0)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Mood / Irritability (5→0)</div></div>
               </div>
               <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
                 <tr><td>Brain Fog</td><td>6</td><td>0</td><td className="pct">100%</td></tr>
@@ -636,8 +636,8 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Felt her gut was getting cleaner and metabolism boosted, with no heaviness during menstruation and friends noting she appeared lighter and happier."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">20%</div><div className="l">Anxiety / Low Mood (5� 4)</div></div>
-                <div className="v5-cs-top"><div className="n">17%</div><div className="l">Brain Fog (6� 5)</div></div>
+                <div className="v5-cs-top"><div className="n">20%</div><div className="l">Anxiety / Low Mood (5→4)</div></div>
+                <div className="v5-cs-top"><div className="n">17%</div><div className="l">Brain Fog (6→5)</div></div>
                 <div className="v5-cs-top"><div className="n">Lighter</div><div className="l">Menstrual comfort</div></div>
               </div>
               <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
@@ -660,8 +660,8 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Moderate improvements in bloating, gas, and perceived energy levels despite continuing to consume predominantly outside food."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">40%</div><div className="l">Bloating (10� 6)</div></div>
-                <div className="v5-cs-top"><div className="n">40%</div><div className="l">Gas / Burping (10� 6)</div></div>
+                <div className="v5-cs-top"><div className="n">40%</div><div className="l">Bloating (10→6)</div></div>
+                <div className="v5-cs-top"><div className="n">40%</div><div className="l">Gas / Burping (10→6)</div></div>
                 <div className="v5-cs-top"><div className="n">Better</div><div className="l">Energy (qualitative)</div></div>
               </div>
               <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
@@ -681,13 +681,13 @@ export function CaseStudyBrowser({ syncHash = false }) {
               av="M"
               avStyle={{ background: "#32643f", width: "40px", height: "40px", fontSize: ".9rem" }}
               title="Manish, Bloating, Cravings & High-Protein Diet"
-              meta="Male · 30 days · 80�100 g protein/day · no lifestyle changes"
+              meta="Male · 30 days · 80–100 g protein/day · no lifestyle changes"
             >
               <div className="v5-cs-quote">"Complete resolution of bloating and constipation, with marked reductions in sugar cravings, gas, and mood disturbances while maintaining a high-protein diet."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Bloating (6� 0)</div></div>
-                <div className="v5-cs-top"><div className="n">89%</div><div className="l">Sugar Cravings (9� 1)</div></div>
-                <div className="v5-cs-top"><div className="n">86%</div><div className="l">Gas / Burping (7� 1)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Bloating (6→0)</div></div>
+                <div className="v5-cs-top"><div className="n">89%</div><div className="l">Sugar Cravings (9→1)</div></div>
+                <div className="v5-cs-top"><div className="n">86%</div><div className="l">Gas / Burping (7→1)</div></div>
               </div>
               <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
                 <tr><td>Bloating</td><td>6</td><td>0</td><td className="pct">100%</td></tr>
@@ -711,9 +711,9 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Complete resolution of bloating alongside substantial reductions in fatigue, brain fog, gas, and difficulty falling asleep during postbiotic use with lifestyle changes."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Bloating (7� 0)</div></div>
-                <div className="v5-cs-top"><div className="n">80%</div><div className="l">Mood / Irritability (5� 1)</div></div>
-                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Fatigue &amp; Sleep (7� 2)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Bloating (7→0)</div></div>
+                <div className="v5-cs-top"><div className="n">80%</div><div className="l">Mood / Irritability (5→1)</div></div>
+                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Fatigue &amp; Sleep (7→2)</div></div>
               </div>
               <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
                 <tr><td>Bloating</td><td>7</td><td>0</td><td className="pct">100%</td></tr>
@@ -744,9 +744,9 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Complete resolution of gas and burping, substantial improvement in bowel emptying and energy, plus reduced burning after spicy meals."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Gas / Burping (2� 0)</div></div>
-                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Incomplete Evacuation (7� 2)</div></div>
-                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Fatigue / Low Energy (7� 2)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Gas / Burping (2→0)</div></div>
+                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Incomplete Evacuation (7→2)</div></div>
+                <div className="v5-cs-top"><div className="n">71%</div><div className="l">Fatigue / Low Energy (7→2)</div></div>
               </div>
               <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
                 <tr><td>Gas / Burping</td><td>2</td><td>0</td><td className="pct">100%</td></tr>
@@ -771,9 +771,9 @@ export function CaseStudyBrowser({ syncHash = false }) {
             >
               <div className="v5-cs-quote">"Complete resolution of incomplete evacuation, post-meal nausea, and headaches alongside marked reductions in sugar cravings, bloating, and fatigue."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">89%</div><div className="l">Sugar Cravings (9� 1)</div></div>
-                <div className="v5-cs-top"><div className="n">7� 0</div><div className="l">Incomplete Evacuation</div></div>
-                <div className="v5-cs-top"><div className="n">7� 0</div><div className="l">Post-Meal Nausea</div></div>
+                <div className="v5-cs-top"><div className="n">89%</div><div className="l">Sugar Cravings (9→1)</div></div>
+                <div className="v5-cs-top"><div className="n">7→0</div><div className="l">Incomplete Evacuation</div></div>
+                <div className="v5-cs-top"><div className="n">7→0</div><div className="l">Post-Meal Nausea</div></div>
               </div>
               <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
                 <tr><td>Headaches / Migraines</td><td>8</td><td>0</td><td className="pct">100%</td></tr>
@@ -803,10 +803,10 @@ export function CaseStudyBrowser({ syncHash = false }) {
               title="Varshita, Stomach Cramps, Constipation & Sleep"
               meta="24 · Female · Postbiotic · self-reported outcomes"
             >
-              <div className="v5-cs-quote">"Complete resolution of stomach aches and cramps (7/10 �  0/10) with drastic improvement in severe constipation, better sleep initiation, and clearer skin."</div>
+              <div className="v5-cs-quote">"Complete resolution of stomach aches and cramps (7/10 → 0/10) with drastic improvement in severe constipation, better sleep initiation, and clearer skin."</div>
               <div className="v5-cs-top3">
-                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Stomach Aches / Cramps (7� 0)</div></div>
-                <div className="v5-cs-top"><div className="n">63%</div><div className="l">Trouble Falling Asleep (8� 3)</div></div>
+                <div className="v5-cs-top"><div className="n">100%</div><div className="l">Stomach Aches / Cramps (7→0)</div></div>
+                <div className="v5-cs-top"><div className="n">63%</div><div className="l">Trouble Falling Asleep (8→3)</div></div>
                 <div className="v5-cs-top"><div className="n">Better</div><div className="l">Severe Constipation</div></div>
               </div>
               <table className="v5-cs-table"><thead><tr><th>Symptom</th><th>Before</th><th>After</th><th>%</th></tr></thead><tbody>
@@ -845,7 +845,7 @@ export default function CaseStudies() {
       <section className="sheet sheet--pad" style={{ paddingTop: 0, paddingBottom: 0 }}>
         <div className="wrap" style={{ paddingBlock: 0 }}>
           <div className="v5-rwe-strip v5-rwe-strip--3" style={{ borderRadius: "var(--r)" }}>
-            <div className="v5-rwe-cell"><span className="n">500mg</span><span className="l">GTB�� daily · no lifestyle changes</span></div>
+            <div className="v5-rwe-cell"><span className="n">500mg</span><span className="l">GTB™ daily · no lifestyle changes</span></div>
             <div className="v5-rwe-cell"><span className="n">6</span><span className="l">symptom domains tracked</span></div>
             <div className="v5-rwe-cell"><span className="n">100%</span><span className="l">satisfaction across all cases</span></div>
           </div>
