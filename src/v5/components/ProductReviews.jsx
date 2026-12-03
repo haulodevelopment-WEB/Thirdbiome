@@ -1,6 +1,35 @@
 import { useState, useEffect, useId } from "react";
 import { IMG } from "../data/content";
 import { fetchShopifyReviews } from "../../services/shopifyReviewsService";
+import reviewPratimaImg from "../assets/review-pratima.jpg";
+import reviewNandiniImg from "../assets/review-nandini.jpg";
+import reviewVarunImg from "../assets/review-varun.jpg";
+import reviewKaranImg from "../assets/review-karan.jpg";
+import reviewGayatriImg from "../assets/review-gayatri.jpg";
+import reviewSiddharthImg from "../assets/review-siddharth.jpg";
+import reviewRahulImg from "../assets/review-rahul.jpg";
+import reviewKavitaImg from "../assets/review-kavita.jpg";
+import reviewVikramImg from "../assets/review-vikram.png";
+import reviewVenkatesanImg from "../assets/review-venkatesan.jpg";
+import reviewSaakshiImg from "../assets/review-saakshi.png";
+import reviewAishwaryaImg from "../assets/review-aishwarya.jpg";
+import reviewSatyadeepaImg from "../assets/review-satyadeepa.png";
+import reviewAjithrtImg from "../assets/review-ajithrt.png";
+import reviewRiyaImg from "../assets/review-riya.jpg";
+import reviewArjunImg from "../assets/review-arjun.png";
+import reviewMeeraImg from "../assets/review-meera.jpg";
+import reviewNimishImg from "../assets/review-nimish.png";
+import reviewVenkatesan2Img from "../assets/review-venkatesan-2.jpg";
+
+const SHOPIFY_PHOTO_OVERRIDES = {
+  "shopify-1402772676": reviewVenkatesanImg,
+  "shopify-1402772969": reviewVenkatesan2Img,
+  "shopify-1414578671": reviewSaakshiImg,
+  "shopify-1435153648": reviewAishwaryaImg,
+  "shopify-1421935108": reviewSatyadeepaImg,
+  "shopify-1436182995": reviewAjithrtImg,
+  "shopify-1440597969": reviewNimishImg,
+};
 
 const USER_REVIEWS_STORAGE_KEY = "t3b_user_reviews_v1";
 const PAGE_SIZE = 4;
@@ -15,7 +44,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Mumbai",
     rating: 5,
     topics: ["Bloating", "Digestion"],
-    photo: IMG.linen,
+    photo: reviewRiyaImg,
     photoCaption: "Product snapshot by Riya M.",
     createdAt: "2026-09-12",
     isUserSubmitted: false,
@@ -28,7 +57,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Bengaluru",
     rating: 5,
     topics: ["Study", "Digestion"],
-    photo: IMG.float,
+    photo: reviewArjunImg,
     photoCaption: "Product snapshot by Arjun S.",
     createdAt: "2026-09-08",
     isUserSubmitted: false,
@@ -41,8 +70,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Delhi",
     rating: 5,
     topics: ["Digestion", "Bloating"],
-    photo: IMG.lifestyle,
-    photoCaption: "Product snapshot by Neha K.",
+    photo: null,
     createdAt: "2026-09-02",
     isUserSubmitted: false,
   },
@@ -54,8 +82,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Hyderabad",
     rating: 5,
     topics: ["Skin", "Digestion"],
-    photo: IMG.duo,
-    photoCaption: "Product snapshot by Priya R.",
+    photo: null,
     createdAt: "2026-08-28",
     isUserSubmitted: false,
   },
@@ -69,7 +96,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Pune",
     rating: 5,
     topics: ["Energy", "Digestion"],
-    photo: IMG.skuPostbiotics,
+    photo: reviewKavitaImg,
     photoCaption: "Product snapshot by Kavita S.",
     createdAt: "2026-08-24",
     isUserSubmitted: false,
@@ -82,7 +109,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Chennai",
     rating: 5,
     topics: ["Study", "Digestion"],
-    photo: IMG.skuClinical,
+    photo: reviewVikramImg,
     photoCaption: "Product snapshot by Vikram N.",
     createdAt: "2026-08-20",
     isUserSubmitted: false,
@@ -95,8 +122,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Ahmedabad",
     rating: 5,
     topics: ["Bloating", "Skin"],
-    photo: IMG.hero,
-    photoCaption: "Product snapshot by Sneha T.",
+    photo: null,
     createdAt: "2026-08-15",
     isUserSubmitted: false,
   },
@@ -108,7 +134,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Kolkata",
     rating: 5,
     topics: ["Study", "Digestion"],
-    photo: IMG.skuResults,
+    photo: reviewRahulImg,
     photoCaption: "Product snapshot by Rahul G.",
     createdAt: "2026-08-10",
     isUserSubmitted: false,
@@ -123,8 +149,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Jaipur",
     rating: 5,
     topics: ["Bloating", "Digestion"],
-    photo: IMG.linen,
-    photoCaption: "Product snapshot by Ananya B.",
+    photo: null,
     createdAt: "2026-08-04",
     isUserSubmitted: false,
   },
@@ -136,7 +161,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Mumbai",
     rating: 5,
     topics: ["Skin", "Energy"],
-    photo: IMG.float,
+    photo: reviewMeeraImg,
     photoCaption: "Product snapshot by Meera D.",
     createdAt: "2026-07-29",
     isUserSubmitted: false,
@@ -149,8 +174,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Gurugram",
     rating: 5,
     topics: ["Digestion"],
-    photo: IMG.lifestyle,
-    photoCaption: "Product snapshot by Deepak M.",
+    photo: null,
     createdAt: "2026-07-22",
     isUserSubmitted: false,
   },
@@ -162,8 +186,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Chandigarh",
     rating: 5,
     topics: ["Energy", "Study"],
-    photo: IMG.duo,
-    photoCaption: "Product snapshot by Tanvi C.",
+    photo: null,
     createdAt: "2026-07-16",
     isUserSubmitted: false,
   },
@@ -177,7 +200,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Noida",
     rating: 5,
     topics: ["Digestion", "Bloating"],
-    photo: IMG.skuPostbiotics,
+    photo: reviewSiddharthImg,
     photoCaption: "Product snapshot by Siddharth J.",
     createdAt: "2026-07-10",
     isUserSubmitted: false,
@@ -190,8 +213,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Kochi",
     rating: 5,
     topics: ["Study", "Digestion"],
-    photo: IMG.float,
-    photoCaption: "Product snapshot by Isha P.",
+    photo: null,
     createdAt: "2026-07-04",
     isUserSubmitted: false,
   },
@@ -203,8 +225,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Bengaluru",
     rating: 5,
     topics: ["Digestion", "Energy"],
-    photo: IMG.linen,
-    photoCaption: "Product snapshot by Harish K.",
+    photo: null,
     createdAt: "2026-06-28",
     isUserSubmitted: false,
   },
@@ -216,8 +237,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Hyderabad",
     rating: 5,
     topics: ["Skin", "Bloating"],
-    photo: IMG.lifestyle,
-    photoCaption: "Product snapshot by Zoya F.",
+    photo: null,
     createdAt: "2026-06-21",
     isUserSubmitted: false,
   },
@@ -231,8 +251,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Pune",
     rating: 5,
     topics: ["Study", "Digestion"],
-    photo: IMG.hero,
-    photoCaption: "Product snapshot by Aditya V.",
+    photo: null,
     createdAt: "2026-06-15",
     isUserSubmitted: false,
   },
@@ -244,7 +263,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Mumbai",
     rating: 5,
     topics: ["Bloating"],
-    photo: IMG.duo,
+    photo: reviewGayatriImg,
     photoCaption: "Product snapshot by Gayatri N.",
     createdAt: "2026-06-08",
     isUserSubmitted: false,
@@ -257,7 +276,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Delhi",
     rating: 5,
     topics: ["Energy", "Digestion"],
-    photo: IMG.skuClinical,
+    photo: reviewKaranImg,
     photoCaption: "Product snapshot by Karan S.",
     createdAt: "2026-06-01",
     isUserSubmitted: false,
@@ -270,7 +289,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Kolkata",
     rating: 5,
     topics: ["Digestion", "Skin"],
-    photo: IMG.float,
+    photo: reviewNandiniImg,
     photoCaption: "Product snapshot by Nandini R.",
     createdAt: "2026-05-25",
     isUserSubmitted: false,
@@ -285,8 +304,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Surat",
     rating: 5,
     topics: ["Digestion"],
-    photo: IMG.linen,
-    photoCaption: "Product snapshot by Yash W.",
+    photo: null,
     createdAt: "2026-05-18",
     isUserSubmitted: false,
   },
@@ -298,8 +316,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Chennai",
     rating: 5,
     topics: ["Bloating", "Study"],
-    photo: IMG.lifestyle,
-    photoCaption: "Product snapshot by Swati L.",
+    photo: null,
     createdAt: "2026-05-10",
     isUserSubmitted: false,
   },
@@ -311,7 +328,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Bengaluru",
     rating: 5,
     topics: ["Study", "Energy"],
-    photo: IMG.skuPostbiotics,
+    photo: reviewVarunImg,
     photoCaption: "Product snapshot by Varun B.",
     createdAt: "2026-05-02",
     isUserSubmitted: false,
@@ -324,7 +341,7 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Jaipur",
     rating: 5,
     topics: ["Digestion", "Bloating"],
-    photo: IMG.duo,
+    photo: reviewPratimaImg,
     photoCaption: "Product snapshot by Pratima K.",
     createdAt: "2026-04-25",
     isUserSubmitted: false,
@@ -384,11 +401,17 @@ export default function ProductReviews() {
     return () => { active = false; };
   }, []);
 
-  const allReviews = [...userReviews, ...DEFAULT_REVIEWS, ...(shopifyReviews || [])];
+  const normalizedShopifyReviews = (shopifyReviews || []).map((r) =>
+    !r.photo && SHOPIFY_PHOTO_OVERRIDES[r.id]
+      ? { ...r, photo: SHOPIFY_PHOTO_OVERRIDES[r.id] }
+      : r
+  );
+  const allReviews = [...userReviews, ...normalizedShopifyReviews, ...DEFAULT_REVIEWS];
 
   // Filter reviews
   const filteredReviews = allReviews.filter((review) => {
     if (reviewFilter === "All") return true;
+    if (reviewFilter === "Judge.me") return review.source === "shopify";
     if (reviewFilter === "With Photos") return !!review.photo;
     return review.topics && review.topics.includes(reviewFilter);
   });
@@ -574,7 +597,7 @@ export default function ProductReviews() {
         {/* Filter Bar */}
         <div className="rev-filters-wrap">
           <div className="review-filters" role="group" aria-label="Filter reviews by topic">
-            {["All", "With Photos", "Bloating", "Digestion", "Skin", "Study"].map((topic) => (
+            {["All", "Judge.me", "With Photos", "Bloating", "Digestion", "Skin", "Study"].map((topic) => (
               <button
                 key={topic}
                 type="button"

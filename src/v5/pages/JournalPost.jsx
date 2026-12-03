@@ -22,11 +22,41 @@ export default function JournalPost() {
     let cancelled = false;
     setPost(null);
     setFailed(false);
-    getBlogBySlug(slug)
-      .then((res) => { if (!cancelled) setPost(res?.data || null); })
-      .catch(() => { if (!cancelled) setFailed(true); });
+
+    const loadPost = () => {
+      getBlogBySlug(slug)
+        .then((res) => {
+          if (cancelled) return;
+          const data = res?.data;
+          if (!data || String(data.status || "").toLowerCase() !== "published") {
+            setPost(null);
+            setFailed(true);
+            return;
+          }
+          setFailed(false);
+          setPost(data);
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setPost(null);
+            setFailed(true);
+          }
+        });
+    };
+
+    loadPost();
     window.scrollTo(0, 0);
-    return () => { cancelled = true; };
+
+    const onVisible = () => {
+      if (document.visibilityState === "visible") loadPost();
+    };
+    window.addEventListener("focus", loadPost);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("focus", loadPost);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, [slug]);
 
   if (failed) {

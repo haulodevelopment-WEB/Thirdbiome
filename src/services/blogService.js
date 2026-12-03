@@ -1,4 +1,4 @@
-import getApiClient from "../axios/axios";
+import axios from "axios";
 import whyThirdBiomeExistsImg from "../v5/assets/why-third-biome-exists.jpg";
 import understandingPostbioticsGuideImg from "../v5/assets/understanding-postbiotics-guide.jpg";
 import whatIsButyrateGuideImg from "../v5/assets/what-is-butyrate-guide.jpg";
@@ -9,8 +9,18 @@ import microencapsulatedTributyrateGuideImg from "../v5/assets/microencapsulated
 import gutTalksToBrainGuideImg from "../v5/assets/gut-talks-to-brain-guide.jpg";
 import whyDigestionIsOffGuideImg from "../v5/assets/why-digestion-is-off-guide.jpg";
 
+const publicBlogClient = axios.create({
+    baseURL: import.meta.env.VITE_API_URL || "https://admin.thirdbiome.com/api/v1",
+    headers: {
+        Accept: "application/json",
+    },
+});
+
 const mapBlogImage = (blog) => {
     if (!blog) return blog;
+    if (blog.image && String(blog.image).trim() !== "") {
+        return blog;
+    }
     if (
         blog.slug?.includes("third-biome-indias-first-patented-postbiotic") ||
         blog.title?.includes("Complete Story") ||
@@ -78,11 +88,12 @@ const mapBlogImage = (blog) => {
     return blog;
 };
 
-// Get all blogs from dynamic API
+// Get all blogs from dynamic API (cache-busted so CMS edits/deletes reflect immediately)
 export const getBlogs = async (params = {}) => {
     try {
-        const apiClient = await getApiClient();
-        const response = await apiClient.get("/blog", { params });
+        const response = await publicBlogClient.get("/blog", {
+            params: { ...params, _t: Date.now() },
+        });
 
         if (response.data.success) {
             const data = Array.isArray(response.data.data)
@@ -101,8 +112,9 @@ export const getBlogs = async (params = {}) => {
 // Get single blog by ID or slug if supported
 export const getBlogBySlug = async (slug) => {
     try {
-        const apiClient = await getApiClient();
-        const response = await apiClient.get(`/blog/${slug}`);
+        const response = await publicBlogClient.get(`/blog/${slug}`, {
+            params: { _t: Date.now() },
+        });
 
         if (response.data.success) {
             return {

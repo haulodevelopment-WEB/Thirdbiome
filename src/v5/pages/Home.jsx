@@ -230,17 +230,30 @@ export default function Home() {
   const [livePosts, setLivePosts] = useState(null);
   useEffect(() => {
     let cancelled = false;
-    getBlogs()
-      .then((res) => {
-        if (cancelled) return;
-        const list = (res?.data || [])
-          .filter((p) => p.status === "published")
-          .sort((a, b) => new Date(b.date) - new Date(a.date))
-          .slice(0, 3);
-        if (list.length) setLivePosts(list);
-      })
-      .catch(() => { });
-    return () => { cancelled = true; };
+    const loadTeasers = () => {
+      getBlogs()
+        .then((res) => {
+          if (cancelled) return;
+          const list = (res?.data || [])
+            .filter((p) => String(p.status || "").toLowerCase() === "published")
+            .sort((a, b) => new Date(b.date) - new Date(a.date))
+            .slice(0, 3);
+          setLivePosts(list.length ? list : null);
+        })
+        .catch(() => { });
+    };
+
+    loadTeasers();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") loadTeasers();
+    };
+    window.addEventListener("focus", loadTeasers);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("focus", loadTeasers);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
 
   /* subscribe freebie */

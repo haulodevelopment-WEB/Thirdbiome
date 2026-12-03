@@ -26,6 +26,7 @@ function normalizeShopifyReview(item, idx) {
   };
 }
 
+
 /**
  * Fetches live product reviews from Judge.me (Shopify) API.
  * 1. Reads prebuild static `/shopify-reviews.json` (same-origin, zero CORS/tokens, works on GitHub Pages).

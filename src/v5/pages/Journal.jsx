@@ -44,22 +44,44 @@ const readLabel = (rt) => {
 };
 
 export default function Journal() {
-  const [posts, setPosts] = useState(null); // null = loading, [] = api failed
+  const [posts, setPosts] = useState(null); // null = loading, [] = 0 published posts
+  const [apiFailed, setApiFailed] = useState(false);
   const [subEmail, setSubEmail] = useState("");
   const [subSent, setSubSent] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    getBlogs()
-      .then((res) => {
-        if (cancelled) return;
-        const list = (res?.data || [])
-          .filter((p) => p.status === "published")
-          .sort((a, b) => new Date(b.date) - new Date(a.date));
-        setPosts(list);
-      })
-      .catch(() => { if (!cancelled) setPosts([]); });
-    return () => { cancelled = true; };
+
+    const loadBlogs = () => {
+      getBlogs()
+        .then((res) => {
+          if (cancelled) return;
+          const list = (res?.data || [])
+            .filter((p) => String(p.status || "").toLowerCase() === "published")
+            .sort((a, b) => new Date(b.date) - new Date(a.date));
+          setApiFailed(false);
+          setPosts(list);
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setApiFailed(true);
+            setPosts((prev) => (prev === null ? [] : prev));
+          }
+        });
+    };
+
+    loadBlogs();
+
+    const onVisible = () => {
+      if (document.visibilityState === "visible") loadBlogs();
+    };
+    window.addEventListener("focus", loadBlogs);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("focus", loadBlogs);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
 
   const handleSubscribe = async (e) => {
@@ -125,7 +147,7 @@ export default function Journal() {
               </div>
             </Link>
           ))}
-          {posts !== null && !live && FALLBACK_POSTS.map((p) => (
+          {apiFailed && FALLBACK_POSTS.map((p) => (
             <span className="v5-blogcard" key={p.title} style={{ cursor: "default" }}>
               <div className="v5-blogcard__thumb" style={p.thumbStyle}>{p.thumbContent || null}</div>
               <div className="v5-blogcard__body">
@@ -136,6 +158,11 @@ export default function Journal() {
               </div>
             </span>
           ))}
+          {!apiFailed && posts !== null && posts.length === 0 && (
+            <p style={{ color: "var(--ink-soft)", gridColumn: "1 / -1", textAlign: "center", padding: "32px 0" }}>
+              No published articles right now.
+            </p>
+          )}
         </div>
 
       </div></section>
