@@ -28,11 +28,22 @@ function normalizeShopifyReview(item, idx) {
 
 /**
  * Fetches live product reviews from Judge.me (Shopify) API.
- * In production, calls the serverless proxy (/api/judgeme/reviews) so tokens stay server-side.
- * In local dev, falls back to Vite's /api/judgeme proxy using .env.local VITE_* vars.
+ * 1. Reads prebuild static `/shopify-reviews.json` (same-origin, zero CORS/tokens, works on GitHub Pages).
+ * 2. Falls back to `/api/judgeme/reviews` (Vercel serverless proxy or Vite dev proxy).
  */
 export async function fetchShopifyReviews() {
   try {
+    const staticRes = await fetch("/shopify-reviews.json").catch(() => null);
+    if (staticRes && staticRes.ok && staticRes.headers.get("content-type")?.includes("application/json")) {
+      const staticJson = await staticRes.json().catch(() => null);
+      const staticList = staticJson?.reviews;
+      if (Array.isArray(staticList) && staticList.length > 0) {
+        return staticList.map((item, idx) =>
+          item.quote && item.nm ? item : normalizeShopifyReview(item, idx)
+        ).filter((r) => r.quote);
+      }
+    }
+
     let res = await fetch("/api/judgeme/reviews").catch(() => null);
     let isJson = res && res.ok && res.headers.get("content-type")?.includes("application/json");
 
@@ -42,7 +53,7 @@ export async function fetchShopifyReviews() {
       const productId = import.meta.env.VITE_SHOPIFY_PRODUCT_ID;
 
       if (!domain || !token || token === DUMMY_TOKEN || !productId) {
-        console.warn("[ShopifyReviews] Skipping fetch: serverless /api/judgeme/reviews unavailable and no VITE_* env vars set.");
+        console.warn("[ShopifyReviews] Skipping fetch: /shopify-reviews.json and /api/judgeme/reviews unavailable.");
         return null;
       }
 
@@ -53,27 +64,13 @@ export async function fetchShopifyReviews() {
         per_page: "100",
       });
 
-      const targetUrl = `https://judge.me/api/v1/reviews?${params.toString()}`;
-      const candidates = [
-        `/api/judgeme/reviews?${params.toString()}`,
-        targetUrl,
-        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
-      ];
-
-      res = null;
-      for (const url of candidates) {
-        const attempt = await fetch(url).catch(() => null);
-        const ok = attempt && attempt.ok && attempt.headers.get("content-type")?.includes("application/json");
-        if (ok) {
-          res = attempt;
-          break;
-        }
-      }
+      res = await fetch(`/api/judgeme/reviews?${params.toString()}`).catch(() => null);
+      isJson = res && res.ok && res.headers.get("content-type")?.includes("application/json");
+      if (!isJson) res = null;
     }
 
     if (!res) {
-      console.warn("[ShopifyReviews] All Judge.me endpoints failed or returned non-JSON.");
+      console.warn("[ShopifyReviews] Judge.me endpoints failed or returned non-JSON.");
       return null;
     }
 
