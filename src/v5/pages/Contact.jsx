@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Arr } from "../components/ui";
 import Seo from "../components/Seo";
 import contactService from "../../services/contactService";
+import { trackContact } from "../lib/analytics";
 
 const TOPICS = [
   "My order / delivery",
@@ -34,6 +35,7 @@ export default function Contact() {
         message: message.trim(),
       });
       setStatus("sent");
+      trackContact("contact_form", { topic });
     } catch (err) {
       setStatus("error");
       setErrorMsg(
@@ -45,7 +47,17 @@ export default function Contact() {
 
   return (
     <>
-      <Seo title="Contact" description="Questions about your gut, your order, or the science? A real person on the Third Biome support team replies within 24 hours." />
+      <Seo
+        title="Contact Third Biome Support – Orders, Science & T3B Club"
+        description="Questions about your gut, your order, or the science? A real person on the Third Biome support team replies within 24 hours."
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Contact Third Biome",
+          url: "https://thirdbiome.com/contact",
+          isPartOf: { "@id": "https://thirdbiome.com/#website" },
+        }}
+      />
       <section className="sheet v5-page" data-screen-label="Contact">
         <div className="wrap">
           <span className="eyebrow">We're a real team</span>

@@ -1,11 +1,17 @@
 # Third Biome Robots Configuration
 User-agent: *
 Allow: /
+
+# Private, Admin & Transactional Routes
 Disallow: /admin/
-Disallow: /admin/*
-Disallow: /order-confirmation/
+Disallow: /t3b-manage-portal/
+Disallow: /cart
+Disallow: /account
+Disallow: /checkout
 Disallow: /payment/
+Disallow: /order-confirmation/
+Disallow: /home-v3
+Disallow: /home-v5
 
 # Canonical Sitemap Reference
 Sitemap: https://thirdbiome.com/sitemap.xml
-

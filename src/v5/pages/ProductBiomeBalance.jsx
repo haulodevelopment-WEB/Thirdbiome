@@ -9,7 +9,6 @@ import PdpWelcomeOffer from "../components/PdpWelcomeOffer";
 import ProductReviews from "../components/ProductReviews";
 import StoriesSection from "../components/StoriesSection";
 import { track, PIXEL_PRODUCT } from "../lib/analytics";
-import biomeProductVideo from "../assets/biome-product-video.mp4";
 import biomeVideoPoster from "../assets/biome-video-poster.jpg";
 
 /* The buy box offers 30-, 60-, and 90-day quantities. A 3-bottle bundle
@@ -59,7 +58,7 @@ const PDP_PLANS = [
 ];
 
 /* Keep five gallery stops; the final slot is the product demonstration video. */
-const PRODUCT_CAROUSEL_VIDEO = biomeProductVideo;
+const PRODUCT_CAROUSEL_VIDEO = "/assets/product-carousal-video.mp4";
 const GALLERY = [IMG.hero, IMG.skuPostbiotics, IMG.skuClinical, IMG.skuResults, PRODUCT_CAROUSEL_VIDEO];
 
 const DR_PRAKRITI_VIDEO = encodeURI("/assets/Influencers Video/Dr. Prakriti yadav.mp4");
@@ -241,11 +240,59 @@ export default function ProductBiomeBalance() {
   const [planKey, setPlanKey] = useState(PDP_PLANS[0].key);
   const sel = PDP_PLANS.find((p) => p.key === planKey);
 
-  useEffect(() => { track("ViewContent", { ...PIXEL_PRODUCT }); }, []);
+  useEffect(() => { track("ViewContent", { ...PIXEL_PRODUCT, value: sel?.price || 959 }); }, []);
+
+  const productImgUrl = IMG.hero?.startsWith("http")
+    ? IMG.hero
+    : `https://thirdbiome.com${IMG.hero?.startsWith("/") ? "" : "/"}${IMG.hero || "og-image.jpg"}`;
 
   return (
     <>
-      <Seo title="Biome Balance" description="Biome Balance: a proprietary postbiotic (Thirdbiome GTB, 500mg/day) that reaches your colon intact and works from the first dose. One ingredient, clinically studied." />
+      <Seo
+        title="Biome Balance Postbiotic Supplement (500 mg GTB™) – Third Biome"
+        description="Biome Balance delivers 500 mg of micro-encapsulated Thirdbiome GTB™ (glyceryl tributyrate) directly to the colon. One disclosed ingredient, clinically studied, ₹959–₹1,199."
+        image={productImgUrl}
+        type="product"
+        schema={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Product",
+              "@id": "https://thirdbiome.com/products/biome-balance#product",
+              "name": "Biome Balance",
+              "description": "Foundational postbiotic gut support. One disclosed ingredient: 500 mg micro-encapsulated Thirdbiome GTB™ (glyceryl tributyrate), 30 vegetarian capsules.",
+              "image": [productImgUrl, "https://thirdbiome.com/og-image.jpg"],
+              "sku": "BIOME-BALANCE-30",
+              "brand": { "@type": "Brand", "name": "Third Biome" },
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "name": "Subscribe & save (Monthly)",
+                  "price": "959",
+                  "priceCurrency": "INR",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://thirdbiome.com/products/biome-balance",
+                },
+                {
+                  "@type": "Offer",
+                  "name": "One-time purchase (30-day bottle)",
+                  "price": "1199",
+                  "priceCurrency": "INR",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://thirdbiome.com/products/biome-balance",
+                },
+              ],
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thirdbiome.com/" },
+                { "@type": "ListItem", "position": 2, "name": "Biome Balance", "item": "https://thirdbiome.com/products/biome-balance" },
+              ],
+            },
+          ],
+        }}
+      />
       {/* PDP */}
       <section className="sheet sheet--pad" data-screen-label="Product">
         <div className="wrap">

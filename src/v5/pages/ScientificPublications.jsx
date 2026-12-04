@@ -113,7 +113,7 @@ export default function ScientificPublications() {
   return (
     <>
       <Seo
-        title="Scientific Publications &amp; Research Library"
+        title="Scientific Publications & Research Library – Third Biome"
         description="Explore Third Biome's peer-reviewed literature reviews, published research on butyrate, short-chain fatty acids, microbiome recovery, and postbiotic delivery."
         canonical="https://thirdbiome.com/scientific-publications"
         schema={{

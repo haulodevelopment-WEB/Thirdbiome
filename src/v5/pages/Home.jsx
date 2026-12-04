@@ -269,7 +269,33 @@ export default function Home() {
 
   return (
     <>
-      <Seo description="Thirdbiome GTB proprietary postbiotic, reaches your colon intact, works from the first dose. One ingredient, clinically studied. Made in India." />
+      <Seo
+        title="Third Biome – Science-Backed Gut Health & Postbiotics"
+        description="Discover Third Biome's science-backed approach to gut health and postbiotics. Explore Biome Balance, clinical evidence and research for digestive wellness."
+        canonical="https://thirdbiome.com/"
+        schema={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://thirdbiome.com/#organization",
+              "name": "Third Biome",
+              "legalName": "Aeobiome Healthcare",
+              "url": "https://thirdbiome.com/",
+              "logo": "https://thirdbiome.com/biome_favicon.svg",
+              "description": "India's first proprietary precision postbiotic brand, formulated by doctors and backed by a CTRI-registered clinical trial.",
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://thirdbiome.com/#website",
+              "name": "Third Biome",
+              "url": "https://thirdbiome.com/",
+              "publisher": { "@id": "https://thirdbiome.com/#organization" },
+              "inLanguage": "en-IN",
+            },
+          ],
+        }}
+      />
       {/* HERO (left copy / right product photo) */}
       <section className="sheet hero" id="hero" data-screen-label="Hero">
         <div className="hero__copy">

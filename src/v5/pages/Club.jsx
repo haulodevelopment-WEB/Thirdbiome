@@ -88,7 +88,17 @@ export default function Club() {
 
   return (
     <>
-      <Seo title="T3B Club" description="Not a subscription box, a doctor-guided, 90-day gut protocol. Biome Balance delivered monthly, weekly check-ins, and a medical team you can reach." />
+      <Seo
+        title="T3B Club – 90-Day Doctor-Guided Postbiotic Protocol | Third Biome"
+        description="Not a subscription box, a doctor-guided, 90-day gut protocol. Biome Balance delivered monthly, weekly check-ins, and a medical team you can reach."
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "The T3B Club 90-Day Gut Protocol",
+          url: "https://thirdbiome.com/t3b-club",
+          isPartOf: { "@id": "https://thirdbiome.com/#website" },
+        }}
+      />
       <section className="sheet v5-page" data-screen-label="Club hero">
         <div className="wrap">
           <span className="eyebrow">Membership · The protocol</span>

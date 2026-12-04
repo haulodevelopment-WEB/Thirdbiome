@@ -20,6 +20,9 @@ import reviewArjunImg from "../assets/review-arjun.png";
 import reviewMeeraImg from "../assets/review-meera.jpg";
 import reviewNimishImg from "../assets/review-nimish.png";
 import reviewVenkatesan2Img from "../assets/review-venkatesan-2.jpg";
+import reviewDivyaImg from "../assets/review-divya.jpg";
+import reviewYashImg from "../assets/review-yash.jpg";
+import reviewSnehaImg from "../assets/review-sneha.jpg";
 
 const SHOPIFY_PHOTO_OVERRIDES = {
   "shopify-1402772676": reviewVenkatesanImg,
@@ -29,6 +32,7 @@ const SHOPIFY_PHOTO_OVERRIDES = {
   "shopify-1421935108": reviewSatyadeepaImg,
   "shopify-1436182995": reviewAjithrtImg,
   "shopify-1440597969": reviewNimishImg,
+  "shopify-1413234643": reviewDivyaImg,
 };
 
 const USER_REVIEWS_STORAGE_KEY = "t3b_user_reviews_v1";
@@ -122,7 +126,8 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Ahmedabad",
     rating: 5,
     topics: ["Bloating", "Skin"],
-    photo: null,
+    photo: reviewSnehaImg,
+    photoCaption: "Product snapshot by Sneha T.",
     createdAt: "2026-08-15",
     isUserSubmitted: false,
   },
@@ -304,7 +309,8 @@ const DEFAULT_REVIEWS = [
     vf: "Verified Member · Surat",
     rating: 5,
     topics: ["Digestion"],
-    photo: null,
+    photo: reviewYashImg,
+    photoCaption: "Product snapshot by Yash W.",
     createdAt: "2026-05-18",
     isUserSubmitted: false,
   },

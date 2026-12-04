@@ -7,8 +7,26 @@ export default function Science() {
   return (
     <>
       <Seo
-        title="GTB™ Science & Clinical Evidence | Third Biome"
+        title="Postbiotic Science & Thirdbiome GTB™ Mechanism – Third Biome"
         description="Explore how Biome Balance delivers 500 mg of micro-encapsulated GTB™ directly to the colon, bypassing upper stomach acid to elevate stool butyrate by 74%."
+        schema={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              name: "Postbiotic Science & Thirdbiome GTB™ Mechanism",
+              url: "https://thirdbiome.com/science",
+              isPartOf: { "@id": "https://thirdbiome.com/#website" },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://thirdbiome.com/" },
+                { "@type": "ListItem", position: 2, name: "Science", item: "https://thirdbiome.com/science" },
+              ],
+            },
+          ],
+        }}
       />
 
       {/* HERO SECTION */}
@@ -354,10 +372,25 @@ export default function Science() {
             </div>
 
             <div className="acc pdp__acc">
-              <AccItem q="How does GTB™ differ from standard probiotic supplements?" defaultOpen>
+              <AccItem q="What are postbiotics?" defaultOpen>
+                <p>
+                  Postbiotics are bioactive metabolic compounds—such as short-chain fatty acids like butyrate—that beneficial gut bacteria normally produce when fermenting dietary fibre. Instead of introducing live microbes (probiotics) that may not survive stomach acid, a postbiotic delivers the finished compound directly to colonocytes. Explore our <Link to="/products/biome-balance" style={{ textDecoration: "underline" }}>Biome Balance postbiotic formulation</Link> or read more in the <Link to="/journal" style={{ textDecoration: "underline" }}>Third Biome Journal</Link>.
+                </p>
+              </AccItem>
+              <AccItem q="What is butyrate and what is its role in gut health?">
+                <p>
+                  Butyrate is a primary short-chain fatty acid (SCFA) that serves as the main energy source for colon lining cells (colonocytes). It supports tight-junction integrity, helps regulate inflammatory signalling (such as TNF-alpha), and communicates along the gut-brain axis. See our <Link to="/scientific-publications" style={{ textDecoration: "underline" }}>scientific publications library</Link> for peer-reviewed reviews on butyrate metabolism.
+                </p>
+              </AccItem>
+              <AccItem q="How does GTB™ differ from standard probiotic supplements?">
                 <p>
                   Probiotics deliver live bacterial strains that must survive acidic stomach digestion, travel to the colon, and compete to colonize.
                   GTB™ delivers pure, stabilized Tributyrate — the actual postbiotic short-chain fatty acid that healthy gut bacteria produce — giving your gut lining direct fuel without relying on uncertain bacterial survival.
+                </p>
+              </AccItem>
+              <AccItem q="What does clinical research say about Thirdbiome GTB™ and its limits?">
+                <p>
+                  In our registered 45-day, randomised, double-blind clinical trial (CTRI/2025/09/094597, N=30 across 3 active arms), the GTB™ arm raised stool butyrate by 74%. As disclosed in our <Link to="/evidence" style={{ textDecoration: "underline" }}>clinical evidence record</Link>, the trial did not include a placebo arm; statements describe ingredient mechanisms and are not intended to diagnose, treat, cure, or prevent any disease.
                 </p>
               </AccItem>
               <AccItem q="When is the best time of day to take Biome Balance?">

@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" type="image/svg+xml" href="/biome_favicon.svg" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="canonical" href="https://thirdbiome.com/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="robots"
@@ -17,32 +20,56 @@
       rel="stylesheet"
     />
     <!-- Social Media Meta Tags -->
-    <meta property="og:title" content="Third Biome, India's First Proprietary Postbiotic" />
+    <meta property="og:site_name" content="Third Biome" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Third Biome – Science-Backed Gut Health & Postbiotics" />
     <meta
       property="og:description"
-      content="Thirdbiome GTB™ is a proprietary postbiotic engineered to reach your colon intact and work from the first dose. One disclosed ingredient, clinically studied. Made in India."
+      content="Discover Third Biome's science-backed approach to gut health and postbiotics. Explore Biome Balance, clinical evidence and research for digestive wellness."
     />
-    <meta property="og:image" content="/biome_favicon.svg" />
+    <meta property="og:image" content="https://thirdbiome.com/og-image.jpg" />
     <meta property="og:url" content="https://thirdbiome.com/" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Third Biome – Science-Backed Gut Health & Postbiotics" />
+    <meta
+      name="twitter:description"
+      content="Discover Third Biome's science-backed approach to gut health and postbiotics. Explore Biome Balance, clinical evidence and research for digestive wellness."
+    />
+    <meta name="twitter:image" content="https://thirdbiome.com/og-image.jpg" />
     <meta
       name="description"
-      content="Thirdbiome GTB™ is a proprietary postbiotic engineered to reach your colon intact and work from the first dose. One disclosed ingredient, clinically studied. Made in India."
+      content="Discover Third Biome's science-backed approach to gut health and postbiotics. Explore Biome Balance, clinical evidence and research for digestive wellness."
     />
 
-    <title>Third Biome, India's First Proprietary Postbiotic</title>
-    <script type="application/ld+json">
+    <title>Third Biome – Science-Backed Gut Health & Postbiotics</title>
+    <script id="base-org-schema" type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "Organization", "name": "Third Biome", "url": "https://thirdbiome.com", "logo": "https://thirdbiome.com/logo.png", "description": "India's first proprietary precision postbiotic brand.", "foundingLocation": "India" },
-        { "@type": "Product", "name": "Biome Balance", "description": "Foundational postbiotic gut support. One ingredient: Thirdbiome GTB™, 500 mg/day.", "brand": { "@type": "Brand", "name": "Third Biome" }, "offers": { "@type": "Offer", "price": "1499", "priceCurrency": "INR", "availability": "https://schema.org/InStock" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "212" } },
-        { "@type": "FAQPage", "mainEntity": [
-          { "@type": "Question", "name": "Is this a probiotic?", "acceptedAnswer": { "@type": "Answer", "text": "No. It's a postbiotic, the finished compound (butyrate, via Thirdbiome GTB™) your gut would normally make for itself. There are no live cultures to keep alive or hope will colonise." } },
-          { "@type": "Question", "name": "When will I notice something?", "acceptedAnswer": { "@type": "Answer", "text": "Most people feel gas and bloating ease within the first week or two. Gut-brain and systemic benefits build over the season, think months, not days." } },
-          { "@type": "Question", "name": "Is it really patented?", "acceptedAnswer": { "@type": "Answer", "text": "The technology is proprietary, with a patent application filed (PCT). We say proprietary, never patented, until it's granted." } },
-          { "@type": "Question", "name": "What exactly was in your trial?", "acceptedAnswer": { "@type": "Answer", "text": "A registered, randomised, double-blind RCT (CTRI/2025/09/094597): N=30 across 3 active arms over 45 days, with no placebo arm, which we disclose. The GTB arm raised stool butyrate by 74%." } }
-        ] }
+        {
+          "@type": "Organization",
+          "@id": "https://thirdbiome.com/#organization",
+          "name": "Third Biome",
+          "legalName": "Aeobiome Healthcare",
+          "url": "https://thirdbiome.com/",
+          "logo": "https://thirdbiome.com/biome_favicon.svg",
+          "description": "India's first proprietary precision postbiotic brand, formulated by doctors and backed by a CTRI-registered clinical trial.",
+          "foundingLocation": "Chennai, India",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "care@thirdbiome.com",
+            "contactType": "customer support"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://thirdbiome.com/#website",
+          "name": "Third Biome",
+          "url": "https://thirdbiome.com/",
+          "publisher": { "@id": "https://thirdbiome.com/#organization" },
+          "inLanguage": "en-IN"
+        }
       ]
     }
     </script>

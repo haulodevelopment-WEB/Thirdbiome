@@ -73,7 +73,17 @@ const PERKS = [
 export default function Careers() {
   return (
     <>
-      <Seo title="Careers" description="Build the category India didn't have. Science-first, honest by default, allergic to hype, roles across India at Third Biome." />
+      <Seo
+        title="Careers at Third Biome – Gut Science & Health Roles in India"
+        description="Build the category India didn't have. Science-first, honest by default, allergic to hype — explore roles across India at Third Biome."
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Careers at Third Biome",
+          url: "https://thirdbiome.com/careers",
+          isPartOf: { "@id": "https://thirdbiome.com/#website" },
+        }}
+      />
       <section className="sheet v5-page" data-screen-label="Careers hero">
         <div className="wrap">
           <span className="eyebrow">We're hiring</span>

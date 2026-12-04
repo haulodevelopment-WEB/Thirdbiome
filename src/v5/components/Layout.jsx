@@ -9,19 +9,28 @@ import Popup from "./Popup";
 import TibbyFloatingBot from "./TibbyFloatingBot";
 import { useCart } from "../cart/CartProvider";
 import { useReveal } from "./ui";
+import { initGA4, trackPageView } from "../lib/analytics";
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
   const { toast } = useCart();
   useReveal(pathname);
 
-  /* scroll to top on route change; honour in-page hashes */
   useEffect(() => {
+    initGA4();
+  }, []);
+
+  /* scroll to top on route change; honour in-page hashes; track page_view after Seo updates title */
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      trackPageView(pathname, document.title);
+    }, 0);
     if (hash) {
       const el = document.querySelector(hash);
-      if (el) { el.scrollIntoView({ behavior: "smooth" }); return; }
+      if (el) { el.scrollIntoView({ behavior: "smooth" }); return () => clearTimeout(timer); }
     }
     window.scrollTo(0, 0);
+    return () => clearTimeout(timer);
   }, [pathname, hash]);
 
   return (

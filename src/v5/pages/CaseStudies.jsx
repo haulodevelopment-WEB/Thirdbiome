@@ -825,18 +825,31 @@ export function CaseStudyBrowser({ syncHash = false }) {
   );
 }
 
-export default function CaseStudies() {
+export default function CaseStudies({ embedded = false }) {
   return (
     <>
-      <Seo
-        title="Case Studies"
-        description="Seven documented Biome Balance cases across bloating, brain fog, energy, skin, and constipation, tracked week by week with no dietary changes."
-      />
+      {!embedded && (
+        <Seo
+          title="Patient Case Studies & Gut Health Outcomes – Third Biome"
+          description="Documented Biome Balance cases across bloating, brain fog, energy, skin, and constipation, tracked week by week with no dietary changes."
+          schema={{
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: "Biome Balance Patient Case Studies",
+            url: "https://thirdbiome.com/case-studies",
+            isPartOf: { "@id": "https://thirdbiome.com/#website" },
+          }}
+        />
+      )}
       {/* Hero */}
       <section className="sheet sheet--pad v5-page" id="case-studies" style={{ scrollMarginTop: "90px" }}>
         <div className="wrap">
           <span className="eyebrow">Real people · Real results</span>
-          <h1>How we helped <em>patients.</em></h1>
+          {embedded ? (
+            <h2>How we helped <em>patients.</em></h2>
+          ) : (
+            <h1>How we helped <em>patients.</em></h1>
+          )}
           <p>Cases across bloating, brain fog, energy, skin, and constipation, tracked week by week, no dietary changes required.</p>
         </div>
       </section>

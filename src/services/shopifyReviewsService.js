@@ -1,4 +1,8 @@
-const DUMMY_TOKEN = "dummy_shopify_api_key_replace_me";
+function safeImageUrl(url) {
+  if (!url || typeof url !== "string") return null;
+  const trimmed = url.trim();
+  return /^https?:\/\//i.test(trimmed) ? trimmed : null;
+}
 
 /**
  * Normalizes a raw Judge.me / Shopify review object into the shape expected by ProductReviews.
@@ -8,7 +12,9 @@ function normalizeShopifyReview(item, idx) {
   const initial = name.trim().charAt(0).toUpperCase() || "V";
   const location = item.reviewer?.location || item.location || "";
   const createdAt = item.created_at || item.createdAt || new Date().toISOString().slice(0, 10);
-  const pictureUrl = item.pictures?.[0]?.urls?.compact || item.pictures?.[0]?.urls?.original || item.photo || item.image_url || null;
+  const pictureUrl = safeImageUrl(
+    item.pictures?.[0]?.urls?.compact || item.pictures?.[0]?.urls?.original || item.photo || item.image_url
+  );
 
   return {
     id: `shopify-${item.id || idx}`,
@@ -16,7 +22,7 @@ function normalizeShopifyReview(item, idx) {
     av: initial,
     nm: name,
     vf: location ? `Verified Buyer · ${location}` : "Verified Shopify Buyer",
-    rating: Number(item.rating) || 5,
+    rating: Math.min(5, Math.max(1, Number(item.rating) || 5)),
     topics: Array.isArray(item.topics) && item.topics.length ? item.topics : ["Digestion"],
     photo: pictureUrl,
     photoCaption: `Product snapshot by ${name}`,
@@ -28,9 +34,9 @@ function normalizeShopifyReview(item, idx) {
 
 
 /**
- * Fetches live product reviews from Judge.me (Shopify) API.
+ * Fetches live product reviews from Judge.me (Shopify) API without exposing any API tokens in the client bundle.
  * 1. Reads prebuild static `/shopify-reviews.json` (same-origin, zero CORS/tokens, works on GitHub Pages).
- * 2. Falls back to `/api/judgeme/reviews` (Vercel serverless proxy or Vite dev proxy).
+ * 2. Falls back to `/api/judgeme/reviews` (Vercel serverless proxy where tokens stay server-side).
  */
 export async function fetchShopifyReviews() {
   try {
@@ -45,40 +51,18 @@ export async function fetchShopifyReviews() {
       }
     }
 
-    let res = await fetch("/api/judgeme/reviews").catch(() => null);
-    let isJson = res && res.ok && res.headers.get("content-type")?.includes("application/json");
+    const res = await fetch("/api/judgeme/reviews").catch(() => null);
+    const isJson = res && res.ok && res.headers.get("content-type")?.includes("application/json");
 
     if (!isJson) {
-      const domain = import.meta.env.VITE_SHOPIFY_STORE_DOMAIN;
-      const token = import.meta.env.VITE_JUDGEME_API_TOKEN || import.meta.env.VITE_SHOPIFY_STOREFRONT_TOKEN;
-      const productId = import.meta.env.VITE_SHOPIFY_PRODUCT_ID;
-
-      if (!domain || !token || token === DUMMY_TOKEN || !productId) {
-        console.warn("[ShopifyReviews] Skipping fetch: /shopify-reviews.json and /api/judgeme/reviews unavailable.");
-        return null;
-      }
-
-      const params = new URLSearchParams({
-        api_token: token,
-        shop_domain: domain,
-        external_id: productId,
-        per_page: "100",
-      });
-
-      res = await fetch(`/api/judgeme/reviews?${params.toString()}`).catch(() => null);
-      isJson = res && res.ok && res.headers.get("content-type")?.includes("application/json");
-      if (!isJson) res = null;
-    }
-
-    if (!res) {
-      console.warn("[ShopifyReviews] Judge.me endpoints failed or returned non-JSON.");
+      console.warn("[ShopifyReviews] /shopify-reviews.json and /api/judgeme/reviews unavailable.");
       return null;
     }
 
     const json = await res.json();
     const list = json?.reviews;
     if (!Array.isArray(list) || list.length === 0) {
-      console.warn("[ShopifyReviews] Judge.me returned 0 reviews for product:", productId);
+      console.warn("[ShopifyReviews] Judge.me returned 0 reviews.");
       return null;
     }
 

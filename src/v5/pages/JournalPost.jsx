@@ -71,9 +71,60 @@ export default function JournalPost() {
     );
   }
 
+  const articleUrl = `https://thirdbiome.com/journal/${slug}`;
+  const articleSchema = post
+    ? {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": post.title,
+            "description": post.excerpt || "",
+            ...(post.image ? { "image": [post.image] } : {}),
+            ...(post.date ? { "datePublished": post.date } : {}),
+            "author": {
+              "@type": "Person",
+              "name": post.author || "Third Biome Editorial",
+            },
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://thirdbiome.com/#organization",
+              "name": "Third Biome",
+              "url": "https://thirdbiome.com/",
+            },
+            "mainEntityOfPage": articleUrl,
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thirdbiome.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Journal", "item": "https://thirdbiome.com/journal" },
+              { "@type": "ListItem", "position": 3, "name": post.title, "item": articleUrl },
+            ],
+          },
+        ],
+      }
+    : undefined;
+
   return (
     <>
-      <Seo title={post ? post.title : "Journal"} description={post?.excerpt || ""} />
+      <Seo
+        title={post ? `${post.title} – Third Biome Journal` : "Third Biome Journal"}
+        description={post?.excerpt || "Read gut health and postbiotic research on the Third Biome Journal."}
+        canonical={articleUrl}
+        type={post ? "article" : "website"}
+        image={post?.image}
+        article={
+          post
+            ? {
+                publishedTime: post.date,
+                author: post.author,
+                section: post.category,
+              }
+            : undefined
+        }
+        schema={articleSchema}
+      />
 
       <section className="sheet sheet--pad v5-page">
         <div className="wrap v5-article__head">
@@ -108,7 +159,13 @@ export default function JournalPost() {
             )}
             <article
               className="v5-article"
-              dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content || "") }}
+              dangerouslySetInnerHTML={{
+                __html: DOMPurify.sanitize(post.content || "", {
+                  FORBID_TAGS: ["style", "iframe", "object", "embed", "form", "input", "textarea", "button", "select"],
+                  FORBID_ATTR: ["onerror", "onload", "onclick", "onmouseover", "onfocus", "onblur"],
+                  ALLOW_DATA_ATTR: false,
+                }),
+              }}
             />
             <div className="v5-article__foot">
               <Link className="btn btn--dark" to="/products/biome-balance">Shop Biome Balance →</Link>

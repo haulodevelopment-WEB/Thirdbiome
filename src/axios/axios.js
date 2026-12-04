@@ -15,6 +15,7 @@ const getToken = async () => {
 
 const instance = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "https://admin.thirdbiome.com/api/v1",
+  timeout: 20000,
   headers: {
     Accept: "application/json",
     "Content-Type": "application/json",
@@ -38,7 +39,11 @@ instance.interceptors.response.use(
 
 const getApiClient = async () => {
   const token = await getToken();
-  instance.defaults.headers.common["x-auth-token"] = token;
+  if (token) {
+    instance.defaults.headers.common["x-auth-token"] = token;
+  } else {
+    delete instance.defaults.headers.common["x-auth-token"];
+  }
   return instance;
 };
 

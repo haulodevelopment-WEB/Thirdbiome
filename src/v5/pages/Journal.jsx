@@ -4,6 +4,7 @@ import Seo from "../components/Seo";
 import contactService from "../../services/contactService";
 import { getBlogs } from "../../services/blogService";
 import { IMG } from "../data/content";
+import { trackLead } from "../lib/analytics";
 
 /* Posts come from the backend (admin.thirdbiome.com blog CMS); this
    hard-coded set is only the fallback if the API is unreachable. */
@@ -100,6 +101,7 @@ export default function Journal() {
       }
     }
     setSubSent(true);
+    trackLead("Journal Newsletter");
   };
 
   const live = Array.isArray(posts) && posts.length > 0;
@@ -108,7 +110,35 @@ export default function Journal() {
 
   return (
     <>
-      <Seo title="Journal" description="Plain-English gut science, honest takes on the supplement industry, and real stories from the T3B community." />
+      <Seo
+        title="Gut Health & Postbiotic Science Journal – Third Biome"
+        description="Plain-English gut science, butyrate research, postbiotic vs probiotic comparisons, and real stories from the Third Biome community."
+        schema={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "CollectionPage",
+              "name": "The Third Biome Journal",
+              "description": "Plain-English gut science, butyrate research, and postbiotic insights.",
+              "url": "https://thirdbiome.com/journal",
+              "isPartOf": { "@id": "https://thirdbiome.com/#website" },
+            },
+            ...(live
+              ? [
+                  {
+                    "@type": "ItemList",
+                    "itemListElement": posts.map((p, idx) => ({
+                      "@type": "ListItem",
+                      "position": idx + 1,
+                      "url": `https://thirdbiome.com/journal/${p.slug}`,
+                      "name": p.title,
+                    })),
+                  },
+                ]
+              : []),
+          ],
+        }}
+      />
       <section className="sheet sheet--pad v5-page">
         <div className="wrap">
           <span className="eyebrow">Gut science, plainly</span>

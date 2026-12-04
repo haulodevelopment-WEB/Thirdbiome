@@ -4,6 +4,7 @@
    by the checkout before the PayU redirect), else falls back to home. */
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import Seo from "../components/Seo";
 
 export default function OrderRedirect() {
   const navigate = useNavigate();
@@ -17,5 +18,5 @@ export default function OrderRedirect() {
     }
   }, [navigate]);
 
-  return null;
+  return <Seo title="Order Status" noindex />;
 }

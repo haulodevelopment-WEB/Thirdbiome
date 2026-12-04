@@ -6,8 +6,16 @@ export default function Evidence() {
   return (
     <>
       <Seo
-        title="The Evidence"
-        description="Every Biome Balance stat with its source and its limits: our CTRI-registered RCT (+74% stool butyrate) and real T3B Club member outcomes."
+        title="Clinical Evidence & Real-World Gut Outcomes – Third Biome"
+        description="Every Biome Balance stat with its source and its limits: our CTRI-registered RCT (+74% stool butyrate, CTRI/2025/09/094597) and real T3B Club member outcomes."
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Clinical Evidence & Real-World Gut Outcomes",
+          url: "https://thirdbiome.com/evidence",
+          isPartOf: { "@id": "https://thirdbiome.com/#website" },
+          about: "CTRI/2025/09/094597 clinical trial and T3B Club stewardship outcomes for Thirdbiome GTB™",
+        }}
       />
       <section className="sheet sheet--pad v5-page">
         <div className="wrap">
@@ -65,7 +73,7 @@ export default function Evidence() {
         </div>
       </section>
 
-      <CaseStudies />
+      <CaseStudies embedded />
 
       <section className="sheet sheet--pad v5-page-body">
         <div className="wrap">

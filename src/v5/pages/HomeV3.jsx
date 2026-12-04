@@ -9,6 +9,7 @@ import { Link } from "react-router-dom";
 import { IMG } from "../data/content";
 import { useCart } from "../cart/CartProvider";
 import contactService from "../../services/contactService";
+import Seo from "../components/Seo";
 import "../styles/v3home.css";
 
 /* ---------- data (copy verbatim from the v3 handoff) ---------- */
@@ -429,6 +430,7 @@ export default function HomeV3() {
 
   return (
     <div className="v3home">
+      <Seo canonical="https://thirdbiome.com/" noindex />
 
       {/* ===================== TICKER ===================== */}
       <div className="ticker">

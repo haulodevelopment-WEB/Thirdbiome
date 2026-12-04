@@ -77,7 +77,18 @@ const receiptB = {
 export default function About() {
   return (
     <>
-      <Seo title="About" description="India's first postbiotic brand, formulated by doctors, tested in a registered trial, made in a US FDA-registered facility. Built to be fact-checked." />
+      <Seo
+        title="About Third Biome – Doctor-Formulated Postbiotics in India"
+        description="India's first postbiotic brand, formulated by doctors, tested in a CTRI-registered trial, and made in a US FDA-registered facility. Built to be fact-checked."
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About Third Biome",
+          url: "https://thirdbiome.com/about",
+          mainEntity: { "@id": "https://thirdbiome.com/#organization" },
+          isPartOf: { "@id": "https://thirdbiome.com/#website" },
+        }}
+      />
       <section className="sheet sheet--pad v5-page">
         <div className="wrap">
           <span className="eyebrow">India's first postbiotic brand</span>

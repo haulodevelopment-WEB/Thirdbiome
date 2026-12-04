@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { Arr } from "../components/ui";
 import { useCart } from "../cart/CartProvider";
 import { IMG } from "../data/content";
+import Seo from "../components/Seo";
+import { trackLead } from "../lib/analytics";
 
 const BoxCheck = () => (
   <span className="v5-qopt__box">
@@ -91,7 +93,7 @@ export default function Quiz() {
     setPicks((p) => p.map((v, i) => (i === stepIdx ? optIdx : v)));
     setTimeout(() => {
       if (stepIdx < total - 1) { setCur(stepIdx + 1); toTop(); }
-      else { setDone(true); toTop(); }
+      else { setDone(true); trackLead("Gut Health Quiz"); toTop(); }
     }, 180);
   };
   const back = () => {
@@ -113,6 +115,17 @@ export default function Quiz() {
 
   return (
     <>
+      <Seo
+        title="30-Second Gut Health & Postbiotic Quiz – Third Biome"
+        description="Answer four quick questions about bloating, digestion, energy, and brain fog to get a personalised Biome Balance starting point."
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "30-Second Gut Health & Postbiotic Quiz",
+          url: "https://thirdbiome.com/quiz",
+          isPartOf: { "@id": "https://thirdbiome.com/#website" },
+        }}
+      />
       <section className="sheet v5-page" data-screen-label="Quiz hero">
         <div className="wrap">
           <span className="eyebrow">The 30-second finder</span>

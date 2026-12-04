@@ -1,15 +1,33 @@
 /* Dependency-free per-route SEO & Schema.org manager.
    Sets document.title, meta descriptions, canonical URLs, Open Graph,
-   Robots directives, and dynamic Schema.org JSON-LD graphs on mount.
-   React 19 safe, restores defaults on unmount without leaking tags. */
+   Twitter cards, language, Robots directives, and dynamic Schema.org JSON-LD.
+   React 19 safe, cleans up route-specific tags on unmount. */
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const SITE = "Third Biome";
-const ORIGIN = "https://thirdbiome.com";
+export const SITE_ORIGIN = "https://thirdbiome.com";
+const DEFAULT_TITLE = "Third Biome – Science-Backed Gut Health & Postbiotics";
+const DEFAULT_DESCRIPTION =
+  "Discover Third Biome's science-backed approach to gut health and postbiotics. Explore Biome Balance, clinical evidence and research for digestive wellness.";
 const DEFAULT_ROBOTS =
   "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-const DEFAULT_IMAGE = `${ORIGIN}/biome_favicon.svg`;
+const DEFAULT_IMAGE = `${SITE_ORIGIN}/og-image.jpg`;
+
+function normalizePath(pathname) {
+  if (!pathname || pathname === "/" || pathname === "/home-v5" || pathname === "/home-v3") {
+    return "/";
+  }
+  return pathname.length > 1 && pathname.endsWith("/")
+    ? pathname.slice(0, -1)
+    : pathname;
+}
+
+function resolveImageUrl(image) {
+  if (!image || typeof image !== "string") return DEFAULT_IMAGE;
+  if (/^https?:\/\//i.test(image)) return image;
+  return `${SITE_ORIGIN}${image.startsWith("/") ? "" : "/"}${image}`;
+}
 
 function setMeta(selector, attr, value) {
   let el = document.head.querySelector(selector);
@@ -21,6 +39,11 @@ function setMeta(selector, attr, value) {
   }
   el.setAttribute(attr, value);
   return el;
+}
+
+function removeMeta(selector) {
+  const el = document.head.querySelector(selector);
+  if (el) el.remove();
 }
 
 function setCanonical(href) {
@@ -57,32 +80,44 @@ export default function Seo({
   article,
   schema,
   noindex = false,
+  lang = "en",
 }) {
   const { pathname } = useLocation();
-  const fullTitle = title ? `${title} · ${SITE}` : `${SITE} · India's First Proprietary Postbiotic`;
-  const url = canonical || ORIGIN + (pathname === "/" ? "" : pathname);
-  const shareImage = image || DEFAULT_IMAGE;
+  const cleanPath = normalizePath(pathname);
+  const fullTitle = !title
+    ? DEFAULT_TITLE
+    : /third\s*biome/i.test(title)
+      ? title
+      : `${title} – ${SITE}`;
+  const metaDescription = description || DEFAULT_DESCRIPTION;
+  const url = canonical || `${SITE_ORIGIN}${cleanPath}`;
+  const shareImage = resolveImageUrl(image);
 
   useEffect(() => {
+    if (document.documentElement.getAttribute("lang") !== lang) {
+      document.documentElement.setAttribute("lang", lang);
+    }
+
     // 1. Page Title
     document.title = fullTitle;
 
-    // 2. Canonical URL
+    // 2. Canonical URL (self-referencing, query-stripped, trailing-slash normalized)
     setCanonical(url);
 
     // 3. Meta Description & Social Previews
-    if (description) {
-      setMeta('meta[name="description"]', "content", description);
-      setMeta('meta[property="og:description"]', "content", description);
-      setMeta('meta[name="twitter:description"]', "content", description);
-    }
+    setMeta('meta[name="description"]', "content", metaDescription);
+    setMeta('meta[property="og:site_name"]', "content", SITE);
+    setMeta('meta[property="og:locale"]', "content", "en_IN");
     setMeta('meta[property="og:title"]', "content", fullTitle);
-    setMeta('meta[name="twitter:title"]', "content", fullTitle);
+    setMeta('meta[property="og:description"]', "content", metaDescription);
     setMeta('meta[property="og:url"]', "content", url);
     setMeta('meta[property="og:type"]', "content", type);
     setMeta('meta[property="og:image"]', "content", shareImage);
-    setMeta('meta[name="twitter:image"]', "content", shareImage);
+
     setMeta('meta[name="twitter:card"]', "content", "summary_large_image");
+    setMeta('meta[name="twitter:title"]', "content", fullTitle);
+    setMeta('meta[name="twitter:description"]', "content", metaDescription);
+    setMeta('meta[name="twitter:image"]', "content", shareImage);
 
     // 4. Article-specific Open Graph tags
     if (type === "article" && article) {
@@ -95,6 +130,10 @@ export default function Seo({
       if (article.section) {
         setMeta('meta[property="article:section"]', "content", article.section);
       }
+    } else {
+      removeMeta('meta[property="article:published_time"]');
+      removeMeta('meta[property="article:author"]');
+      removeMeta('meta[property="article:section"]');
     }
 
     // 5. Robots Directive (index/follow vs noindex/nofollow)
@@ -107,20 +146,18 @@ export default function Seo({
     }
 
     // 6. Dynamic JSON-LD Structured Data
-    if (schema) {
-      setJsonLd("dynamic-route-schema", schema);
-    } else {
-      setJsonLd("dynamic-route-schema", null);
-    }
+    setJsonLd("dynamic-route-schema", schema || null);
 
     // Cleanup on unmount or route change
     return () => {
       setJsonLd("dynamic-route-schema", null);
+      removeMeta('meta[property="article:published_time"]');
+      removeMeta('meta[property="article:author"]');
+      removeMeta('meta[property="article:section"]');
       setMeta('meta[name="robots"]', "content", DEFAULT_ROBOTS);
       setMeta('meta[name="googlebot"]', "content", "index, follow");
-      setMeta('meta[property="og:type"]', "content", "website");
     };
-  }, [fullTitle, description, url, type, shareImage, article, schema, noindex]);
+  }, [fullTitle, metaDescription, url, type, shareImage, article, schema, noindex, lang]);
 
   return null;
 }
