@@ -66,6 +66,7 @@ export async function fetchShopifyReviews() {
       return null;
     }
 
+
     return list.map(normalizeShopifyReview).filter((r) => r.quote);
   } catch (err) {
     console.warn("[ShopifyReviews] Failed to fetch Judge.me reviews:", err);

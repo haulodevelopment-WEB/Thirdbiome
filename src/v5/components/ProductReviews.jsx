@@ -11,26 +11,29 @@ import reviewRahulImg from "../assets/review-rahul.jpg";
 import reviewKavitaImg from "../assets/review-kavita.jpg";
 import reviewVikramImg from "../assets/review-vikram.png";
 import reviewVenkatesanImg from "../assets/review-venkatesan.jpg";
-import reviewSaakshiImg from "../assets/review-saakshi.png";
+import reviewSaakshiImg from "../assets/review-saakshi.jpg";
+import reviewSaakshi2Img from "../assets/review-saakshi-2.jpg";
 import reviewAishwaryaImg from "../assets/review-aishwarya.jpg";
+import reviewAishwarya2Img from "../assets/review-aishwarya-2.jpg";
 import reviewSatyadeepaImg from "../assets/review-satyadeepa.png";
-import reviewAjithrtImg from "../assets/review-ajithrt.png";
+import reviewAjithrtImg from "../assets/review-ajithrt.jpg";
+import reviewAjithrt2Img from "../assets/review-ajithrt-2.jpg";
 import reviewRiyaImg from "../assets/review-riya.jpg";
 import reviewArjunImg from "../assets/review-arjun.png";
 import reviewMeeraImg from "../assets/review-meera.jpg";
 import reviewNimishImg from "../assets/review-nimish.png";
 import reviewVenkatesan2Img from "../assets/review-venkatesan-2.jpg";
-import reviewDivyaImg from "../assets/review-divya.jpg";
+import reviewDivyaImg from "../assets/review-divya.png";
 import reviewYashImg from "../assets/review-yash.jpg";
 import reviewSnehaImg from "../assets/review-sneha.jpg";
 
 const SHOPIFY_PHOTO_OVERRIDES = {
   "shopify-1402772676": reviewVenkatesanImg,
   "shopify-1402772969": reviewVenkatesan2Img,
-  "shopify-1414578671": reviewSaakshiImg,
-  "shopify-1435153648": reviewAishwaryaImg,
+  "shopify-1414578671": [reviewSaakshiImg, reviewSaakshi2Img],
+  "shopify-1435153648": [reviewAishwaryaImg, reviewAishwarya2Img],
   "shopify-1421935108": reviewSatyadeepaImg,
-  "shopify-1436182995": reviewAjithrtImg,
+  "shopify-1436182995": [reviewAjithrtImg, reviewAjithrt2Img],
   "shopify-1440597969": reviewNimishImg,
   "shopify-1413234643": reviewDivyaImg,
 };
@@ -407,11 +410,15 @@ export default function ProductReviews() {
     return () => { active = false; };
   }, []);
 
-  const normalizedShopifyReviews = (shopifyReviews || []).map((r) =>
-    !r.photo && SHOPIFY_PHOTO_OVERRIDES[r.id]
-      ? { ...r, photo: SHOPIFY_PHOTO_OVERRIDES[r.id] }
-      : r
-  );
+  const normalizedShopifyReviews = (shopifyReviews || []).map((r) => {
+    const override = SHOPIFY_PHOTO_OVERRIDES[r.id];
+    if (!r.photo && override) {
+      return Array.isArray(override)
+        ? { ...r, photo: override[0], photos: override }
+        : { ...r, photo: override };
+    }
+    return r;
+  });
   const allReviews = [...userReviews, ...normalizedShopifyReviews, ...DEFAULT_REVIEWS];
 
   // Filter reviews
@@ -530,16 +537,16 @@ export default function ProductReviews() {
         prev.map((r) =>
           r.id === editingReviewId
             ? {
-                ...r,
-                nm: formName.trim(),
-                av,
-                vf,
-                rating: formRating,
-                quote: formQuote.trim(),
-                topics: formTopics.length > 0 ? formTopics : ["Digestion"],
-                photo: formPhoto,
-                updatedAt: new Date().toISOString(),
-              }
+              ...r,
+              nm: formName.trim(),
+              av,
+              vf,
+              rating: formRating,
+              quote: formQuote.trim(),
+              topics: formTopics.length > 0 ? formTopics : ["Digestion"],
+              photo: formPhoto,
+              updatedAt: new Date().toISOString(),
+            }
             : r
         )
       );
@@ -574,6 +581,11 @@ export default function ProductReviews() {
     showToast("✓ Review deleted.");
   };
 
+  const avgRating = (
+    allReviews.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) /
+    (allReviews.length || 1)
+  ).toFixed(1);
+
   return (
     <section className="sheet sheet--pad" id="reviews" data-screen-label="Reviews">
       <div className="wrap">
@@ -582,21 +594,16 @@ export default function ProductReviews() {
           <div>
             <span className="eyebrow">Real guts, real talk</span>
             <h2 style={{ marginTop: 14 }}>
-              {(allReviews.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) / (allReviews.length || 1)).toFixed(1)} from {allReviews.length} verified members
+              {avgRating} from {allReviews.length} verified members
             </h2>
           </div>
           <div className="rev-shead__action">
-            <button
-              type="button"
-              className="btn btn--leaf rev-write-btn"
-              onClick={handleOpenNew}
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 20h9" />
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-              </svg>
-              Write a Review
-            </button>
+            <div className="rev-judgeme-summary" aria-label={`Rated ${avgRating} out of 5 from ${allReviews.length} verified reviews, powered by Judge.me`}>
+              <div className="rev-judgeme-summary__score">{avgRating}/5</div>
+              <div className="rev-judgeme-summary__stars" aria-hidden="true">★★★★★</div>
+              <div className="rev-judgeme-summary__count">{normalizedShopifyReviews.length} verified reviews</div>
+              <div className="rev-judgeme-summary__powered">Powered by <span className="rev-judgeme-summary__brand">Judge.me</span></div>
+            </div>
           </div>
         </div>
 
@@ -615,6 +622,17 @@ export default function ProductReviews() {
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            className="btn btn--leaf rev-write-btn"
+            onClick={handleOpenNew}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+            Write a Review
+          </button>
         </div>
 
         {/* Reviews Grid (4 cards in a row per page) */}
@@ -692,28 +710,31 @@ export default function ProductReviews() {
                 )}
 
                 {/* Product Image Posted by User (as shown in reference image) */}
-                {r.photo && (
+                {(r.photos?.length ? r.photos : r.photo ? [r.photo] : []).length > 0 && (
                   <div className="rev__photo-wrap">
-                    <button
-                      type="button"
-                      className="rev__photo-thumb-btn"
-                      onClick={() => setActiveLightboxImg({ src: r.photo, caption: r.photoCaption || `Shared by ${r.nm}` })}
-                      aria-label={`View full photo posted by ${r.nm}`}
-                      title="Click to view full photo"
-                    >
-                      <img
-                        src={r.photo}
-                        alt={r.photoCaption || `Customer product photo by ${r.nm}`}
-                        className="rev__photo-thumb"
-                        loading="lazy"
-                      />
-                      <span className="rev__photo-zoom-icon" aria-hidden="true">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                          <circle cx="11" cy="11" r="7" />
-                          <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                        </svg>
-                      </span>
-                    </button>
+                    {(r.photos?.length ? r.photos : [r.photo]).map((photoSrc, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        className="rev__photo-thumb-btn"
+                        onClick={() => setActiveLightboxImg({ src: photoSrc, caption: r.photoCaption || `Shared by ${r.nm}` })}
+                        aria-label={`View full photo ${idx + 1} posted by ${r.nm}`}
+                        title="Click to view full photo"
+                      >
+                        <img
+                          src={photoSrc}
+                          alt={r.photoCaption || `Customer product photo by ${r.nm}`}
+                          className="rev__photo-thumb"
+                          loading="lazy"
+                        />
+                        <span className="rev__photo-zoom-icon" aria-hidden="true">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                            <circle cx="11" cy="11" r="7" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                          </svg>
+                        </span>
+                      </button>
+                    ))}
                   </div>
                 )}
 
