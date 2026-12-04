@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { Arr } from "../components/ui";
+import Seo from "../components/Seo";
 import { payuService } from "../../services/paymentService";
 import { getOrderByNumber } from "../../services/orderService";
 
@@ -48,6 +49,7 @@ export default function PaymentFailure() {
 
   return (
     <>
+      <Seo title="Payment Failed" description="Your payment could not be completed." noindex />
       <section className="sheet v5-page" data-screen-label="Payment failed">
         <div className="wrap">
           <span className="eyebrow">Payment</span>

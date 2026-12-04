@@ -8,7 +8,6 @@ Disallow: /t3b-manage-portal/
 Disallow: /cart
 Disallow: /account
 Disallow: /checkout
-Disallow: /payment/
 Disallow: /order-confirmation/
 Disallow: /home-v3
 Disallow: /home-v5
