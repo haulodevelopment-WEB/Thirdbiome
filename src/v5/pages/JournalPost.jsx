@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import DOMPurify from "dompurify";
 import Seo from "../components/Seo";
+import { AuthorInformation, KeyTakeaways, RelatedResearch } from "../components/aeo";
 import { getBlogBySlug } from "../../services/blogService";
 
 const monthDayYear = (iso) => {
@@ -171,6 +172,31 @@ export default function JournalPost() {
               <Link className="btn btn--dark" to="/products/biome-balance">Shop Biome Balance →</Link>
               <Link className="btn btn--ghost" to="/journal">More articles</Link>
             </div>
+
+            <AuthorInformation
+              name={post.author || "Third Biome Editorial"}
+              affiliation="Third Biome (Aeobiome Healthcare)"
+              publishedDate={post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" }) : undefined}
+            />
+
+            <KeyTakeaways
+              title="Article takeaways"
+              items={[
+                "Postbiotics deliver finished microbial metabolites such as butyrate directly to the colon without relying on live bacterial survival.",
+                "Microencapsulated glycerol tributyrate (GTB™) is formulated to bypass upper-GI breakdown.",
+                "Explore our peer-reviewed publications and CTRI-registered trial disclosures for full study scope and limitations.",
+              ]}
+            />
+
+            <RelatedResearch
+              title="Continue reading & supporting research"
+              links={[
+                { to: "/science", label: "Postbiotic Science", description: "What postbiotics are and how GTB™ works." },
+                { to: "/evidence", label: "Clinical Evidence", description: "Trial methodology, outcomes, and limitations." },
+                { to: "/scientific-publications", label: "Scientific Publications", description: "Peer-reviewed papers and DOIs." },
+                { to: "/products/biome-balance", label: "Biome Balance", description: "500 mg GTB™ daily postbiotic." },
+              ]}
+            />
           </div>
         </section>
       )}

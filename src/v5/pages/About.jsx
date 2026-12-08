@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
+import { AnswerBlock, RelatedResearch } from "../components/aeo";
 
 const RECEIPTS = [
   { k: "Facility", v: "US FDA-registered, WHO-GMP, ISO, HACCP, Halal" },
@@ -151,6 +152,25 @@ export default function About() {
         </div>
 
       </div></section>
+
+      <section className="sheet sheet--pad" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <AnswerBlock
+            eyebrow="Verified organization"
+            question="Who is behind Third Biome?"
+            directAnswer="Third Biome is operated by Aeobiome Healthcare in Chennai, India, founded to develop doctor-formulated, evidence-led postbiotic supplements."
+            details="Our scientific publications and clinical framework involve medical and research contributors including Dr. Naresh Kumar, Dr. V. Ariarasudhan, and Jayavardhini S."
+          />
+          <RelatedResearch
+            title="Explore our research & publications"
+            links={[
+              { to: "/scientific-publications", label: "Scientific Publications", description: "Peer-reviewed case series and narrative reviews." },
+              { to: "/evidence", label: "Clinical Evidence", description: "CTRI-registered trial and cohort disclosures." },
+              { to: "/science", label: "Postbiotic Science", description: "How Thirdbiome GTB™ works in the gut." },
+            ]}
+          />
+        </div>
+      </section>
 
       <section className="sheet sheet--pad" style={{ textAlign: "center" }}><div className="wrap">
         <span className="eyebrow" style={{ justifyContent: "center" }}>Join the movement</span>

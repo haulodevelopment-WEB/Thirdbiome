@@ -6,6 +6,7 @@ import { IMG, PLANS, inr } from "../data/content";
 import { useCart } from "../cart/CartProvider";
 import StickyBuy from "../components/StickyBuy";
 import Seo from "../components/Seo";
+import { FAQSection } from "../components/aeo";
 import contactService from "../../services/contactService";
 import { getBlogs } from "../../services/blogService";
 import gutMotion from "../assets/gut-motion.mp4";
@@ -992,6 +993,33 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* AEO DIRECT ANSWERS */}
+      <FAQSection
+        id="home-aeo-faq"
+        eyebrow="About Third Biome"
+        title="Direct answers on Third Biome & postbiotics"
+        items={[
+          {
+            question: "What is Third Biome?",
+            answer: "Third Biome (Aeobiome Healthcare, Chennai, India) is a doctor-formulated gut health company focused on precision postbiotic supplementation.",
+            details: "Rather than relying on live probiotic bacteria, Third Biome delivers Thirdbiome GTB™ (microencapsulated glycerol tributyrate) directly to the colon.",
+            links: [{ to: "/about", label: "About Third Biome" }],
+          },
+          {
+            question: "What does Third Biome focus on?",
+            answer: "Third Biome focuses on restoring colonic butyrate levels to support gut barrier integrity, digestive regularity, and gut-brain axis balance.",
+            details: "Its flagship formulation, Biome Balance, provides 500 mg of GTB™ per capsule, manufactured in a US FDA-registered, WHO-GMP facility.",
+            links: [{ to: "/products/biome-balance", label: "Explore Biome Balance" }],
+          },
+          {
+            question: "What makes Third Biome's scientific approach different?",
+            answer: "Third Biome delivers a stable, non-living postbiotic metabolite (butyrate via GTB™) backed by a CTRI-registered clinical trial and published case-series research.",
+            details: "Direct butyrate delivery bypasses stomach acid and avoids live-bacterial die-off, with transparent reporting of study scope and limitations.",
+            links: [{ to: "/science", label: "Read the science" }, { to: "/evidence", label: "View clinical evidence" }],
+          },
+        ]}
+      />
 
       {/* STICKY BUY BAR */}
       <StickyBuy anchorId="hero" price={price} sub="One-time" mobileOnly buttonLabel="Try it" />

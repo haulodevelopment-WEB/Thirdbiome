@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import Seo from "../components/Seo";
+import { AuthorInformation, CitationBlock, RelatedResearch } from "../components/aeo";
 import { fetchPublicationBySlug, fetchRelatedPublications } from "../../services/publicationService";
 
 export default function PublicationDetail() {
@@ -519,6 +520,31 @@ export default function PublicationDetail() {
               ← Back to All Scientific Publications
             </Link>
           </div>
+
+          <AuthorInformation
+            name={paper.authors}
+            role={paper.articleType}
+            affiliation={paper.journal}
+            publishedDate={paper.date || paper.year}
+          />
+
+          <CitationBlock
+            citation={paper.citation}
+            journal={paper.journal}
+            date={paper.date || paper.year}
+            doi={paper.doi}
+            doiUrl={paper.doiUrl}
+            publisherUrl={paper.publisherUrl}
+          />
+
+          <RelatedResearch
+            title="Related Third Biome science & evidence"
+            links={[
+              { to: "/science", label: "Postbiotic Science", description: "Mechanism of microencapsulated glycerol tributyrate (GTB™)." },
+              { to: "/evidence", label: "Clinical Evidence", description: "CTRI-registered trial overview and cohort disclosures." },
+              { to: "/products/biome-balance", label: "Biome Balance", description: "Explore the 500 mg GTB™ daily formulation." },
+            ]}
+          />
         </div>
       </section>
     </>

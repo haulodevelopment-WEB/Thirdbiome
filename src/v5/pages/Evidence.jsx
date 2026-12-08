@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
+import { ResearchSummary, RelatedResearch } from "../components/aeo";
 import CaseStudies from "./CaseStudies";
 
 export default function Evidence() {
@@ -112,6 +113,32 @@ export default function Evidence() {
           </div>
 
           <p style={{ marginTop: "clamp(20px,3vw,36px)", fontFamily: "var(--mono)", fontSize: ".64rem", letterSpacing: ".06em", textTransform: "uppercase", color: "var(--ink-soft)", lineHeight: "1.8", maxWidth: "72ch" }}>Disclosure: All T3B Club data is self-reported via weekly check-in questionnaires, Urban India cohorts 2025-2026. The clinical RCT (CTRI/2025/09/094597) had no placebo arm, disclosed. These statements describe ingredient mechanisms and have not been evaluated by a regulatory authority to diagnose, treat, cure, or prevent any disease.</p>
+
+          <ResearchSummary
+            eyebrow="Clinical & real-world evidence"
+            title="Study overview, methodology & limitations"
+            overview="Third Biome evaluates microencapsulated glycerol tributyrate (Thirdbiome GTB™) across a CTRI-registered clinical trial, a retrospective 12-week IBS case series, and real-world T3B Club member cohorts."
+            studyType="CTRI-registered clinical trial (CTRI/2025/09/094597), retrospective single-centre case series, and self-reported cohort tracking."
+            population="Adults in India experiencing digestive symptoms, including 5 adults in the 12-week IBS case series (IBS-D, IBS-C, IBS-M) and 300+ T3B Club cohort members."
+            outcomes="IBS Severity Scoring System (IBS-SSS), Bristol Stool Form Scale (BSFS), symptom frequency, rescue-medication use, and adherence."
+            results="In the 12-week retrospective case series, mean IBS-SSS declined by 51.8% (from 305.4 at baseline to 147.0 at week 12) with 94.0% mean capsule adherence."
+            limitations="The CTRI trial had no placebo arm, and the 5-patient case series was uncontrolled with continued background therapy and no direct microbiome or faecal butyrate measurement. Findings are descriptive and hypothesis-generating."
+            references={[
+              {
+                label: "Kumar N. (2026). Retrospective IBS case series on microencapsulated glycerol tributyrate. Int. J. Gastroenterol. Res., 8(2), 26–31.",
+                url: "https://www.doi.org/10.33545/26646439.2026.v8.i2a.34",
+              },
+            ]}
+          />
+
+          <RelatedResearch
+            title="Connected scientific resources"
+            links={[
+              { to: "/scientific-publications", label: "Scientific Publications", description: "Read full abstracts, DOIs, and study limitations." },
+              { to: "/science", label: "Postbiotic Science", description: "Understand how GTB™ delivers butyrate to the colon." },
+              { to: "/products/biome-balance", label: "Biome Balance", description: "View formulation, pricing, and usage details." },
+            ]}
+          />
         </div>
       </section>
       <section className="sheet sheet--pad" style={{ textAlign: "center" }}>

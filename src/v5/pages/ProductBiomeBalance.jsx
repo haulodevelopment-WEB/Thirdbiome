@@ -5,6 +5,7 @@ import { IMG, PLANS, inr } from "../data/content";
 import { useCart } from "../cart/CartProvider";
 import StickyBuy from "../components/StickyBuy";
 import Seo from "../components/Seo";
+import { FAQSection, RelatedResearch } from "../components/aeo";
 import PdpWelcomeOffer from "../components/PdpWelcomeOffer";
 import ProductReviews from "../components/ProductReviews";
 import StoriesSection from "../components/StoriesSection";
@@ -749,6 +750,54 @@ export default function ProductBiomeBalance() {
             <AccItem q="When will I notice something?"><p>Most people feel gas and bloating ease within the first week or two. Gut-brain and systemic benefits build over the season, months, not days.</p></AccItem>
             <AccItem q="Who shouldn't take it?"><p>If you're pregnant, nursing, on medication, or managing a condition, check with your doctor first.</p></AccItem>
           </div>
+        </div>
+      </section>
+
+      {/* AEO PRODUCT Q&A */}
+      <FAQSection
+        id="pdp-aeo-faq"
+        eyebrow="Product answers"
+        title="Biome Balance: formulation, use & evidence"
+        items={[
+          {
+            question: "What is Biome Balance?",
+            answer: "Biome Balance is Third Biome's daily precision postbiotic capsule formulated to deliver butyrate directly to the colon.",
+            details: "Available as a 1-month supply (30 capsules, ₹1,199), 2-month supply (60 capsules, ₹2,398), or 3-month bundle (90 capsules, ₹2,878).",
+          },
+          {
+            question: "What are its ingredients and intended purpose?",
+            answer: "Each capsule contains 500 mg of Thirdbiome GTB™ (microencapsulated glycerol tributyrate) with a mint-essenced finish.",
+            details: "It is intended to support gut lining integrity, digestive regularity, and occasional bloating relief without live bacterial die-off.",
+          },
+          {
+            question: "How should Biome Balance be used?",
+            answer: "Take one daily capsule of Biome Balance with water, or as directed by your healthcare practitioner.",
+            details: "If you are pregnant, nursing, taking medication, or managing a medical condition, consult your doctor before use.",
+          },
+          {
+            question: "What scientific information supports its formulation?",
+            answer: "Biome Balance is supported by a CTRI-registered clinical trial and peer-reviewed case-series and narrative-review publications on microencapsulated glycerol tributyrate.",
+            details: "Published case-series data are descriptive and hypothesis-generating; full study scopes and limitations are documented on our Evidence and Publications pages.",
+            links: [
+              { to: "/science", label: "GTB™ Science" },
+              { to: "/evidence", label: "Clinical Evidence" },
+              { to: "/scientific-publications", label: "Scientific Publications" },
+            ],
+          },
+        ]}
+      />
+
+      <section className="sheet sheet--pad" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <RelatedResearch
+            title="Continue exploring Third Biome research"
+            links={[
+              { to: "/science", label: "Postbiotic Science", description: "How microencapsulated GTB™ delivers butyrate to the colon." },
+              { to: "/evidence", label: "Clinical Evidence", description: "CTRI-registered trial overview, outcomes, and limitations." },
+              { to: "/scientific-publications", label: "Scientific Publications", description: "Peer-reviewed case series and narrative reviews with DOIs." },
+              { to: "/journal", label: "Gut Health Journal", description: "Evidence-led articles on postbiotics, butyrate, and digestion." },
+            ]}
+          />
         </div>
       </section>
 
