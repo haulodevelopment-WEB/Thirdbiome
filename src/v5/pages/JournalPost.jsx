@@ -86,6 +86,12 @@ export default function JournalPost() {
             "author": {
               "@type": "Person",
               "name": post.author || "Third Biome Editorial",
+              ...((() => {
+                const a = (post.author || "").trim().toLowerCase();
+                if (a === "jayavardhini") return { url: "https://thirdbiome.com/authors/jayavardhini" };
+                if (a === "third biome science team") return { url: "https://thirdbiome.com/authors/third-biome-science-team" };
+                return {};
+              })()),
             },
             "publisher": {
               "@type": "Organization",

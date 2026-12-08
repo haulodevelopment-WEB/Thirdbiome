@@ -101,15 +101,21 @@ export default function PublicationDetail() {
   const pageStart = pageParts[0] || undefined;
   const pageEnd = pageParts[1] || undefined;
 
-  // Dynamic ISO Publication Date for Schema.org and Open Graph
+  // Dynamic ISO 8601 Publication DateTime (IST +05:30) for Schema.org and Open Graph
   let isoDate = "2026-10-14";
+  let isoDateTime = "2026-10-14T00:00:00+05:30";
   try {
     const parsed = new Date(paper.date || paper.year);
     if (!isNaN(parsed.getTime())) {
-      isoDate = parsed.toISOString().split("T")[0];
+      const y = parsed.getFullYear();
+      const m = String(parsed.getMonth() + 1).padStart(2, "0");
+      const d = String(parsed.getDate()).padStart(2, "0");
+      isoDate = `${y}-${m}-${d}`;
+      isoDateTime = `${isoDate}T00:00:00+05:30`;
     }
   } catch {
     isoDate = `${paper.year || 2026}-10-14`;
+    isoDateTime = `${isoDate}T00:00:00+05:30`;
   }
 
   const scholarlyArticleSchema = {
@@ -121,6 +127,7 @@ export default function PublicationDetail() {
         headline: paper.title,
         name: `${paper.title}: ${paper.subtitle}`,
         description: paper.overview || paper.abstract,
+        image: "https://thirdbiome.com/og-image.jpg",
         inLanguage: "en",
         author: authorsArray,
         publisher: {
@@ -136,7 +143,7 @@ export default function PublicationDetail() {
         issueNumber: paper.issue,
         pageStart,
         pageEnd,
-        datePublished: isoDate,
+        datePublished: isoDateTime,
         identifier: [
           {
             "@type": "PropertyValue",

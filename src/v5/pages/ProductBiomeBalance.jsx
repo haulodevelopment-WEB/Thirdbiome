@@ -11,6 +11,7 @@ import ProductReviews from "../components/ProductReviews";
 import StoriesSection from "../components/StoriesSection";
 import { track, PIXEL_PRODUCT } from "../lib/analytics";
 import biomeVideoPoster from "../assets/biome-video-poster.jpg";
+import shopifyReviewsData from "../../../public/shopify-reviews.json";
 
 /* The buy box offers 30-, 60-, and 90-day quantities. A 3-bottle bundle
    receives the existing BUY3 offer; there is no recurring billing. */
@@ -247,6 +248,26 @@ export default function ProductBiomeBalance() {
     ? IMG.hero
     : `https://thirdbiome.com${IMG.hero?.startsWith("/") ? "" : "/"}${IMG.hero || "og-image.jpg"}`;
 
+  const verifiedReviews = Array.isArray(shopifyReviewsData?.reviews)
+    ? shopifyReviewsData.reviews.filter((r) => r?.quote && r?.nm)
+    : [];
+  const reviewCount = verifiedReviews.length;
+  const ratingValue = reviewCount
+    ? (verifiedReviews.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) / reviewCount).toFixed(1)
+    : null;
+  const schemaReviews = verifiedReviews.slice(0, 5).map((r) => ({
+    "@type": "Review",
+    "author": { "@type": "Person", "name": r.nm },
+    "datePublished": r.createdAt || undefined,
+    "reviewBody": r.quote,
+    "reviewRating": {
+      "@type": "Rating",
+      "ratingValue": String(Number(r.rating) || 5),
+      "bestRating": "5",
+      "worstRating": "1",
+    },
+  }));
+
   return (
     <>
       <Seo
@@ -265,6 +286,18 @@ export default function ProductBiomeBalance() {
               "image": [productImgUrl, "https://thirdbiome.com/og-image.jpg"],
               "sku": "BIOME-BALANCE-30",
               "brand": { "@type": "Brand", "name": "Third Biome" },
+              ...(reviewCount > 0 && ratingValue
+                ? {
+                    "aggregateRating": {
+                      "@type": "AggregateRating",
+                      "ratingValue": ratingValue,
+                      "reviewCount": String(reviewCount),
+                      "bestRating": "5",
+                      "worstRating": "1",
+                    },
+                    "review": schemaReviews,
+                  }
+                : {}),
               "offers": [
                 {
                   "@type": "Offer",
@@ -273,6 +306,19 @@ export default function ProductBiomeBalance() {
                   "priceCurrency": "INR",
                   "availability": "https://schema.org/InStock",
                   "url": "https://thirdbiome.com/products/biome-balance",
+                  "shippingDetails": {
+                    "@type": "OfferShippingDetails",
+                    "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "INR" },
+                    "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "IN" }
+                  },
+                  "hasMerchantReturnPolicy": {
+                    "@type": "MerchantReturnPolicy",
+                    "applicableCountry": "IN",
+                    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                    "merchantReturnDays": 30,
+                    "returnMethod": "https://schema.org/ReturnByMail",
+                    "returnFees": "https://schema.org/FreeReturn"
+                  }
                 },
                 {
                   "@type": "Offer",
@@ -281,6 +327,19 @@ export default function ProductBiomeBalance() {
                   "priceCurrency": "INR",
                   "availability": "https://schema.org/InStock",
                   "url": "https://thirdbiome.com/products/biome-balance",
+                  "shippingDetails": {
+                    "@type": "OfferShippingDetails",
+                    "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "INR" },
+                    "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "IN" }
+                  },
+                  "hasMerchantReturnPolicy": {
+                    "@type": "MerchantReturnPolicy",
+                    "applicableCountry": "IN",
+                    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                    "merchantReturnDays": 30,
+                    "returnMethod": "https://schema.org/ReturnByMail",
+                    "returnFees": "https://schema.org/FreeReturn"
+                  }
                 },
               ],
             },

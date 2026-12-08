@@ -13,6 +13,8 @@ const CaseStudies = lazy(() => import("./v5/pages/CaseStudies"));
 const About = lazy(() => import("./v5/pages/About"));
 const Journal = lazy(() => import("./v5/pages/Journal"));
 const JournalPost = lazy(() => import("./v5/pages/JournalPost"));
+const AuthorProfile = lazy(() => import("./v5/pages/AuthorProfile"));
+const VideoWatch = lazy(() => import("./v5/pages/VideoWatch"));
 const Contact = lazy(() => import("./v5/pages/Contact"));
 const Club = lazy(() => import("./v5/pages/Club"));
 const Quiz = lazy(() => import("./v5/pages/Quiz"));
@@ -61,6 +63,8 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/journal" element={<Journal />} />
         <Route path="/journal/:slug" element={<JournalPost />} />
+        <Route path="/authors/:slug" element={<AuthorProfile />} />
+        <Route path="/videos/pooja-gowda-testimonial" element={<VideoWatch />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/t3b-club" element={<Club />} />
         <Route path="/quiz" element={<Quiz />} />
