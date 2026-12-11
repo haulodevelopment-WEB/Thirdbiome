@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { IMG } from "../data/content";
 
 const INFLUENCER_STORIES = [
@@ -8,6 +9,7 @@ const INFLUENCER_STORIES = [
     role: "Wellness & Lifestyle Creator",
     badge: "Doctor Story",
     video: encodeURI("/assets/Influencers Video/Pooja gowda - reel.mp4"),
+    watchUrl: "/videos/pooja-gowda-testimonial",
     quote: "“Adding Biome Balance to my daily wellness routine made an immediate difference in bloating and daily energy.”",
     alt: "Dr. Pooja Gowda daily gut wellness reel",
   },
@@ -17,6 +19,7 @@ const INFLUENCER_STORIES = [
     role: "T3B Member · 60-Day Story",
     badge: "Ayurvedic Story",
     video: encodeURI("/assets/Influencers Video/Chakradhar.mp4"),
+    watchUrl: "/videos/dr-chakradhar-testimonial",
     poster: IMG.patChakradhar,
     quote: "“Within 3 weeks, bloating and post-meal sluggishness completely disappeared. My energy levels are back.”",
     alt: "Dr. Chakradhar gut transformation story",
@@ -27,6 +30,7 @@ const INFLUENCER_STORIES = [
     role: "Nutritionist & Wellness Advocate",
     badge: "Nutritionist Story",
     video: encodeURI("/assets/Influencers Video/Shwetha Jain.mp4"),
+    watchUrl: "/videos/shwetha-jain-testimonial",
     poster: IMG.patShweta,
     quote: "“Biome Balance has become the non-negotiable anchor in my morning gut ritual. The clinical backing speaks for itself.”",
     alt: "Shwetha Jain daily morning gut ritual video",
@@ -37,6 +41,7 @@ const INFLUENCER_STORIES = [
     role: "Dental & Wellness Advocate",
     badge: "Dentist Story",
     video: encodeURI("/assets/Influencers Video/Shriya Jain.mp4"),
+    watchUrl: "/videos/dr-shriya-jain-testimonial",
     quote: "“No more trial-and-error with random gut supplements. This actually works with the microbiome’s natural rhythm.”",
     alt: "Dr. Shriya Jain microbiome journey video",
   },
@@ -133,6 +138,15 @@ function ReelCard({ story, onSelect }) {
           {story.quote && (
             <p className="v5-story-card__preview-quote">{story.quote}</p>
           )}
+          {story.watchUrl && (
+            <Link
+              to={story.watchUrl}
+              onClick={(e) => e.stopPropagation()}
+              style={{ display: "inline-block", marginTop: 6, fontSize: ".78rem", color: "#d7f0d3", textDecoration: "underline" }}
+            >
+              Watch full story →
+            </Link>
+          )}
         </div>
       </div>
     </article>
@@ -227,7 +241,6 @@ export default function StoriesSection() {
                 controls
                 playsInline
                 className="v5-story-modal__video"
-                poster={activeStory.poster}
               />
             </div>
             <div className="v5-story-modal__info">

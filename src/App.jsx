@@ -64,7 +64,7 @@ function App() {
         <Route path="/journal" element={<Journal />} />
         <Route path="/journal/:slug" element={<JournalPost />} />
         <Route path="/authors/:slug" element={<AuthorProfile />} />
-        <Route path="/videos/pooja-gowda-testimonial" element={<VideoWatch />} />
+        <Route path="/videos/:slug" element={<VideoWatch />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/t3b-club" element={<Club />} />
         <Route path="/quiz" element={<Quiz />} />

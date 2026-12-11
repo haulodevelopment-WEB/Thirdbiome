@@ -27,6 +27,9 @@ const CORE_ROUTES = [
   { url: "/contact", changefreq: "monthly", priority: "0.6" },
   { url: "/careers", changefreq: "monthly", priority: "0.6" },
   { url: "/videos/pooja-gowda-testimonial", changefreq: "monthly", priority: "0.75" },
+  { url: "/videos/dr-chakradhar-testimonial", changefreq: "monthly", priority: "0.75" },
+  { url: "/videos/shwetha-jain-testimonial", changefreq: "monthly", priority: "0.75" },
+  { url: "/videos/dr-shriya-jain-testimonial", changefreq: "monthly", priority: "0.75" },
   { url: "/privacy-policy", changefreq: "yearly", priority: "0.3" },
   { url: "/terms-of-service", changefreq: "yearly", priority: "0.3" },
 ];
